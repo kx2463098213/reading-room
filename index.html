@@ -77,7 +77,44 @@ article a{color:#1b56a4}
 .reader-pager button{padding-inline:10px}.reader-pager output{min-width:74px}
 article :is(h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:78px}
 @media(min-width:1050px){.is-spread article{height:clamp(320px,calc(100dvh - 110px),900px)}.is-spread .reading-viewport{overscroll-behavior-inline:contain}.is-spread .end{justify-content:flex-end;gap:20px}}
-</style><body id="top"><div class="reader-tools" id="reader-tools" hidden><div class="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></div><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#45-元的报价为什么输给了-35-元"><span>01</span>竞价与计费</a><a href="#dsp-怎么挑中杯子又怎么算出-35-元"><span>02</span>DSP 与出价</a><a href="#我第二天付了-160-元昨天的点击怎么找回来"><span>03</span>点击与订单归因</a><a href="#阿宁加了企微小周为什么还要等"><span>04</span>企微获客</a><a href="#两笔订单会怎样改变下一次投放"><span>05</span>转化反馈</a><a href="#平时会接到哪些产品"><span>06</span>行业产品</a><a href="#开发时用这两笔单怎么验收"><span>07</span>开发验收</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="我买了个-160-元的杯子广告系统先等了-100-毫秒又等了一天"
+
+/* A light masthead ties navigation and reading controls into one frame. */
+body{background:
+ radial-gradient(ellipse 35rem 38rem at -12% 20%,#c9eee1 0,transparent 100%) no-repeat,
+ radial-gradient(ellipse 33rem 38rem at 109% 34%,#ffd6b8 0,transparent 100%) no-repeat,
+ linear-gradient(125deg,#eff8ee 0,#faf6ec 54%,#fff3e5 100%) no-repeat,var(--paper);
+ background-size:100% 55rem}
+.reader-tools:not([hidden]){display:grid;grid-template-columns:minmax(39px,1fr) auto minmax(235px,1fr);padding:12px 38px 9px;gap:9px;min-height:67px;align-items:center;isolation:isolate}
+.reader-tools::before{content:"";position:absolute;inset:6px 24px 3px;z-index:-1;border:1px solid #bddccc;border-radius:14px;background:linear-gradient(104deg,#d2efe3,#e6f5e8 73%,#f3f5dc);box-shadow:0 5px 15px #214b3d12}
+.cup-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:#fff5e4;border:1px solid #efcfac;grid-column:1;grid-row:1}
+.reader-tools .reader-controls{grid-column:3;grid-row:1;justify-self:end;background:transparent;box-shadow:none;border:0;padding:0}
+.reader-tools .reader-pager{grid-column:2;grid-row:1;justify-self:center;background:#fafffbaa;border-color:#bfdccd;box-shadow:none;padding:2px 5px}
+.zoom-group{border-color:#bedacc}.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#fff4e2}
+.reader-controls button[aria-pressed=true]{background:#bce4d4;color:#123f35}
+.layout{margin-top:13px}.toc{top:85px}.read-progress{display:none}
+article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:84px}
+@media(min-width:920px){
+ .layout{grid-template-columns:197px minmax(0,840px) 12px;gap:23px}
+ .layout.no-toc{grid-template-columns:12px minmax(0,840px) 12px}
+ .layout>.paper{grid-column:2}
+ .read-progress{grid-column:3;grid-row:1;justify-self:center;position:sticky;top:90px;margin-top:9px;display:block;width:5px;height:clamp(120px,32vh,245px);border-radius:12px;background:#e7cdbbb5;overflow:hidden}
+ .read-progress span{display:block;width:100%;height:100%;transform:scaleY(var(--reading-position,0));transform-origin:top;background:linear-gradient(#398975,#d77e4b);border-radius:inherit}
+}
+@media(min-width:1050px){
+ .layout.is-spread{grid-template-columns:165px minmax(0,1fr) 12px;gap:15px}
+ .layout.is-spread.no-toc{grid-template-columns:12px minmax(0,1fr) 12px}
+ .is-spread article{height:clamp(320px,calc(100dvh - 120px),900px)}
+}
+@media(max-width:790px){
+ .reader-tools:not([hidden]){grid-template-columns:minmax(35px,1fr) auto;padding:9px 25px 7px;min-height:58px}
+ .reader-tools::before{inset:4px 14px 1px}
+ .reader-tools .reader-controls{grid-column:2}
+ .cup-mark{width:34px;height:34px}
+ .cup-mark svg{width:24px;height:24px}
+ .layout{margin-top:9px}
+}
+@media print{.read-progress{display:none!important}}
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><div class="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#45-元的报价为什么输给了-35-元"><span>01</span>竞价与计费</a><a href="#dsp-怎么挑中杯子又怎么算出-35-元"><span>02</span>DSP 与出价</a><a href="#我第二天付了-160-元昨天的点击怎么找回来"><span>03</span>点击与订单归因</a><a href="#阿宁加了企微小周为什么还要等"><span>04</span>企微获客</a><a href="#两笔订单会怎样改变下一次投放"><span>05</span>转化反馈</a><a href="#平时会接到哪些产品"><span>06</span>行业产品</a><a href="#开发时用这两笔单怎么验收"><span>07</span>开发验收</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="我买了个-160-元的杯子广告系统先等了-100-毫秒又等了一天"
 class="level1">
 <h1>我买了个 160 元的杯子，广告系统先等了 100 毫秒，又等了一天</h1>
 <p>周一早上，我在地铁上看一篇徒步攻略。读到「记得带够水」，下面刷出一只保温杯。我点进去看了眼容量，嫌地铁上信号差，直到周二午休才付掉那
@@ -456,7 +493,7 @@ CRM，又成了团购计划可以使用的一条转化样本。交易平台照�
 <p><em>文中的人物、编号、报价和经营数据为教学示例。</em></p>
 </section>
 </section>
-<span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main></div><script>
+<span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main><div class="read-progress" id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div></div><script>
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -467,6 +504,7 @@ CRM，又成了团购计划可以使用的一条转化样本。交易平台照�
         view = $("spread-toggle"), prev = $("previous-spread"), next = $("next-spread"),
         wide = matchMedia("(min-width: 1050px)"), key = "adtech.reader.v1";
   const scales = [90,100,110,120,130];
+  const progress = $("read-progress");
   let previous = {};
   try { previous = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (_) {}
   let anchorHint = null, wheelTotal = 0, wheelLocked = false, wheelTimer = 0;
@@ -501,12 +539,26 @@ CRM，又成了团购计划可以使用的一条转化样本。交易平台照�
     if (visible(anchorHint)) return anchorHint;
     return blocks.find(visible) || headings[0];
   }
+  function updateProgress(){
+    const scrollable=document.documentElement.scrollHeight-innerHeight;
+    const ratio=spread?(count>1?index/(count-1):1):(scrollable>0?window.scrollY/scrollable:0);
+    const value=Math.max(0,Math.min(100,Math.round(100*ratio)));
+    if(progress.getAttribute("aria-valuenow")===String(value))return;
+    progress.setAttribute("aria-valuenow",String(value));
+    progress.style.setProperty("--reading-position",value/100);
+  }
+  let progressFrame=0;
+  function requestProgress(){
+    if(progressFrame)return;
+    progressFrame=requestAnimationFrame(()=>{progressFrame=0;updateProgress();});
+  }
   function show(i, anchor=null) {
     index=Math.max(0,Math.min(count-1,i));
     anchorHint=anchor;
     area.scrollLeft=Math.round(index*stride);
     $("page-label").textContent=(index*2+1)+(index*2<lastColumn ? "–"+(index*2+2) : "")+" / "+(lastColumn+1);
     prev.disabled=index===0; next.disabled=index>=count-1;
+    updateProgress();
   }
   function turn(delta) {
     if(!spread || index+delta<0 || index+delta>=count) return false;
@@ -543,6 +595,7 @@ CRM，又成了团购计划可以使用的一条转化样本。交易平台照�
       } else if(switching && was && anchor) {
         anchor.scrollIntoView({block:"start",behavior:"instant"});
       }
+      requestProgress();
     });
   }
   function changeFont(direction) {
@@ -556,7 +609,8 @@ CRM，又成了团购计划可以使用的一条转化样本。交易平台照�
   view.addEventListener("click",()=>{const anchor=capture();preferSpread=!spread;save();render(anchor,true);});
   prev.addEventListener("click",()=>turn(-1));next.addEventListener("click",()=>turn(1));
   wide.addEventListener("change",()=>render(capture(),true));
-  window.addEventListener("resize",()=>{if(spread)render(null,false);},{passive:true});
+  window.addEventListener("resize",()=>{if(spread)render(null,false);requestProgress();},{passive:true});
+  window.addEventListener("scroll",requestProgress,{passive:true});
   area.addEventListener("focusin",event=>{
     if(!spread || !article.contains(event.target))return;
     measure(event.target.closest(".table-scroll") || event.target);
@@ -594,6 +648,7 @@ CRM，又成了团购计划可以使用的一条转化样本。交易平台照�
     if(!spread)return; event.preventDefault();show(0);history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"instant"});
   });
   tools.hidden=false;
+  progress.hidden=false;
   render(hashHeading(),false);
 })();
 </script></body></html>
