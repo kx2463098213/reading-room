@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="用一个 160 元的杯子，讲清广告竞价、DSP 出价、点击归因及企业微信获客。">
-<meta name="theme-color" content="#e8eff8"><title>我买了个 160 元的杯子，广告系统先等了 100 毫秒，又等了一天</title>
+<meta name="theme-color" content="#fff4e8"><title>我买了个 160 元的杯子，广告系统先等了 100 毫秒，又等了一天</title>
 <style>
 :root{color-scheme:light;--paper:#f3f6fa;--panel:#fff;--ink:#152438;--muted:#495c73;--accent:#1c508d;--line:#dce4ee;--soft:#eef4fa;--navy:#12253c;--ochre:#ebb974}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #936320;outline-offset:4px}.layout{display:grid;grid-template-columns:197px minmax(0,840px);gap:32px;max-width:1120px;margin:27px auto 55px;padding:0 24px;align-items:start}.toc{position:sticky;top:23px;padding:13px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.toc b{display:block;margin:0 5px 6px;padding:4px 5px 8px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted);letter-spacing:.09em}.toc a{display:flex;gap:.67em;align-items:baseline;padding:6px 9px;border-radius:7px;color:var(--ink);font-size:.86rem;line-height:1.6;text-decoration:none}.toc a:hover,.toc a:focus-visible{background:#eaf2fb;color:var(--accent)}.toc a span{color:var(--accent);font:.77rem ui-monospace,monospace}.paper{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4.4vw,54px);box-shadow:0 5px 22px #15243807}
@@ -22,7 +22,54 @@ article h2{color:#173d66;border-top-color:#cbd7e7}article h2::before{content:"";
 @media(max-width:790px){.paper{--inset:20px}article h1{margin-bottom:21px}}
 @media(max-width:390px){.paper{--inset:16px}}
 @media print{body{background:#fff}.paper{padding:0;overflow:visible}article h1{color:#152438;background:none;margin:0 0 1em;padding:0;border:0}article h1::before,article h1::after{display:none}}
-</style><body id="top"><div class="layout"><nav class="toc" aria-label="文章目录"><b>目录</b><a href="#45-元的报价为什么输给了-35-元"><span>01</span>竞价与计费</a><a href="#dsp-怎么挑中杯子又怎么算出-35-元"><span>02</span>DSP 与出价</a><a href="#我第二天付了-160-元昨天的点击怎么找回来"><span>03</span>点击与订单归因</a><a href="#阿宁加了企微小周为什么还要等"><span>04</span>企微获客</a><a href="#两笔订单会怎样改变下一次投放"><span>05</span>转化反馈</a><a href="#平时会接到哪些产品"><span>06</span>行业产品</a><a href="#开发时用这两笔单怎么验收"><span>07</span>开发验收</a></nav><main class="paper"><article><section id="我买了个-160-元的杯子广告系统先等了-100-毫秒又等了一天"
+
+/* Reader controls and the lighter reading palette */
+:root{--paper:#fff4e8;--panel:#fffefa;--ink:#192a34;--muted:#465965;--accent:#124ca3;--line:#dce2db;--soft:#edf7f3;--copper:#874310;--peach:#ffead9}
+body{background:radial-gradient(ellipse at 0 0,#dcf4e9 0,transparent 53%) no-repeat,var(--paper);background-size:100% 38rem}
+[hidden]{display:none!important}
+.reader-tools{position:sticky;top:0;z-index:10;max-width:1120px;margin:0 auto;padding:10px 24px 6px;pointer-events:none;display:flex;justify-content:flex-end}
+.reader-controls,.reader-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reader-controls{pointer-events:auto;background:#fffefa;border:1px solid #d6e2da;border-radius:13px;padding:5px;box-shadow:0 5px 14px #23414212}
+.reader-controls button,.reader-pager button{cursor:pointer;border:1px solid transparent;border-radius:8px;padding:5px 9px;min-height:36px;font:650 .89rem/1.25 system-ui,sans-serif;background:transparent;color:#203e48;white-space:nowrap}
+.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#e8f6ef}
+.reader-controls button[aria-pressed=true]{background:#d7f0e5;color:#124d3c}
+.reader-controls button:disabled,.reader-pager button:disabled{opacity:.44;cursor:default}
+.reader-controls button:focus-visible,.reader-pager button:focus-visible{outline:3px solid #124ca3;outline-offset:1px}
+.zoom-group{display:flex;align-items:center;gap:2px;padding-right:5px;border-right:1px solid #e3e8e0}.zoom-group button{min-width:39px}.zoom-group output{font-size:.75rem;font-variant-numeric:tabular-nums;color:#465965;min-width:36px;text-align:center}
+.layout{margin-top:9px}.toc{top:70px;background:#f5fcf8;border-color:#c8e6d9}.toc b{color:#235847;border-color:#c8e6d9}.toc a span{color:#17664f}.toc a:hover,.toc a:focus-visible{background:#FFE7D3;color:#48301f}
+.paper{font-size:var(--read-size,16px);background:var(--panel);box-shadow:0 8px 26px #3845360e;scroll-margin-top:70px}
+article h1{font-size:clamp(1.58em,3.05vw,2.25em);font-weight:780;color:#172f35;padding:clamp(27px,4vw,42px) var(--inset) clamp(22px,3.5vw,37px);background:radial-gradient(ellipse 29% 100% at 100% 0,#ffd1ad 0 72%,transparent 73%),radial-gradient(ellipse 32% 165% at 101% -27%,#ffe5ae 0 74%,transparent 75%),linear-gradient(115deg,#d3f3e8 0,#e5f8e9 61%,#fff0c8 100%);border-bottom:1px solid #d6e9d7;letter-spacing:-.02em;margin-bottom:21px}
+article h1::before,article h1::after{display:none}
+article h2{font-size:1.43em;color:#15513e;border-color:#d7e3db}article h2::before{background:#ec9b49}article h3{font-size:1.13em}
+article section{scroll-margin-top:72px}
+article a{color:#1b56a4}
+.flow{background:#e6f6ee;border-color:#c7e5d8;border-inline-start-color:#4da587}.flow figcaption{color:#18503f}.flow li::marker{color:#17664f}.fork p{background:#f6fcf8;border-color:#c8e3d8}
+.table-scroll{border-color:#d8e3d7}th{background:#f9edcb;color:#4d4226}tbody tr:nth-child(even){background:#fbf8ef}
+.layout.no-toc{grid-template-columns:minmax(0,840px);justify-content:center}
+.pagination-pad{display:none}.reader-pager{justify-content:center;padding-top:12px;border-top:1px solid var(--line);margin-top:11px}.reader-pager button{border-color:#c9e3d8;background:#f3faf6;padding-inline:13px}.reader-pager output{font-size:.82rem;min-width:86px;text-align:center;color:#465965;font-variant-numeric:tabular-nums}
+.reader-tools:not([hidden]){min-height:61px}
+@media(min-width:1050px){
+ .reader-tools.spread-tools,.layout.is-spread{max-width:1480px}
+ .layout.is-spread{grid-template-columns:170px minmax(0,1fr);gap:16px}.layout.is-spread.no-toc{grid-template-columns:minmax(0,1fr);max-width:1370px}
+ .is-spread .paper{padding:19px 24px 15px;min-width:0}
+ .is-spread .reading-viewport{position:relative;overflow:hidden;overflow-anchor:none;--spread-gap:44px}
+ .is-spread article{column-count:2;column-gap:var(--spread-gap);column-rule:1px solid #d7e6dc;column-fill:auto;height:clamp(480px,calc(100dvh - 177px),790px);overflow:visible}
+ .is-spread article h1{margin:0 0 17px;padding:24px 19px;font-size:1.8em;border-radius:12px}
+ .is-spread article :is(h1,h2,h3){break-inside:avoid;break-after:avoid-column}
+ .is-spread article :is(figure,pre,.table-scroll){break-inside:avoid-column}
+ .is-spread .table-scroll table{min-width:0;width:100%;table-layout:fixed;overflow-wrap:anywhere;font-size:.82em}
+ .is-spread .table-scroll td,.is-spread .table-scroll th{padding:6px}
+ .is-spread .flow{padding:11px 12px}.is-spread .fork{grid-template-columns:1fr}
+ .is-spread .pagination-pad{position:absolute;display:block;top:0;left:0;height:1px;pointer-events:none}
+ .end-sentinel{display:inline-block;width:1px;height:1px}
+ .is-spread .paper{position:relative}
+ .is-spread .reading-viewport::after{content:"";position:sticky;display:block;left:50%;top:0;bottom:0;height:0;width:0;pointer-events:none}
+ .is-spread .end{margin-top:13px;padding-top:8px}
+}
+@media(max-width:1049px){#spread-toggle{display:none}}
+@media(max-width:790px){.reader-tools{padding:7px 14px 3px;justify-content:center}.reader-tools:not([hidden]){min-height:52px}.layout{margin-top:7px}.toc{margin-bottom:11px}.paper{padding-top:0}article h1{margin-bottom:16px}.reader-controls button{min-height:38px}}
+@media print{.reader-tools,.reader-pager,.pagination-pad{display:none!important}.paper{overflow:visible!important;padding:0!important}.is-spread .reading-viewport{overflow:visible}.is-spread article{columns:auto!important;height:auto!important}article h1,.is-spread article h1{background:none!important;color:#192a34;margin:0 0 1em;padding:0;border:0}}
+</style><body id="top"><div class="reader-tools" id="reader-tools" hidden><div class="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div></div><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#45-元的报价为什么输给了-35-元"><span>01</span>竞价与计费</a><a href="#dsp-怎么挑中杯子又怎么算出-35-元"><span>02</span>DSP 与出价</a><a href="#我第二天付了-160-元昨天的点击怎么找回来"><span>03</span>点击与订单归因</a><a href="#阿宁加了企微小周为什么还要等"><span>04</span>企微获客</a><a href="#两笔订单会怎样改变下一次投放"><span>05</span>转化反馈</a><a href="#平时会接到哪些产品"><span>06</span>行业产品</a><a href="#开发时用这两笔单怎么验收"><span>07</span>开发验收</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="我买了个-160-元的杯子广告系统先等了-100-毫秒又等了一天"
 class="level1">
 <h1>我买了个 160 元的杯子，广告系统先等了 100 毫秒，又等了一天</h1>
 <p>周一早上，我在地铁上看一篇徒步攻略。读到「记得带够水」，下面刷出一只保温杯。我点进去看了眼容量，嫌地铁上信号差，直到周二午休才付掉那
@@ -401,4 +448,110 @@ CRM，又成了团购计划可以使用的一条转化样本。交易平台照�
 <p><em>文中的人物、编号、报价和经营数据为教学示例。</em></p>
 </section>
 </section>
-</article><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main></div></body></html>
+<span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread">← 上一页</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread">下一页 →</button></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main></div><script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const tools = $("reader-tools"), toc = $("reader-toc"), area = $("reading-viewport"),
+        article = area.querySelector("article"), layout = document.querySelector(".layout"),
+        pager = $("reader-pager"), pad = $("pagination-pad"), end = $("end-sentinel"),
+        down = $("font-down"), up = $("font-up"), contents = $("toc-toggle"),
+        view = $("spread-toggle"), prev = $("previous-spread"), next = $("next-spread"),
+        wide = matchMedia("(min-width: 1050px)"), key = "adtech.reader.v1";
+  const scales = [90,100,110,120,130];
+  let previous = {};
+  try { previous = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (_) {}
+  let font = scales.includes(previous.font) ? previous.font : 100,
+      listed = previous.listed !== false,
+      preferSpread = previous.spread === true,
+      spread = false, index = 0, count = 1, stride = 1, lastColumn = 0, raf = 0;
+  const headings = [...article.querySelectorAll("h1,h2,h3")];
+  const blocks = [...article.querySelectorAll("h1,h2,h3,p,li,figure,pre,.table-scroll")];
+  function save() { try { localStorage.setItem(key, JSON.stringify({font,listed,spread:preferSpread})); }catch (_) {} }
+  function hashHeading() {
+    try {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      return target && article.contains(target) ? (target.matches("section") ? target.querySelector("h1,h2,h3") : target) : null;
+    } catch (_) { return null; }
+  }
+  function col(rect, bounds, step) {
+    return Math.max(0,Math.floor((rect.left - bounds.left + area.scrollLeft + 1) / step));
+  }
+  function capture() {
+    if (!spread) {
+      const h = headings.findLast(el => el.getBoundingClientRect().top <= 110) || headings[0];
+      return h;
+    }
+    const bounds=area.getBoundingClientRect(), cw=(area.clientWidth+parseFloat(getComputedStyle(article).columnGap))/2;
+    return blocks.find(el => [...el.getClientRects()].some(rect => rect.width && rect.height && col(rect,bounds,cw) === index*2)) || headings[0];
+  }
+  function show(i) {
+    index=Math.max(0,Math.min(count-1,i));
+    area.scrollLeft=Math.round(index*stride);
+    $("page-label").textContent=(index*2+1)+(index*2<lastColumn ? "–"+(index*2+2) : "")+" / "+(lastColumn+1);
+    prev.disabled=index===0; next.disabled=index>=count-1;
+  }
+  function measure(anchor) {
+    if (!spread) return;
+    const width=area.clientWidth, gap=parseFloat(getComputedStyle(article).columnGap), cw=(width+gap)/2;
+    stride=width+gap;
+    const bounds=area.getBoundingClientRect();
+    lastColumn=col(end.getBoundingClientRect(),bounds,cw);
+    count=Math.floor(lastColumn/2)+1;
+    pad.style.width=Math.ceil(width+stride*(count-1))+"px";
+    const destination=anchor ? Math.floor(col(anchor.getBoundingClientRect(),bounds,cw)/2) : index;
+    show(destination);
+  }
+  function render(anchor, switching) {
+    const was=spread;
+    spread=wide.matches && preferSpread;
+    layout.classList.toggle("is-spread",spread); tools.classList.toggle("spread-tools",spread);
+    layout.classList.toggle("no-toc",!listed); toc.hidden=!listed; pager.hidden=!spread;
+    contents.setAttribute("aria-pressed",String(listed)); view.setAttribute("aria-pressed",String(spread));
+    article.parentElement.parentElement.style.setProperty("--read-size",(font*0.16)+"px");
+    $("font-label").textContent=font+"%";
+    down.disabled=font<=scales[0]; up.disabled=font>=scales.at(-1);
+    if (!spread) { area.scrollLeft=0; pad.style.width=""; }
+    if (raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      if(spread) {
+        measure(anchor);
+        if(switching && !was) window.scrollTo({top:0,behavior:"instant"});
+      } else if(switching && was && anchor) {
+        anchor.scrollIntoView({block:"start",behavior:"instant"});
+      }
+    });
+  }
+  function changeFont(direction) {
+    const anchor=spread?capture():null;
+    font=scales[Math.min(scales.length-1,Math.max(0,scales.indexOf(font)+direction))];
+    save(); render(anchor,false);
+  }
+  down.addEventListener("click",()=>changeFont(-1));
+  up.addEventListener("click",()=>changeFont(1));
+  contents.addEventListener("click",()=>{const anchor=spread?capture():null;listed=!listed;save();render(anchor,false);});
+  view.addEventListener("click",()=>{const anchor=capture();preferSpread=!spread;save();render(anchor,true);});
+  prev.addEventListener("click",()=>show(index-1));next.addEventListener("click",()=>show(index+1));
+  wide.addEventListener("change",()=>render(capture(),true));
+  window.addEventListener("resize",()=>{if(spread)render(null,false);},{passive:true});
+  area.addEventListener("focusin",event=>{
+    if(!spread || !article.contains(event.target))return;
+    measure(event.target.closest(".table-scroll") || event.target);
+  });
+  document.addEventListener("keydown",event=>{
+    if(!spread||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest("a,button,input,textarea,.table-scroll,pre"))return;
+    if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();show(index+(event.key==="ArrowRight"?1:-1));}
+  });
+  toc.addEventListener("click",event=>{
+    const a=event.target.closest("a[href^='#']");if(!spread||!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault(); history.pushState(null,"",a.hash); measure(hashHeading());
+  });
+  window.addEventListener("hashchange",()=>{if(spread)measure(hashHeading());});
+  document.querySelector(".end a[href='#top']").addEventListener("click",event=>{
+    if(!spread)return; event.preventDefault();show(0);history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"instant"});
+  });
+  tools.hidden=false;
+  render(hashHeading(),false);
+})();
+</script></body></html>
