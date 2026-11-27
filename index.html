@@ -34,11 +34,11 @@ Logo、下周三能不能交货。广告上的按钮写着「加企业微信，�
 <h2>45 元的报价为什么输给了 35 元？</h2>
 <p>我刷到徒步攻略的底部时，资讯 App 发现那里有个广告位可以卖。</p>
 <ul>
-<li>**Ad Server（广告服务器）**在媒体侧，负责选放和把素材发给 App。</li>
-<li>**SSP（供应方平台）**帮媒体管理可卖的广告位、设底价、接入买家。</li>
-<li>**DSP（需求方平台）**替小周这样的广告主挑展示机会、算报价。</li>
-<li>**Ad
-Exchange（广告交易平台）**负责收价、校验和按规则选赢家。它可以和 SSP
+<li><strong>Ad Server（广告服务器）</strong>在媒体侧，负责选放和把素材发给 App。</li>
+<li><strong>SSP（供应方平台）</strong>帮媒体管理可卖的广告位、设底价、接入买家。</li>
+<li><strong>DSP（需求方平台）</strong>替小周这样的广告主挑展示机会、算报价。</li>
+<li><strong>Ad
+Exchange（广告交易平台）</strong>负责收价、校验和按规则选赢家。它可以和 SSP
 做在同一个产品里。</li>
 </ul>
 <p>针对这一次展示机会现场报价，叫
@@ -81,7 +81,7 @@ href="https://docs.prebid.org/prebid-server/endpoints/openrtb2/pbs-endpoint-auct
 Server 超时配置</a>）</li>
 <li><strong>减少网络往返和无效询价。</strong>
 买方和交易端就近部署，复用连接。根据广告格式、地域和买方容量选询价对象，用
-**QPS（每秒请求数）**限流。 （<a
+<strong>QPS（每秒请求数）</strong>限流。 （<a
 href="https://developers.google.com/authorized-buyers/rtb/get-started/response-guide">Google
 RTB 连接复用</a>、<a
 href="https://developers.google.com/authorized-buyers/rtb/callout-quota-system">买方流量配额</a>）</li>
@@ -102,7 +102,7 @@ Server 底价缓存</a>）</li>
 <section id="dsp-怎么挑中杯子又怎么算出-35-元" class="level2">
 <h2>DSP 怎么挑中杯子，又怎么算出 35 元？</h2>
 <p>小周有两条计划。第一条在可配送的城市里投户外内容，这次徒步攻略符合它的<strong>上下文定向</strong>。第二条是<strong>重定向</strong>，投给近七天看过杯子的人，同时排除近三十天已付款的人。</p>
-<p>能保存并复用的这套条件叫<strong>定向包</strong>。「近七天访客」和「近三十天买家」是它引用的两个<strong>人群包</strong>。**DMP（数据管理平台）**可以根据获准使用的浏览、加购、付款记录计算成员，再按有效期更新。商家还可以拿一批真实买家当种子，利用模型找行为相似的人，叫
+<p>能保存并复用的这套条件叫<strong>定向包</strong>。「近七天访客」和「近三十天买家」是它引用的两个<strong>人群包</strong>。<strong>DMP（数据管理平台）</strong>可以根据获准使用的浏览、加购、付款记录计算成员，再按有效期更新。商家还可以拿一批真实买家当种子，利用模型找行为相似的人，叫
 <strong>Lookalike（相似人群拓展）</strong>。竞价时，DSP
 查人群成员和定向规则，再结合当前内容、设备环境等可用信号，估计这一回展示的效果。
 （<a
@@ -136,7 +136,7 @@ href="https://support.google.com/admob/answer/15337570">AdMob
 （<a href="https://arxiv.org/abs/2009.09259">Bid Shading
 胜率估计论文</a>）</p>
 <p>DSP
-还得看花钱的进度。**Pacing（预算节奏控制）**可以在上午花得太快时少参加一些竞价。多台机器同时报价时，预算系统还可以先预留在途额度，等这笔交易达到计费条件再扣款。确认落标，或确认已经过了约定的计费有效期，才释放预留。计费通知来了两次，账务也要用同一个事件键对账。
+还得看花钱的进度。<strong>Pacing（预算节奏控制）</strong>可以在上午花得太快时少参加一些竞价。多台机器同时报价时，预算系统还可以先预留在途额度，等这笔交易达到计费条件再扣款。确认落标，或确认已经过了约定的计费有效期，才释放预留。计费通知来了两次，账务也要用同一个事件键对账。
 （<a
 href="https://research.google/pubs/a-field-guide-for-pacing-budget-and-ros-constraints/">Google
 Research 预算节奏研究</a>）</p>
@@ -220,10 +220,10 @@ API</a>）</p>
 <section id="认回了点击功劳给谁" class="level3">
 <h3>认回了点击，功劳给谁？</h3>
 <p>假如我早上只看了广告 A，下午依次点了 B 和
-C，隔天自己搜店付款。平台得先把这笔订单和这些广告互动关联起来。用合格的点击作为依据，叫<strong>点击归因（Click-Through）</strong>。采用**末次点击（Last-Click）<strong>规则时，C
+C，隔天自己搜店付款。平台得先把这笔订单和这些广告互动关联起来。用合格的点击作为依据，叫<strong>点击归因（Click-Through）</strong>。采用<strong>末次点击（Last-Click）</strong>规则时，C
 在窗口内且有效，整笔订单就记给 C。C
 如果被判定是机器刷出来的点击，就排掉它，再看 B
-是否合格。只有有效曝光可匹配时，支持</strong>曝光归因（View-Through）**的平台可以按自己的规则记给
+是否合格。只有有效曝光可匹配时，支持<strong>曝光归因（View-Through）</strong>的平台可以按自己的规则记给
 A。点击和曝光的窗口、优先级由平台设定。<strong>多触点归因</strong>则可以把一笔转化的功劳分给多个合格互动。
 （<a href="https://support.google.com/google-ads/answer/6259715">Google
 Ads 归因模型</a>、<a
@@ -266,7 +266,7 @@ href="https://tencentads.com/Faqlist/Detail/687">腾讯广告报表时间口径<
 href="https://training.tencentads.com/uploads/202205/enIrBeWy_RzC2oQ.pdf">腾讯广告企微归因与转化转发</a>、<a
 href="https://cloud.tencent.com/document/product/1674/86013">腾讯云企微链路说明</a>）</p>
 <p>小周在
-**CRM（客户关系管理系统）**里记录跟进。阿宁发「你好」算开口，确认「50
+<strong>CRM（客户关系管理系统）</strong>里记录跟进。阿宁发「你好」算开口，确认「50
 只、要印
 Logo、下周三交货」才算有效线索。阿宁就算分别加了两位销售，系统可以保留两条客户关系，按「企业首次新增客户」的口径只计一次。</p>
 <p>小周各花 600 元测了两条广告。A 带来 60 个新好友、3 条有效线索。B 带来
@@ -274,8 +274,8 @@ Logo、下周三交货」才算有效线索。阿宁就算分别加了两位销�
 每人 <strong>20 元</strong>。算有效线索成本，A 每条 <strong>200
 元</strong>，B 每条 <strong>50
 元</strong>。所以小周真正想做团购时，还想把有效线索和最终成交回传给投放系统。</p>
-<p>**oCPM（优化型
-CPM）**把计费方式和优化目标放在两个地方。账按展示结算，系统可以按「添加企微」或「购买」去优化。配置的是哪一种目标，以及回传的事件质量怎么样，会影响系统学着去找什么样的展示机会。
+<p><strong>oCPM（优化型
+CPM）</strong>把计费方式和优化目标放在两个地方。账按展示结算，系统可以按「添加企微」或「购买」去优化。配置的是哪一种目标，以及回传的事件质量怎么样，会影响系统学着去找什么样的展示机会。
 （<a
 href="https://support.oceanengine.com/support/content/130526?spaceId=187">巨量引擎竞价策略与计费说明</a>）</p>
 </section>
