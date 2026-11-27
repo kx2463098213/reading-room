@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用一个 160 元的杯子，讲清广告竞价、DSP 出价、点击归因及企业微信获客。">
+<meta name="theme-color" content="#f5f2e9"><title>广告技术笔记｜我买了个 160 元的杯子，广告系统先等了 100 毫秒，又等了一天</title>
+<style>
+:root{color-scheme:light;--paper:#f5f2e9;--panel:#fffcf6;--ink:#172625;--muted:#52625c;--line:#d8d9ca;--accent:#215f52;--soft:#e7eee3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.84}a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #937444;outline-offset:4px}.top{border-bottom:1px solid var(--line)}.top>div{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:13px 24px}.brand{text-decoration:none;font-weight:800;letter-spacing:.09em}.source{font-size:.88rem}.layout{display:grid;grid-template-columns:195px minmax(0,800px);gap:40px;max-width:1120px;margin:40px auto;padding:0 24px;align-items:start}.toc{position:sticky;top:24px;padding:16px 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.toc b{display:block;padding:2px 5px;font-size:.9rem;letter-spacing:.13em}.toc a{display:flex;gap:.7em;text-decoration:none;padding:4px 5px;border-radius:6px;color:var(--ink);font-size:.89rem}.toc a:hover{background:var(--soft)}.toc a span{color:var(--accent);font-variant-numeric:tabular-nums}.paper{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,62px);min-width:0}.eyebrow{font-size:.82rem;letter-spacing:.13em;font-weight:800;color:var(--accent);margin:0 0 14px}.deck{color:var(--muted);font-size:1.02rem;border-top:1px solid var(--line);padding-top:14px;margin:18px 0 30px}h1,h2,h3{line-height:1.34;text-wrap:pretty}h1{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(2rem,4.2vw,3.18rem);margin:0;letter-spacing:-.02em}h2{font-size:clamp(1.4rem,2.7vw,1.9rem);margin:2em 0 .75em;letter-spacing:-.015em;border-top:1px solid var(--line);padding-top:1em}h3{font-size:1.19rem;margin:1.8em 0 .55em}section{scroll-margin-top:24px}p,ul{margin:0 0 1em}li{margin:.15em 0}ul{padding-inline-start:1.45em}code{font-family:ui-monospace,monospace;font-size:.91em;overflow-wrap:anywhere;background:var(--soft);border-radius:4px;padding:.09em .2em}pre{overflow-x:auto;background:var(--soft);padding:14px;border-radius:9px;font-size:.91em}pre code{background:none;padding:0}.table-scroll{overflow:auto;margin:1.05em 0 1.45em;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:570px;font-size:.92em}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--soft)}tr:last-child td{border-bottom:0}.flow{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin:1.25em 0 1.5em}.flow figcaption{font-weight:800;color:var(--accent);margin-bottom:.55em}.flow ol{margin:0;padding-left:1.7em}.flow li{padding:.28em .58em;background:var(--panel);border-radius:5px;margin:.4em 0}.fork{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 0}.fork p{margin:0;padding:8px 10px;border:1px solid #c7d6c7;border-radius:6px;font-size:.88em}.end{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem}@media(max-width:820px){.layout{display:block;margin:18px auto;padding:0 14px}.toc{position:static;margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}.toc b{grid-column:1/-1}.top>div{padding:10px 14px}.paper{padding:22px}.fork{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.top,.toc,.end{display:none}.layout{display:block;margin:0;padding:0}.paper{border:0;padding:0}body{background:white}}
+</style><body id="top"><header class="top"><div><a class="brand" href="./">广告技术笔记</a><a class="source" href="article.md">Markdown 原稿</a></div></header><div class="layout"><nav class="toc" aria-label="文章目录"><b>目录</b><a href="#45-元的报价为什么输给了-35-元"><span>01</span>竞价与计费</a><a href="#dsp-怎么挑中杯子又怎么算出-35-元"><span>02</span>DSP 与出价</a><a href="#我第二天付了-160-元昨天的点击怎么找回来"><span>03</span>点击与订单归因</a><a href="#阿宁加了企微小周为什么还要等"><span>04</span>企微获客</a><a href="#两笔订单会怎样改变下一次投放"><span>05</span>转化反馈</a><a href="#平时会接到哪些产品"><span>06</span>行业产品</a><a href="#开发时用这两笔单怎么验收"><span>07</span>开发验收</a></nav><main class="paper"><article><section id="我买了个-160-元的杯子广告系统先等了-100-毫秒又等了一天"
+class="level1">
+<p class="eyebrow">广告技术笔记 · 01</p><h1>我买了个 160 元的杯子，广告系统先等了 100 毫秒，又等了一天</h1><p class="deck">从一次广告展示，到两笔订单，串起竞价、点击归因与企微获客。</p>
+<p>周一早上，我在地铁上看一篇徒步攻略。读到「记得带够水」，下面刷出一只保温杯。我点进去看了眼容量，嫌地铁上信号差，直到周二午休才付掉那
+160 元。</p>
+<p>同事阿宁也刷到了这家店的广告。他要给公司订 50 只，先得问能不能印
+Logo、下周三能不能交货。广告上的按钮写着「加企业微信，问团购价」。他加了店主小周，聊了几天才下单。</p>
+<p>小周为了让我们看到这两条广告，先要买下各自手机上的一次展示机会。等出了订单，他还要知道该记给哪条广告。</p>
+<section id="45-元的报价为什么输给了-35-元" class="level2">
+<h2>45 元的报价为什么输给了 35 元？</h2>
+<p>我刷到徒步攻略的底部时，资讯 App 发现那里有个广告位可以卖。</p>
+<ul>
+<li>**Ad Server（广告服务器）**在媒体侧，负责选放和把素材发给 App。</li>
+<li>**SSP（供应方平台）**帮媒体管理可卖的广告位、设底价、接入买家。</li>
+<li>**DSP（需求方平台）**替小周这样的广告主挑展示机会、算报价。</li>
+<li>**Ad
+Exchange（广告交易平台）**负责收价、校验和按规则选赢家。它可以和 SSP
+做在同一个产品里。</li>
+</ul>
+<p>针对这一次展示机会现场报价，叫
+<strong>RTB（实时竞价）</strong>。双方可以用 <strong>OpenRTB</strong>
+协议交流。交易平台发来的请求号叫 <code>r104</code>，里面有一个展示机会
+<code>imp.id="1"</code>。买方用 <code>impid="1"</code>
+指明自己在报哪个机会。<code>bidfloor=25</code>、<code>bidfloorcur="CNY"</code>
+表示底价为人民币 25 元
+<strong>CPM（每千次展示的价格）</strong>。<code>tmax=100</code>
+表示买方报价有 100 毫秒送达，网络传输也在时限里。 （<a
+href="https://github.com/InteractiveAdvertisingBureau/openrtb2.x/blob/main/2.6.md">OpenRTB
+2.6 规范</a>）</p>
+<p>三家 DSP 分别报了 35、34 和 45 元 CPM。前两家准时，45 元那家到第 120
+毫秒才送到。<strong>35 元赢了。第 100
+毫秒时，交易平台已经停止收价。</strong> 这场用
+<code>at=1</code>，也就是一价拍卖，35 元就是赢家这次成交用的 CPM。</p>
+<figure class="flow"><figcaption>一次展示机会的旅程</figcaption><ol><li>手机 App · 请求广告</li><li>媒体 Ad Server · 提交展示机会</li><li>SSP / Ad Exchange · 并行向多家 DSP 询价</li><li>DSP · 报价或不报价；交易平台选出有效报价</li><li>媒体 Ad Server · 向手机下发素材</li></ol><div class="fork"><p><strong>实际展示：</strong>App 回传曝光 → 媒体提交信号 → 满足约定条件后计费。</p><p><strong>曝光前划走：</strong>本例没有有效曝光事件。</p></div></figure>
+<p>假如我手一滑，在图片展示前就翻过去了，小周虽已赢标，这次也没有达到故事里约定的计费条件。实际发生的是，我的手机展示了杯子并回传有效曝光，于是这次展示计
+<code>35 ÷ 1,000 = 0.035 元</code>。OpenRTB 分别定义了赢标通知
+<code>nurl</code> 和计费通知
+<code>burl</code>，后者按交易平台约定的条件触发。 （<a
+href="https://github.com/InteractiveAdvertisingBureau/openrtb2.x/blob/main/2.6.md#423---object-bid">OpenRTB
+报价与通知字段</a>）</p>
+<p>接入别的交易平台，还要看拍卖规则。简单的二价拍卖按次高有效报价成交。OpenRTB
+的 <code>at=2</code> 称为 <strong>Second Price
+Plus</strong>，底价和成交价的具体计算按交易协议执行。一个实际的行业变化是，Google
+Ad Manager 在 2019
+年开始把经其售卖的程序化展示和视频广告切换到统一一价拍卖。 （<a
+href="https://github.com/InteractiveAdvertisingBureau/openrtb2.x/blob/main/2.6.md#321---object-bidrequest">OpenRTB
+请求字段</a>、<a
+href="https://blog.google/products/admanager/rolling-out-first-price-auctions-google-ad-manager-partners/">Google
+的一价拍卖切换公告</a>）</p>
+<section id="怎么把询价压进-100-毫秒" class="level3">
+<h3>怎么把询价压进 100 毫秒？</h3>
+<ul>
+<li><strong>并行发请求，预留回包时间。</strong> 平台同时问多家
+DSP，收齐回复就可以提前结束，剩下的到点截止。开源的服务端竞价工具 Prebid
+Server 可以从总时限中扣掉已花的处理时间，再为网络和回包留出余量。 （<a
+href="https://docs.prebid.org/prebid-server/endpoints/openrtb2/pbs-endpoint-auction.html#timeout">Prebid
+Server 超时配置</a>）</li>
+<li><strong>减少网络往返和无效询价。</strong>
+买方和交易端就近部署，复用连接。根据广告格式、地域和买方容量选询价对象，用
+**QPS（每秒请求数）**限流。 （<a
+href="https://developers.google.com/authorized-buyers/rtb/get-started/response-guide">Google
+RTB 连接复用</a>、<a
+href="https://developers.google.com/authorized-buyers/rtb/callout-quota-system">买方流量配额</a>）</li>
+<li><strong>提前准备会查的数据。</strong>
+版位规则、买方路由和底价尽量在流量到来前准备好。比如 Prebid Server
+把动态底价的获取放到常规竞价流程之外，再在竞价时读缓存。归因和对账可以在回包之后处理。
+（<a
+href="https://docs.prebid.org/prebid-server/features/pbs-floors.html">Prebid
+Server 底价缓存</a>）</li>
+</ul>
+<p>出了问题，工程师会按买方看尾部延迟。假如 <strong>P99</strong> 是 90
+毫秒，大约 99% 的被测请求在 90 毫秒内完成。然后再看 45
+元那笔耗时花在了网络、排队还是模型计算上。报表也要分清主动不报价、超时、报价低于底价和素材校验失败。如果媒体把这场底价提高到
+40
+元，准时的两份报价都会被筛掉。底价调高以后，媒体要一起看有多少机会最终付费，以及每千次请求实际带来多少收入。</p>
+</section>
+</section>
+<section id="dsp-怎么挑中杯子又怎么算出-35-元" class="level2">
+<h2>DSP 怎么挑中杯子，又怎么算出 35 元？</h2>
+<p>小周有两条计划。第一条在可配送的城市里投户外内容，这次徒步攻略符合它的<strong>上下文定向</strong>。第二条是<strong>重定向</strong>，投给近七天看过杯子的人，同时排除近三十天已付款的人。</p>
+<p>能保存并复用的这套条件叫<strong>定向包</strong>。「近七天访客」和「近三十天买家」是它引用的两个<strong>人群包</strong>。**DMP（数据管理平台）**可以根据获准使用的浏览、加购、付款记录计算成员，再按有效期更新。商家还可以拿一批真实买家当种子，利用模型找行为相似的人，叫
+<strong>Lookalike（相似人群拓展）</strong>。竞价时，DSP
+查人群成员和定向规则，再结合当前内容、设备环境等可用信号，估计这一回展示的效果。
+（<a
+href="https://open.oceanengine.com/labels/8/docs/1696710568047631">巨量引擎人群包说明</a>、<a
+href="https://open.oceanengine.com/labels/7/docs/1815573577937932">巨量引擎定向包接口</a>）</p>
+<p>候选广告多的时候，可以先用低成本的条件和模型缩小范围，把计算留给更可能投出的那批。这是一种常见的拆法。</p>
+<figure class="flow"><figcaption>DSP 从候选到出价</figcaption><ol><li>召回 · 找出符合资格的广告</li><li>粗排 · 快速筛掉低分候选</li><li>精排 · 估计点击和购买概率</li><li>重排 · 按投放规则调整顺序</li><li>出价 · 结合胜率、预算和节奏</li></ol></figure>
+<p>小周希望平均花 40 元得到一笔购买，这就是这条计划的<strong>目标
+CPA（每次转化的目标成本）</strong>。模型估计
+<code>pCTR=2%</code>，也就是看到广告后有 2%
+的概率点进去。<code>pCVR=5%</code> 在这里指点进去以后有 5%
+的概率买。按这个预测，一千次展示大约会有 20 次点击和 1 笔购买。DSP
+就能把目标成本折成<strong>预估 eCPM（等效千次展示价格）</strong>。</p>
+<p><code>1,000 × pCTR × 点击后 pCVR × 目标 CPA = 1,000 × 2% × 5% × 40 = 40 元/千次展示</code></p>
+<p>上面两项概率相乘，得到的是「展示后既点击又购买」的概率。模型也可以直接预测这个值。
+（<a href="https://arxiv.org/abs/1804.07931">ESMM 预测论文</a>）</p>
+<p>折算成同一单位后，按点击报价的广告也能跟直接报 CPM
+的广告比较。比如每次点击报 2 元、预估点击率 2%，同样折合 40 元
+CPM。媒体做收入报表时也用 eCPM 这个词，计算时用
+<code>1,000 × 报表广告收入 ÷ 展示量</code>。 （<a
+href="https://support.google.com/admanager/answer/2892009">Google Ad
+Manager 的点击报价折算</a>、<a
+href="https://support.google.com/admob/answer/15337570">AdMob
+报表口径</a>）</p>
+<p><strong>40 元 CPM 是 DSP 的参考估值，实际报价还要看胜率。</strong>
+一价拍卖用买方自己的报价来结算，报低一些省钱，赢的机会也可能变小。假设类似版位报
+30 元能赢三成，报 35
+元能赢七成。在这个简化模型里，每千次参竞机会的预期余量分别为
+<code>(40 − 30) × 30% = 3 元</code>、<code>(40 − 35) × 70% = 3.5 元</code>。DSP
+就选了 35 元。根据估值和胜率调整报价，叫 <strong>Bid Shading</strong>。
+（<a href="https://arxiv.org/abs/2009.09259">Bid Shading
+胜率估计论文</a>）</p>
+<p>DSP
+还得看花钱的进度。**Pacing（预算节奏控制）**可以在上午花得太快时少参加一些竞价。多台机器同时报价时，预算系统还可以先预留在途额度，等这笔交易达到计费条件再扣款。确认落标，或确认已经过了约定的计费有效期，才释放预留。计费通知来了两次，账务也要用同一个事件键对账。
+（<a
+href="https://research.google/pubs/a-field-guide-for-pacing-budget-and-ros-constraints/">Google
+Research 预算节奏研究</a>）</p>
+<section id="如果-dsp-和-ssp-是同一家公司的呢" class="level3">
+<h3>如果 DSP 和 SSP 是同一家公司的呢？</h3>
+<p>换一场拍卖。自家 DSP 给媒体的净价是 35 元 CPM，外部买家给 36
+元。净价是扣掉约定费用后，媒体实际能收到的价格。集团做成自家的单子还能赚买方服务费，<strong>商业上确实可能更希望自家赢</strong>。比如自营
+DSP 多赚的毛利可能超过 1 元 CPM。这里的 1
+元是媒体少收的净价，集团的利润差还要算两侧业务的增量收益。两份报价都合格、其他条件相同、交易规则按媒体净价排序时，36
+元应当赢。</p>
+<p>给内部买方看完外部报价再补一次价，通常称为「最后看价」。在中国大陆，《反垄断法》第二十二条规制有市场支配地位的经营者无正当理由对条件相同的交易相对方实行差别待遇。市场监管总局
+2026
+年发布的《互联网平台反垄断合规指引》提出可筛查排序和广告投放算法，并鼓励纠偏和留存审计记录。《互联网广告管理办法》规定互联网广告活动应当公平竞争，利用算法推荐等方式发布时，还要把相关规则和投放记录记入广告档案。
+（<a
+href="https://ipc.court.gov.cn/zh-cn/news/view-6248.html">《反垄断法》</a>、<a
+href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fldzfys/art/2026/art_ad10c5301fcb426cb839153ca9f5a274.html">《互联网平台反垄断合规指引》第二十七条</a>、<a
+href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d93a579afd45413e8576e4623fab348f.html">《互联网广告管理办法》</a>）</p>
+<p>工程上可以把这个假设做成测试。<strong>买方账号在收价期间读不到其他买家的实时报价。</strong>
+交易侧记录原始报价、到达时间、校验结果、媒体净价、排序值、规则版本和成交结果。审计人员拿当时的输入和规则重放，要能解释这笔广告为什么给了
+36 元的买家。</p>
+</section>
+</section>
+<section id="我第二天付了-160-元昨天的点击怎么找回来" class="level2">
+<h2>我第二天付了 160 元，昨天的点击怎么找回来？</h2>
+<p>周一 08:12，我点开了杯子。广告平台为这次点击记下 <strong>CID（Click
+ID，点击标识）</strong>
+<code>c817</code>。我先到了小周能控制的页面。小周的服务端登记了这次点击，生成追踪码
+<code>t52</code>，然后按合作电商支持的方式把它带到店铺。周二支付后，授权订单数据把这个码带了回来。</p>
+<pre class="text"><code>广告平台    周一 08:12  小周的投放账户记下点击 c817
+商家后台    追踪码 t52 对应这个账户下的 c817
+电商订单    周二 12:20  订单 o5821  已付 160 元  追踪码 t52</code></pre>
+<p>现在小周能从订单顺着 <code>t52 → c817</code>
+查回那次点击，这叫<strong>确定性匹配</strong>。他把付款事件和点击标识回传给广告平台，平台还要检查账号、点击有效性和<strong>归因窗口</strong>（广告互动后允许把转化记给它的时长，比如点击后七天）。</p>
+<p>效果广告常做这种回传，因为广告平台能看到点击，店铺才知道钱有没有付。把两份记录接起来，商家能算平均获得一笔购买要花多少广告费，DSP
+也能学到哪些点击会走到付款。腾讯广告的公开资料给出了同类链路，<code>click_id</code>
+随网页或小程序入口下发，商家再把这个标识和真实业务事件一起回传。 （<a
+href="https://file.tencentads.com/files/pdf/2020/5/665b844ef79a49e2acc48d3a16f4efe8.pdf">腾讯广告点击与转化回传示例</a>）</p>
+<section id="自有落地页一跳二跳和小程序有什么区别" class="level3">
+<h3>自有落地页、一跳、二跳和小程序有什么区别？</h3>
+<p>自有落地页说的是<strong>谁控制入口页面</strong>，一跳和二跳说的是<strong>用户怎么到目标页</strong>，小程序参数说的是<strong>入口能携带什么</strong>。小周完全可以先用自己的网页承接，再跳进小程序。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr class="header">
+<th>方式</th>
+<th>我怎么走</th>
+<th>订单怎么对回点击</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>自有落地页内成交</strong></td>
+<td>广告 → 自家网站或小程序 → 自家结账</td>
+<td>在自家服务端把点击标识绑定到访问记录或获准使用的账号，付款时从订单回查。</td>
+</tr>
+<tr class="even">
+<td><strong>一跳直达第三方</strong></td>
+<td>广告 → 目标商品或店铺</td>
+<td>直达入口要能传标识或建立映射，且授权订单数据里要有能对回来的信息。</td>
+</tr>
+<tr class="odd">
+<td><strong>二跳到第三方</strong></td>
+<td>广告 → 中间落地页 → 目标商品或店铺</td>
+<td>中间页能解释商品、登记点击并生成追踪码。第二跳和订单侧还要保住这层关联。</td>
+</tr>
+<tr class="even">
+<td><strong>小程序自定义参数</strong></td>
+<td>入口带入 <code>track=t52</code> 等约定参数</td>
+<td>小程序读取本次入口，把追踪码写进服务端访问或订单记录，支付后才能回查。</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="flow"><figcaption>从点击到归因</figcaption><ol><li>广告平台 · 记录点击 <code>c817</code></li><li>一跳直达店铺 / 二跳先在中间页登记 <code>c817 → t52</code>，携标识进入店铺</li><li>订单服务 · 确认付款并查找关联</li></ol><div class="fork"><p><strong>查到点击：</strong>提交支付事件和点击标识，平台按有效性、窗口和规则归因。</p><p><strong>没有点击：</strong>标记未匹配；有渠道信息则记渠道。</p></div></figure>
+<p>假如所有广告都带同一个「户外推广」参数，订单可以算到这个渠道。要对到某次点击，值就要能区分单次点击，或者平台能提供等价的映射。小程序还有一处容易踩坑。上一次从广告
+A 打开，这一次从 B
+唤起，代码要读<strong>本次</strong>入口参数。比如抖音小程序提供
+<code>tt.getEnterOptionsSync()</code>，联调时要覆盖冷启动和热启动。 （<a
+href="https://tencentads.com/Special/detail/749">腾讯广告应用直达示例</a>、<a
+href="https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/api/foundation/lifecycle/tt-get-enter-options-sync">抖音小程序入口参数
+API</a>）</p>
+</section>
+<section id="认回了点击功劳给谁" class="level3">
+<h3>认回了点击，功劳给谁？</h3>
+<p>假如我早上只看了广告 A，下午依次点了 B 和
+C，隔天自己搜店付款。平台得先把这笔订单和这些广告互动关联起来。用合格的点击作为依据，叫<strong>点击归因（Click-Through）</strong>。采用**末次点击（Last-Click）<strong>规则时，C
+在窗口内且有效，整笔订单就记给 C。C
+如果被判定是机器刷出来的点击，就排掉它，再看 B
+是否合格。只有有效曝光可匹配时，支持</strong>曝光归因（View-Through）**的平台可以按自己的规则记给
+A。点击和曝光的窗口、优先级由平台设定。<strong>多触点归因</strong>则可以把一笔转化的功劳分给多个合格互动。
+（<a href="https://support.google.com/google-ads/answer/6259715">Google
+Ads 归因模型</a>、<a
+href="https://support.google.com/google-ads/answer/6270625">曝光归因口径</a>、<a
+href="https://tencentads.com/Faqlist/Detail/689">腾讯广告无效点击过滤</a>）</p>
+<p>丢了
+<code>t52</code>，还可以查其他获准使用的关联依据，例如业务两端都能识别的登录账号。App
+安装广告还有系统提供的方式，例如 iOS 的
+<strong>AdAttributionKit</strong>
+通过保护用户身份的回执报告归因。有些平台也会用已观察到的数据<strong>建模估算漏记的转化量</strong>。对小周的逐单对账来说，缺少可核验关联的订单仍记作未匹配。
+（<a
+href="https://developer.apple.com/documentation/adattributionkit">Apple
+AdAttributionKit</a>、<a
+href="https://support.google.com/google-ads/answer/12443859">Google Ads
+转化建模</a>）</p>
+</section>
+<section id="钱付了后台怎么还是-0-单" class="level3">
+<h3>钱付了，后台怎么还是 0 单？</h3>
+<p>小周刷新后台，发现付款后的广告转化还是
+0。工程师按这笔单查过去。订单有
+<code>t52</code>，映射也在，卡在回传超时。</p>
+<p>订单服务可以在同一个数据库事务里保存付款状态和一条「待发送」记录。网络超时，后台就带原来的事件时间和同一个<strong>事件
+ID</strong>重试，由接收端按约定的键去重。一笔点击可能带来多笔订单，所以去重用的是转化事件
+ID。这叫 <strong>Transactional
+Outbox（事务发件箱）</strong>。排障时继续看平台是否接收、是否匹配并归因，以及报表按哪个时间统计。同一笔隔天付款的订单，按广告请求日或回传日可能显示在不同日期。
+（<a
+href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">事务发件箱模式</a>、<a
+href="https://tencentads.com/Faqlist/Detail/662">腾讯广告转化联调</a>、<a
+href="https://tencentads.com/Faqlist/Detail/687">腾讯广告报表时间口径</a>）</p>
+</section>
+</section>
+<section id="阿宁加了企微小周为什么还要等" class="level2">
+<h2>阿宁加了企微，小周为什么还要等？</h2>
+<p>阿宁点「问团购价」以后，先打开企微，再完成添加。店里收到的<strong>加粉</strong>事件，是企微确认新增了外部联系人。扫码、打开名片、成功添加、发第一条消息、给出采购需求、付款，都可以分别记录。</p>
+<p><strong>渠道码</strong>能让小周知道阿宁从哪个入口来。<strong><code>ExternalUserID</code></strong>
+能让他在当前授权范围内找到这位企微客户。要追回是哪一次广告互动带来的，还需要平台认可的关联。腾讯广告公开的企微接入资料展示过一条做法，平台在归因添加后把
+<code>trace_id</code>
+等数据返给广告主，后续开口、下单就能通过获准使用的关联信息接回原来的记录。
+（<a
+href="https://training.tencentads.com/uploads/202205/enIrBeWy_RzC2oQ.pdf">腾讯广告企微归因与转化转发</a>、<a
+href="https://cloud.tencent.com/document/product/1674/86013">腾讯云企微链路说明</a>）</p>
+<p>小周在
+**CRM（客户关系管理系统）**里记录跟进。阿宁发「你好」算开口，确认「50
+只、要印
+Logo、下周三交货」才算有效线索。阿宁就算分别加了两位销售，系统可以保留两条客户关系，按「企业首次新增客户」的口径只计一次。</p>
+<p>小周各花 600 元测了两条广告。A 带来 60 个新好友、3 条有效线索。B 带来
+30 个新好友、12 条有效线索。算加粉成本，A 每人 <strong>10 元</strong>，B
+每人 <strong>20 元</strong>。算有效线索成本，A 每条 <strong>200
+元</strong>，B 每条 <strong>50
+元</strong>。所以小周真正想做团购时，还想把有效线索和最终成交回传给投放系统。</p>
+<p>**oCPM（优化型
+CPM）**把计费方式和优化目标放在两个地方。账按展示结算，系统可以按「添加企微」或「购买」去优化。配置的是哪一种目标，以及回传的事件质量怎么样，会影响系统学着去找什么样的展示机会。
+（<a
+href="https://support.oceanengine.com/support/content/130526?spaceId=187">巨量引擎竞价策略与计费说明</a>）</p>
+</section>
+<section id="两笔订单会怎样改变下一次投放" class="level2">
+<h2>两笔订单会怎样改变下一次投放？</h2>
+<p>付款后一段时间，我又刷到杯子。排查发现，归因报表已经收到订单，竞价服务还在读旧版的已购人群。小周这条重定向计划原本就排除买家，工程师顺着「付款事件
+→ 人群更新 → 竞价读到的版本」把故障找了出来。</p>
+<p>训练也面临时间差。周一晚上看，<code>c817</code>
+有点击，付款还没发生。模型训练可以等样本过了观察期再定标签，或者显式估计转化延迟。周一当时可用的内容和行为可以当输入，周二才知道的付款用来当训练标签。
+（<a href="https://arxiv.org/abs/2012.03245">延迟转化预测论文</a>）</p>
+<p>小周算 <strong>ROAS（广告支出回报）</strong>，用的是
+<code>这批广告归因到的销售额 ÷ 这批广告的支出</code>。那笔 160
+元的订单只是分子的一部分。至于广告实际多带来了多少销售，可以在合适的流量上做随机对照，比较投放组和对照组的总转化。
+（<a href="https://support.google.com/google-ads/answer/12003020">Google
+广告增量实验</a>）</p>
+</section>
+<section id="平时会接到哪些产品" class="level2">
+<h2>平时会接到哪些产品？</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr class="header">
+<th>产品</th>
+<th>主要角色</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>腾讯广告、优量汇</strong></td>
+<td>腾讯广告面向广告主提供投放和企微获客，优量汇给合作媒体和开发者提供广告变现。
+（<a
+href="https://tencentads.com/Product/Detail/1270">腾讯企微获客</a>、<a
+href="https://file.tencentads.com/files/pdf/2024/4/c7f2400b94424d7ca7da53115f58a777.pdf">优量汇介绍</a>）</td>
+</tr>
+<tr class="even">
+<td><strong>巨量引擎、穿山甲、GroMore</strong></td>
+<td>巨量引擎提供广告投放和转化接口，穿山甲提供应用广告变现，GroMore
+聚合多家广告网络。 （<a
+href="https://open.oceanengine.com/">巨量引擎开放平台</a>、<a
+href="https://www.csjplatform.com/supportcenter/5839">GroMore</a>）</td>
+</tr>
+<tr class="odd">
+<td><strong>汇量科技 Mintegral</strong></td>
+<td>同时提供移动应用买量和开发者变现。 （<a
+href="https://www.mintegral.com/en">Mintegral</a>）</td>
+</tr>
+<tr class="even">
+<td><strong>The Trade Desk、Google DV360</strong></td>
+<td>面向广告主和代理商的买方 DSP。 （<a
+href="https://www.thetradedesk.com/our-demand-side-platform">The Trade
+Desk</a>、<a
+href="https://support.google.com/displayvideo/answer/9230278">DV360
+交易平台接入</a>）</td>
+</tr>
+<tr class="odd">
+<td><strong>Google Ad Manager、Magnite、PubMatic</strong></td>
+<td>都面向媒体。Google Ad Manager
+提供广告服务器和广告位售卖能力，Magnite 和 PubMatic 提供卖方平台。 （<a
+href="https://support.google.com/admanager/answer/4599464">Google Ad
+Manager</a>、<a
+href="https://investor.magnite.com/investor-overview">Magnite</a>、<a
+href="https://pubmatic.com/solutions/publishers/">PubMatic</a>）</td>
+</tr>
+<tr class="even">
+<td><strong>Amazon Ads Agent 的 DVA+、Amazon Publisher
+Services</strong></td>
+<td>DVA+ 承接原 Amazon DSP 的买方能力，Amazon Publisher Services
+提供媒体变现。 （<a
+href="https://advertising.amazon.com/solutions/products/amazon-dsp">Amazon
+买方产品</a>、<a
+href="https://aps.amazon.com/aps/services/web-publishers/">Amazon
+媒体服务</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="开发时用这两笔单怎么验收" class="level2">
+<h2>开发时，用这两笔单怎么验收？</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr class="header">
+<th>模块</th>
+<th>核心逻辑</th>
+<th>上线前跑一遍</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SSP / Ad Exchange</strong></td>
+<td>管版位、限时询价、校验排序，保留成交依据。</td>
+<td>让 45 元的报价晚到，验证系统按时收价。把 35 元、36
+元的媒体净价用原规则重放，核对成交结果。</td>
+</tr>
+<tr class="even">
+<td><strong>DSP</strong></td>
+<td>筛计划和素材、估转化、按胜率与预算出价。</td>
+<td>多台机器同时为同一个计划报价，检查在途预留加已扣款是否超过预算。让计费通知重试，确认只入账一次。</td>
+</tr>
+<tr class="odd">
+<td><strong>DMP / 人群服务</strong></td>
+<td>生产人群成员、有效期和版本，供在线定向查询。</td>
+<td>同一人同时在访客和买家包里，检查排除规则，并能查到竞价用的是哪一版。</td>
+</tr>
+<tr class="even">
+<td><strong>交付与计费</strong></td>
+<td>下发素材，接收端上事件，按合同认定可计费展示。</td>
+<td>模拟赢标后立即划走，再模拟一次有效曝光，分别核对计费和媒体对账结果。</td>
+</tr>
+<tr class="odd">
+<td><strong>CID 与归因</strong></td>
+<td>把点击关联到真实订单，可靠回传，按窗口和模型归因。</td>
+<td>一跳、二跳和小程序冷、热启动各跑一笔。再测漏带参数、窗口过期和支付回传重试。</td>
+</tr>
+<tr class="even">
+<td><strong>企微获客与 CRM</strong></td>
+<td>识别新增、开口、有效线索和成交，按授权回传。</td>
+<td>扫码后未添加、一个客户加两名销售、几天后才成交，各事件能按自己的口径入账。</td>
+</tr>
+</tbody>
+</table></div>
+<p>再坐地铁时，我又打开那篇攻略。竞价服务已经读到新的已购人群，小周的重定向计划把我排除了。阿宁那笔团购付款晚几天才进
+CRM，又成了团购计划可以使用的一条转化样本。交易平台照常在 100
+毫秒内收价，小周的 DSP 已经能带着后来收到的结果去估下一次报价。</p>
+<p><em>文中的人物、编号、报价和经营数据为教学示例。</em></p>
+</section>
+</section>
+</article><footer class="end"><a href="#top">回到顶部 ↑</a></footer></main></div></body></html>
