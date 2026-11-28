@@ -171,19 +171,27 @@ body:has(.reader-tools.is-docked)::after{
 <section id="快滑到文章底部时谁在帮-app-找广告" class="level2">
 <h2>快滑到文章底部时，谁在帮 App 找广告？</h2>
 <p>运营这个资讯 App 的公司，就是这场交易里的<strong>媒体方</strong>。它早就在文章底部留好一块显示广告的位置，这就是<strong>广告位</strong>。这一次，App 选在我快滑到那里时请求广告，问「这回放哪条？」下一个读者滑到同一个位置，又可能产生一次展示机会。媒体这回拿出来卖的，是<strong>在我这次浏览里展示一条广告的机会</strong>。</p>
-<p>请求先到媒体接入的 <strong>Ad Server（广告服务器）</strong>。它得回答 App 的问题，最后给这个位置放什么。比如媒体已经跟某品牌签约，要优先完成约定的展示，它会先看这次该不该投那条广告。本例里，这次展示机会可以拿出去竞价。</p>
-<p>广告服务器把机会交给 <strong>SSP（供应方平台）</strong>。同一个资讯 App 可以通过广告交易平台、广告网络或直连买方卖出展示。对媒体方来说，这些是<strong>接入买家需求的渠道</strong>。SSP 按媒体的设置选择送到哪些渠道，并带上允许的广告格式和底价。这次底价是 25 元 <strong>CPM</strong>，也就是每千次展示报价至少 25 元。</p>
+<p>在杯子这个例子里，资讯 App 把广告请求统一发给媒体侧的 <strong>Ad Server（广告服务器）</strong>。它负责决定最后给这个位置放什么。比如媒体已经跟某品牌签约，要优先完成约定的展示，它会先看这次该不该投那条广告。这次展示机会走的是外部竞价。</p>
+<p>广告服务器把机会交给 <strong>SSP（供应方平台）</strong>。运营这个 App 的团队可以让广告网络帮忙找买家，也可以把机会送到广告交易平台，或直接接入某个买方。同一个资讯 App 是广告展示的<strong>媒体</strong>，这几条路是媒体用来卖展示的<strong>交易渠道</strong>。有了 SSP，运营团队能在一处管理多个买方来源。小周查投放报表时，这个 App 也可以是他的一个<strong>投放渠道</strong>，因为我的点击从这里来。</p>
+<p>SSP 要决定把这次机会送到哪儿。它从缓存里读出这块版位的规则，知道这里收图片广告，可以通过哪几家询价，底价是 25 元 <strong>CPM</strong>，也就是每千次展示至少报 25 元。规则早就备好了。至于小周愿意出多少，交易平台还要拿着这一次展示机会去问买方。</p>
 <p>这次机会进了 <strong>Ad Exchange（广告交易平台）</strong>。它同时向几家买方询价，给同一批报价划定收价时间，再检查报价是否及时、有没有达到底价、素材是否合格，按本场规则把胜出的候选和价格送回媒体侧。这种针对一次展示机会现场报价的方式，叫 <strong>RTB（实时竞价）</strong>。</p>
-<p>小周用的 <strong>DSP（需求方平台）</strong>也收到了询价。小周早就把预算、想投的城市和杯子广告图交给了它。DSP 可以同时管理多个广告主的计划，每收到一次询价，就从这些计划中检查有没有符合版位、定向和预算要求的广告。有合适的才挑素材、估价和回价。这回它挑了小周的杯子。</p>
+<p>小周用的 <strong>DSP（需求方平台）</strong>也收到了询价。小周早就把预算、想投的城市和杯子广告图交给了它。这样他在一处定好规则，DSP 就能按同一套目标去多个媒体买展示。收到这份询价后，DSP 在自己管理的计划里检查，有没有符合版位、定向和预算要求的广告。有合适的才挑素材、估价和回价。这回它挑了小周的杯子。</p>
 </section>
 <section id="45-元的报价为什么输给了-35-元" class="level2">
 <h2>45 元的报价为什么输给了 35 元？</h2>
 <p>三家 DSP 分别报了 35、34 和 45 元 CPM。35 元和 34 元都按时到了，45 元那家到第 120 毫秒才回价。<strong>交易平台在第 100 毫秒停止收价，35 元成了最高的合格报价。</strong> 这场用一价拍卖，赢家自己的 35 元报价就是成交用的 CPM。</p>
 <p>拍卖结果经 SSP 回到媒体侧。媒体的广告服务器选用了杯子广告，把素材或加载地址发给手机。我看到杯子时，App 回传了有效曝光。按这笔交易的约定，这次展示计 <code>35 ÷ 1,000 = 0.035 元</code>。假如我在图片出现前就划走，按本例的约定，这次赢标就不会产生计费。</p>
-<figure class="flow"><figcaption>一次展示机会的旅程</figcaption><ol><li>手机 App · 滑到广告位附近，请求广告</li><li>媒体 Ad Server · 送出这次展示机会</li><li>SSP · 带上版位和底价，提交拍卖</li><li>Ad Exchange · 并行向多家 DSP 询价，告知时限</li><li>DSP · 报价或不参竞；Ad Exchange 返回合格赢家</li><li>SSP · 返回可选广告；媒体 Ad Server 选定广告，下发素材或地址</li></ol><div class="fork"><p><strong>实际展示：</strong>App 把曝光事件传给媒体 Ad Server，信号经 SSP 传给 Ad Exchange，按交易约定认定计费。</p><p><strong>曝光前划走：</strong>本例不产生计费曝光。</p></div></figure>
+<figure class="flow"><figcaption>一次展示机会的旅程</figcaption><ol><li>手机 App · 滑到广告位附近，请求广告</li><li>媒体 Ad Server · 送出这次展示机会</li><li>SSP · 从缓存读取版位规则和底价，再提交拍卖</li><li>Ad Exchange · 并行向多家 DSP 询价，告知时限</li><li>DSP · 报价或不参竞；Ad Exchange 返回合格赢家</li><li>SSP · 返回可选广告；媒体 Ad Server 选定广告，下发素材或地址</li></ol><div class="fork"><p><strong>实际展示：</strong>App 把曝光事件传给媒体 Ad Server，信号经 SSP 传给 Ad Exchange，按交易约定认定计费。</p><p><strong>曝光前划走：</strong>本例不产生计费曝光。</p></div></figure>
+<section id="如果-app-提前把广告取回来了呢" class="level3">
+<h3>如果 App 提前把广告取回来了呢？</h3>
+<p>假如资讯 App 开了<strong>预加载</strong>，我刚点进攻略，它就可以先请求这块版位的广告。要走竞价的话，买家在我还读着开头时就已经报完价。等我滑到底部，手机可以直接用仍有效的结果，我也少等一次加载。广告实际展示后，App 才按规则记录曝光。穿山甲 GroMore 的聚合 SDK 就支持这种提前请求并缓存广告的方式。 （<a href="https://www.csjplatform.com/supportcenter/28640">GroMore 广告预缓存</a>、<a href="https://www.csjplatform.com/supportcenter/28745">GroMore 接入文档</a>）</p>
+<p>同一个版位也可以由媒体直接填上广告。比如媒体已经答应给某品牌投这个位置，广告服务器可以按约定直接选那条广告。没有合适的付费广告时，也可以用自家推广兜底。 （<a href="https://support.google.com/admanager/answer/1143651">Google Ad Manager 选放流程</a>）</p>
+<p>如果我看到的是视频，播放器还可以在开播时从缓存取回竞价已经返回的广告描述。旧报价能不能用于后续机会，要看交易规则和有效期。例如 Prebid.js 在开启报价缓存后，可以把同一页、同一广告单元里尚未使用且有效的旧报价纳入比较，同时仍向买方发出新的询价。 （<a href="https://docs.prebid.org/prebid-server/features/pbs-caching.html">Prebid Server 素材缓存</a>、<a href="https://docs.prebid.org/dev-docs/faq.html#does-prebidjs-cache-bids">Prebid.js 报价缓存规则</a>）</p>
+</section>
 <section id="这四个系统分别是谁的" class="level3">
 <h3>这四个系统分别是谁的？</h3>
-<p><strong>资讯 App 的运营方掌握版位，小周是拿预算买展示的广告主。</strong> 他们可以自己开发系统，也可以使用广告技术公司的产品。看行业图时，可以先问系统服务谁，再问它由哪家公司运营。对小周来说，同一个资讯 App 也可以是一个投放渠道，表示他在哪里触达读者。</p>
+<p><strong>资讯 App 的运营方掌握版位，小周是拿预算买展示的广告主。</strong> 他们可以自己开发系统，也可以使用广告技术公司的产品。看行业图时，可以先问系统服务谁，再问它由哪家公司运营。</p>
+<p>App 的请求发给谁，取决于它接入了哪套服务。媒体直接集成变现平台的 SDK 时，请求可以由 SDK 发到卖方平台，由平台在内部组织交易和交付。比如 Smaato 的文档就把移动 App 直接调用自家平台记为广告请求。这家资讯 App 用的是媒体侧广告服务器统一接入的方式。 （<a href="https://developers.smaato.com/publishers/glossary/">Smaato 发布商平台术语</a>）</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -242,15 +250,9 @@ body:has(.reader-tools.is-docked)::after{
 <ul>
 <li><strong>并行发请求，预留回包时间。</strong> 平台同时问多家 DSP，收齐回复就可以提前结束，剩下的到点截止。开源的服务端竞价工具 Prebid Server 可以从总时限中扣掉已花的处理时间，再为网络和回包留出余量。 （<a href="https://docs.prebid.org/prebid-server/endpoints/openrtb2/pbs-endpoint-auction.html#timeout">Prebid Server 超时配置</a>）</li>
 <li><strong>减少网络往返和无效询价。</strong> 买方和交易端就近部署，复用连接。根据广告格式、地域和买方容量选询价对象，用 <strong>QPS（每秒请求数）</strong>限流。 （<a href="https://developers.google.com/authorized-buyers/rtb/get-started/response-guide">Google RTB 连接复用</a>、<a href="https://developers.google.com/authorized-buyers/rtb/callout-quota-system">买方流量配额</a>）</li>
-<li><strong>提前缓存规则。</strong> 版位规则、买家名单和底价可以在流量到来前准备好。比如 Prebid Server 会提前拉取动态底价，竞价时直接读缓存。系统省下的是查询底价的时间，参加这场实时竞价的报价仍要在时限内送达。归因和对账可以在回包之后处理。 （<a href="https://docs.prebid.org/prebid-server/features/pbs-floors.html">Prebid Server 底价缓存</a>）</li>
+<li><strong>把配置查询移出收价时段。</strong> 比如 Prebid Server 会提前拉取动态底价，正式询价时直接读缓存。这样 100 毫秒里的更多时间可以留给收报价。归因和对账可以在回包之后处理。 （<a href="https://docs.prebid.org/prebid-server/features/pbs-floors.html">Prebid Server 底价缓存</a>）</li>
 </ul>
 <p>为了查清 45 元那家为什么来晚了，工程师会把请求耗时按买方分开看。<strong>P99</strong> 如果是 90 毫秒，意思是大约 99% 的被测请求在 90 毫秒内完成。再看那笔请求的时间花在网络、排队还是模型计算上。主动不报价、超时、低于底价和素材校验失败也要分开记录。假如媒体把底价提到 40 元，准时的两份报价都会被筛掉。媒体调整底价时，要一起看最终付费展示的比例，以及每千次请求实际带来多少收入。</p>
-</section>
-<section id="我看到广告时系统还要再询一次价吗" class="level3">
-<h3>我看到广告时，系统还要再询一次价吗？</h3>
-<p>杯子的故事里，App 在我快滑到版位时才请求。也有 App 会<strong>预加载广告</strong>，比如提前向广告系统请求，等用户滑到版位时直接展示仍有效的结果。穿山甲 GroMore 的聚合 SDK 就支持提前请求并缓存广告。若预加载走的是竞价，询价在加载时已经发生，曝光仍在实际展示时记录。 （<a href="https://www.csjplatform.com/supportcenter/28640">GroMore 广告预缓存</a>、<a href="https://www.csjplatform.com/supportcenter/28745">GroMore 接入文档</a>）</p>
-<p>媒体收到一条新的广告请求，也可以按投放约定直接交付已经卖给品牌的广告，或者在合适时用自家推广兜底。拿去竞价的机会才需要按相应的交易规则选择询价对象。 （<a href="https://support.google.com/admanager/answer/1143651">Google Ad Manager 选放流程</a>）</p>
-<p>还有一种缓存发生在询价之后。Prebid Server 可以存下这次竞价返回的视频广告描述，等播放器需要时取回。要让旧报价参加后续竞价，则要看平台允许的范围和报价有效期。例如 Prebid.js 开启报价缓存后，可以在同一页、同一广告单元重新考虑尚未使用且有效的旧报价，同时仍向买方发出新的询价。 （<a href="https://docs.prebid.org/prebid-server/features/pbs-caching.html">Prebid Server 缓存</a>、<a href="https://docs.prebid.org/dev-docs/faq.html#does-prebidjs-cache-bids">Prebid.js 报价缓存规则</a>）</p>
 </section>
 </section>
 <section id="dsp-怎么挑中杯子又怎么算出-35-元" class="level2">
@@ -274,7 +276,12 @@ body:has(.reader-tools.is-docked)::after{
 商家后台    追踪码 t52 对应这个账户下的 c817
 电商订单    周二 12:20  订单 o5821  已付 160 元  追踪码 t52</code></pre>
 <p>小周能从订单顺着 <code>t52 → c817</code> 查回那次点击，这叫<strong>确定性匹配</strong>。他把付款事件和 <code>c817</code> 交给投放平台，由平台的<strong>归因服务</strong>核对账号、点击有效性和<strong>归因窗口</strong>。例如把点击后的七天划作窗口，订单就要在这七天内完成付款，才有资格记给那次点击。</p>
-<p>这就是效果广告常做转化回传的原因。投放平台看到的是点击，店铺掌握的是付款。把记录接起来，商家可以算平均获得一笔购买要花多少广告费，DSP 也有了真实购买事件可用来优化出价。腾讯广告公开过类似接法，<code>click_id</code> 随网页或小程序入口下发，商家再把这个标识和真实业务事件一起回传。 （<a href="https://file.tencentads.com/files/pdf/2020/5/665b844ef79a49e2acc48d3a16f4efe8.pdf">腾讯广告点击与转化回传示例</a>）</p>
+<section id="为什么要让订单认回这次点击" class="level3">
+<h3>为什么要让订单认回这次点击？</h3>
+<p>假如小周只告诉投放平台「订单 o5821 付了 160 元」，平台手里虽然有昨天的点击记录，光凭店铺的订单号还对不上哪条广告。带回 <code>c817</code>，平台就可以查到当时对应哪条投放计划、哪张广告图，再按规则给这笔购买记账。</p>
+<p>这会影响小周下一次怎么花钱。假设杯子计划一共花了 400 元，按同一归因口径记到 10 笔购买，其中包括我的订单。他就能算出平均每笔购买花了 <strong><code>400 ÷ 10 = 40 元</code></strong>，也能进一步比较不同广告图各花了多少钱、带回多少单。要是报表和店铺的订单数对不上，工程师还能顺着订单、追踪码、点击记录查出少在哪一步。</p>
+<p>投放系统也会用到这份结果。如果这条计划只记录曝光和点击，系统能知道哪张图更容易被点。把真实付款接回来以后，按购买优化的计划就有了购买样本。DSP 可以用这类样本更新前面用来估价的购买概率。腾讯广告公开过类似接法，<code>click_id</code> 随网页或小程序入口下发，商家再把它和实际转化一起回传。 （<a href="https://file.tencentads.com/files/pdf/2020/5/665b844ef79a49e2acc48d3a16f4efe8.pdf">腾讯广告点击与转化回传示例</a>、<a href="https://tencentads.com/Faqlist/Detail/654">腾讯广告转化归因指引</a>）</p>
+</section>
 <section id="自有落地页一跳二跳和小程序有什么区别" class="level3">
 <h3>自有落地页、一跳、二跳和小程序有什么区别？</h3>
 <p>如果小周改成从广告直达店铺，这笔单还能对回来吗？要看订单侧有没有保住这次点击的关联。直接进店叫<strong>一跳</strong>，先打开中间页、再进店叫<strong>二跳</strong>。<strong>自有落地页</strong>说的是页面由商家控制，<strong>小程序参数</strong>说的是进入应用时能带什么。小周可以先用自己的网页承接，再带参数进入小程序。</p>
@@ -437,7 +444,7 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 </tbody>
 </table></div>
-<p>再坐地铁时，我又打开那篇攻略。快滑到老位置，App 照常发起请求。这回 DSP 读到了新的已购人群，把我排除在杯子的重定向计划之外。阿宁的团购付款记录晚几天回到 CRM，再由小周回传给团购计划。下一场竞价仍在 100 毫秒内收价，小周的两条计划各多了一条可以用来优化的转化记录。</p>
+<p>再坐地铁时，我又打开那篇攻略。快滑到老位置，App 照常发起请求。这回 DSP 读到了新的已购人群，把我排除在杯子的重定向计划之外。阿宁的团购付款记录晚几天回到 CRM，再由小周回传给团购计划。下一场走实时竞价的请求到了，交易平台还是按时收价。小周的两条计划已经各多了一条真实付款记录，可以用来判断下一次展示值多少。</p>
 <p><em>文中的人物、编号、报价和经营数据为教学示例。</em></p>
 </section>
 </section>
