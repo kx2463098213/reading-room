@@ -170,9 +170,9 @@ body:has(.reader-tools.is-docked)::after{
 .room-links .next-article:hover{background:#fff4e2;text-decoration:underline}
 .reader-tools.spread-tools .room-links{display:none}
 @media(max-width:480px){.reader-tools:not([hidden]):not(.spread-tools) .room-links{display:contents}.room-links .next-article{grid-row:2;grid-column:1/-1;justify-self:start;margin-bottom:3px}.room-links .cup-mark{grid-row:1;grid-column:1}}
-</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#一ai-视频创作从用户要求到生成请求"><span>01</span>AI 视频创作</a><a href="#二脚本拆解从样片反推用新素材换写"><span>02</span>脚本拆解</a><a href="#三创作-agent从创作对话到生成卡片"><span>03</span>创作 Agent</a><a href="#四长视频局部复刻重做选中区间再放回原片"><span>04</span>长视频局部复刻</a><a href="#五短片逐镜复刻每个镜头独立换写和生成"><span>05</span>短片逐镜复刻</a><a href="#六短片整段复刻用画面和动作参考生成一段视频"><span>06</span>短片整段复刻</a><a href="#七ai-剪辑按内容拆分素材再编排成片"><span>07</span>AI 剪辑</a><a href="#八批量剪辑按分组和组合规则出片"><span>08</span>批量剪辑</a><a href="#九cli-mcp供脚本和外部-agent-调用的视频创作"><span>09</span>CLI / MCP</a><a href="#十素材与后期功能"><span>10</span>素材与后期</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="从素材到成片ai-视频工作流" class="level1">
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#一ai-视频创作从用户要求到生成请求"><span>01</span>AI 视频创作</a><a href="#二脚本拆解从样片反推用新素材换写"><span>02</span>脚本拆解</a><a href="#三创作-agent从创作对话到生成卡片"><span>03</span>创作 Agent</a><a href="#四长视频局部复刻重做选中区间再放回原片"><span>04</span>长视频局部复刻</a><a href="#五短片逐镜复刻每个镜头独立换写和生成"><span>05</span>短片逐镜复刻</a><a href="#六短片整段复刻用画面和动作约束生成"><span>06</span>短片整段复刻</a><a href="#七ai-剪辑按内容拆分素材再编排成片"><span>07</span>AI 剪辑</a><a href="#八批量剪辑按分组和组合规则出片"><span>08</span>批量剪辑</a><a href="#九cli-mcp供脚本和外部-agent-调用的视频创作"><span>09</span>CLI / MCP</a><a href="#十素材与后期功能"><span>10</span>素材与后期</a><a href="#任务怎样保存版本与进度"><span>11</span>任务版本与进度</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="从素材到成片ai-视频工作流" class="level1">
 <h1>从素材到成片｜AI 视频工作流</h1>
-<p>一条保温杯样片从杯身特写开始，接着拍开盖、倒水。脚本拆解会把它变成带时间的文字。逐镜复刻会换一个杯子，把每个镜头重做一遍。整段复刻会把构图和动作变成参考，让视频模型一次生成一段。手头已有几条实拍时，AI 剪辑则从原素材里选出能用的片段，再编排成片。</p>
+<p>一条保温杯样片从杯身特写拍到开盖、倒水。想弄清拍法，可以把画面和台词拆成脚本。想换一个杯子照着拍，可以借用样片的构图和动作。手头已有实拍素材时，还可以直接选片段、排顺序、剪成片。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -182,15 +182,15 @@ body:has(.reader-tools.is-docked)::after{
 <thead>
 <tr class="header">
 <th>功能</th>
-<th>从什么开始</th>
-<th>得到什么</th>
+<th>输入</th>
+<th>产物</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>AI 视频创作</td>
-<td>想法、生成提示词或参考素材</td>
-<td>一条新视频</td>
+<td>想法、提示词或参考素材</td>
+<td>新生成的视频</td>
 </tr>
 <tr class="even">
 <td>脚本拆解</td>
@@ -200,7 +200,7 @@ body:has(.reader-tools.is-docked)::after{
 <tr class="odd">
 <td>创作 Agent</td>
 <td>创作需求、素材、多轮对话</td>
-<td>创作方案、脚本和可提交的生成卡片</td>
+<td>方案、脚本和可提交的生成卡片</td>
 </tr>
 <tr class="even">
 <td>长视频局部复刻</td>
@@ -210,7 +210,7 @@ body:has(.reader-tools.is-docked)::after{
 <tr class="odd">
 <td>短片逐镜复刻</td>
 <td>样片、替换图片</td>
-<td>可分别重做的镜头和拼接后的成片</td>
+<td>独立生成的镜头和拼接成片</td>
 </tr>
 <tr class="even">
 <td>短片整段复刻</td>
@@ -220,7 +220,7 @@ body:has(.reader-tools.is-docked)::after{
 <tr class="odd">
 <td>AI 剪辑</td>
 <td>多条实拍素材和成片要求</td>
-<td>按内容选片、编排并渲染的成片</td>
+<td>按内容选片、编排和渲染的成片</td>
 </tr>
 <tr class="even">
 <td>批量剪辑</td>
@@ -236,7 +236,7 @@ body:has(.reader-tools.is-docked)::after{
 </table></div>
 <section id="一ai-视频创作从用户要求到生成请求" class="level2">
 <h2>一、AI 视频创作｜从用户要求到生成请求</h2>
-<p>生成视频前有两个决定。其一是<strong>谁来写提示词</strong>，其二是<strong>素材在请求中扮演什么角色</strong>。</p>
+<p>提示词模式决定<strong>谁来写提示词</strong>，参考方式决定<strong>模型怎么用素材</strong>。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -254,31 +254,39 @@ body:has(.reader-tools.is-docked)::after{
 <tr class="odd">
 <td>提示词</td>
 <td>手动</td>
-<td>使用用户写好的提示词，系统根据实际素材补充相应的引用说明和约束</td>
+<td>用户提供定稿，系统按实际素材补充引用说明和适用约束</td>
 </tr>
 <tr class="even">
 <td>提示词</td>
 <td>自动</td>
-<td>根据场景模板、任务参数、用户要求和素材写词，可按设置在生成前确认或编辑</td>
+<td>系统根据场景、参数、用户要求和素材写词，可按设置先确认或编辑</td>
 </tr>
 <tr class="odd">
 <td>参考方式</td>
 <td>多模态参考</td>
-<td>按模型能力传入图片、视频或音频，分别提供外观、动作或声音线索</td>
+<td>按模型能力传入图片、视频或音频，分别提供外观、动作或声音</td>
 </tr>
 <tr class="even">
 <td>参考方式</td>
 <td>首尾帧</td>
-<td>两张图分别作为开头和结尾，以手动提示词描述中间要发生的变化</td>
+<td>把两张图分别标为开头和结尾，手动提示词描述中间的变化</td>
 </tr>
 </tbody>
 </table></div>
-<p>自动模式里，写词模型的<strong>系统消息</strong>由平台基础规则和场景的系统模板组成。它约定怎样看素材、怎样描述镜头、输出什么格式。<strong>用户消息</strong>包括场景的用户模板、用户补充要求、任务参数和素材信息。画幅、时长等占位符先换成本次任务的值，能读取的图片和视频也会随消息提交。比如场景是「商品开箱」，用户要求「桌上只出现手和杯子」，蓝色旋盖杯的结构由图片提供。写词模型把三者合成同一份拍摄指令。</p>
-<p>成片生成时，最终提示词与<strong>实际素材、素材角色、画幅和时长</strong>一起提交。首尾帧会分开标记，参考音频则由支持它的手动生成链路提交。</p>
-<figure class="flow"><figcaption>生成请求</figcaption><ol><li>自动写词：基础规则、系统模板，以及场景用户模板、用户要求、参数和实际素材 → 多模态模型 → 最终提示词（可先确认或编辑）</li><li>手动写词：使用用户写好的提示词</li><li>两路汇合：绑定素材角色、画幅和时长</li><li>提交视频模型并保存生成结果</li></ol></figure>
-<section id="早期人物模式处理了哪些素材" class="level3">
-<h3>早期人物模式处理了哪些素材</h3>
-<p>最早的打码链路用于自动提示词下的样片复刻。它同时准备<strong>一段处理过的样片视频</strong>和<strong>一张新生成的人物参考图</strong>。普通参考图片是在后续版本才加入这条素材处理链路的。</p>
+<figure class="flow"><figcaption>生成请求</figcaption><ol><li>自动写词：基础规则与场景系统模板、场景用户模板、需求与实际素材 → 多模态模型 → 提示词定稿（可先确认）</li><li>手动写词：使用用户写好的提示词</li><li>两路汇合：绑定素材角色、画幅和时长</li><li>提交视频模型</li></ol></figure>
+<section id="自动提示词怎样组装" class="level3">
+<h3>自动提示词怎样组装</h3>
+<p>写词模型会收到两类消息。</p>
+<ul>
+<li><strong>系统消息</strong>合并基础规则和场景的系统模板，约定如何理解素材、描述镜头及输出结果。</li>
+<li><strong>用户消息</strong>带上场景的用户模板、补充要求、任务参数和素材信息。画幅、时长等占位符先换成本次任务的值，可读取的图片和视频随消息一起发给模型。</li>
+</ul>
+<p>比如场景要求拍开箱，用户要求桌上只有手和杯子，参考图里是一只蓝色旋盖杯。写词模型据此描述镜头如何跟着手拿起杯子、拧开杯盖。</p>
+<p>提交视频模型时，系统把<strong>最终提示词、实际素材、素材角色和生成参数</strong>一起放进请求。首尾帧各有自己的角色。参考音频随支持该能力的手动生成请求提交。</p>
+</section>
+<section id="早期人物打码处理了哪些素材" class="level3">
+<h3>早期人物打码处理了哪些素材</h3>
+<p>AI 视频创作早期的自动样片模式会准备两份素材。一份是<strong>打码后的样片视频</strong>，另一份是<strong>另行生成并做过局部模糊的人物图</strong>。后续版本才增加对普通参考图片的处理。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -287,58 +295,73 @@ body:has(.reader-tools.is-docked)::after{
 </colgroup>
 <thead>
 <tr class="header">
-<th>素材</th>
-<th>处理方式</th>
-<th>最终用途</th>
+<th>输入</th>
+<th>处理后得到什么</th>
+<th>用在哪里</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>样片视频</td>
-<td>浏览器用 MediaPipe 定位人脸区域，用 Canvas 处理画面，再由 MediaRecorder 导出无音轨的 WebM 副本。早期流程可预览处理版再上传</td>
-<td>作为样片参考，提供动作、构图和镜头节奏</td>
+<td>浏览器导出无音轨的打码 WebM 副本，可先预览再上传</td>
+<td>作为视频参考提供动作、构图和运镜</td>
 </tr>
 <tr class="even">
 <td>单独提供的人物参考图</td>
-<td>用户上传原始照片，或从样片里选一帧。该图上传后交给图生图模型，由它另生成一张人物图。服务端下载新图，再做局部模糊并保存</td>
-<td><strong>后处理过的新图</strong>作为独立图片参考，追加到视频生成请求中</td>
+<td>原始照片或样片选帧交给图生图模型。服务端下载生成的新图，再局部模糊并保存</td>
+<td>后处理过的新图作为独立图片参考，追加到视频请求中</td>
 </tr>
 <tr class="odd">
-<td>其余参考图片</td>
-<td>初版按普通图片上传。后续版本开启人物模式时，也会在浏览器检测和处理选中的参考图，再另存处理副本</td>
-<td>界面可展示原图，生成任务使用处理副本。它们是已有图片的副本，与另行生成的人物图是两类素材</td>
+<td>普通参考图片</td>
+<td>初版原样上传。后续版本在浏览器检测并处理这些图，另存打码副本</td>
+<td>界面展示原图，生成任务读取处理副本</td>
 </tr>
 </tbody>
 </table></div>
-<p>在最初的自动流程里，写词模型读取的是任务中已准备好的样片及普通参考图。另行生成的人物图是在<strong>视频任务执行阶段</strong>准备的。后来，原样片和处理版也可以分别保存，界面展示和模型输入各有自己的素材引用。</p>
-<p>后续的新任务按模型能力准备原素材。部分模型需要先在供应商资产库登记，执行端为原素材创建或复用副本，等其就绪后提交资产引用。其他适用模型接收原素材的授权链接。历史任务重试时沿用创建时保存的素材策略。</p>
+<p>浏览器处理样片时，用 MediaPipe 定位人脸区域，用 Canvas 处理帧画面，再用 MediaRecorder 导出视频。最初的自动流程中，写词模型读取的是已经处理的样片和普通参考图。新人物图等到<strong>视频任务执行阶段</strong>才生成。后续版本还分别保存了原样片和打码版，用不同的素材引用区分界面预览与模型输入。</p>
+</section>
+<section id="新任务怎样使用原素材" class="level3">
+<h3>新任务怎样使用原素材</h3>
+<p>部分模型要求参考素材先登记到供应商资产库。执行端会为原素材创建或复用供应商副本，等副本就绪后提交资产引用。其他适用模型接收原素材的授权链接。历史任务重试时，沿用创建时保存的素材策略。</p>
 </section>
 </section>
 <section id="二脚本拆解从样片反推用新素材换写" class="level2">
 <h2>二、脚本拆解｜从样片反推，用新素材换写</h2>
-<p><strong>反推</strong>把视频文件和时长交给多模态模型。提示词让模型沿时间记录主体、动作、构图、运镜、环境和可辨认的声音。反推结果可以是自然语言时间线，例如「第 3–6 秒，镜头推近杯口，右手按下开关，杯盖弹起」。时间、拍法和动作都写清后，其他人也能据此修改。</p>
-<p><strong>换写</strong>接收反推结果或用户已有的脚本，再结合替换素材与创作要求。比如把弹盖杯换成旋盖杯时，镜头仍可以推近杯口，但手部动作要从按键改成拧盖，口播里提到的「按开」也需要一起调整。新素材约束外观、结构和可执行的动作，原脚本提供镜头节奏和叙事顺序。换写稿可以继续编辑，也可作为视频创作的手动提示词。</p>
+<p><strong>反推</strong>把视频和时长交给多模态模型。提示词要求模型按时间记录画面主体、动作、构图、运镜和可辨认的声音。一段反推结果可以写成「第 3–6 秒，镜头推近杯口，右手按下开关，杯盖弹起」。</p>
+<p><strong>换写</strong>接收反推结果或已有脚本，再加入替换素材和创作要求。换成旋盖杯后，仍可保留推近杯口的镜头。手部动作从按键改成拧盖，提到「按开」的口播也一起改。参考图约束外观和产品结构，原脚本提供节奏和叙事顺序。换写后的提示词可继续编辑，也能直接用于手动视频创作。</p>
 </section>
 <section id="三创作-agent从创作对话到生成卡片" class="level2">
 <h2>三、创作 Agent｜从创作对话到生成卡片</h2>
-<p>给一张保温杯图，说「想拍一条通勤短视频，画面干净一点」，就可以先讨论方向，再展开口播和分镜。改某个镜头时，本轮会带上近期对话、附件、已确定的画幅和上轮卡片，便于在同一版方案上修改。</p>
-<p>系统先确定用哪类创作规则。用户可以选技能或预设场景。没有显式选择时，可通过一次简短的模型调用匹配内置技能，需求还不明确时走通用创作。回复表单或重做一轮可以沿用原技能。正式写稿时，系统消息装入基础规则、场景模板、技能约束与用户已确定的偏好。对话消息带上本轮要求、近期历史和实际能读取的附件。</p>
-<p>技能的差别体现在提示词上。<strong>写分镜</strong>时，每镜要能独立提交，共用的人物和商品要沿用相同的外观描述。<strong>写带货口播</strong>时，卖点从已知事实里取，话要能在指定时长内说完。<strong>做广告策划</strong>时，先定创意方向。<strong>做商品套图</strong>时，每张图有不同用途，整组沿用同一套光线和色调。</p>
-<p>正文逐步显示，回复末尾的结构化数据由程序解析成表单、提示词卡片和建议。程序核对卡片引用的素材是否在本轮或近期附件里。用户可在卡片上改提示词、素材和参数。确认生成后，系统才创建生图或生视频任务，并把结果关联回原会话。</p>
-<figure class="flow"><figcaption>创作 Agent</figcaption><ol><li>接收需求和附件，选择场景或技能，或自动匹配技能</li><li>组装本轮规则、近期对话和素材，输出流式正文与结构化内容</li><li>缺少关键信息：通过表单补充，然后回到本轮组装</li><li>方案可生成：展示可编辑的提示词卡片，估价并确认</li><li>创建生图或生视频任务，在原会话查看结果</li></ol></figure>
+<p>给一张保温杯图，再说「想拍一条通勤短视频，画面干净一点」，就可以从创意方向谈到口播、分镜和提示词。下一轮修改某个镜头时，系统会带上近期对话、附件、已确定的画幅和上轮卡片。</p>
+<figure class="flow"><figcaption>创作 Agent</figcaption><ol><li>接收需求和附件，选择场景或技能，或自动匹配技能</li><li>结合规则、对话和素材写方案，输出正文与结构化内容</li><li>缺少关键信息：通过表单补充，然后回到本轮组装</li><li>已有提示词：展示可编辑的生成卡片，估价并确认</li><li>创建任务并关联结果</li></ol></figure>
+<section id="技能如何影响提示词" class="level3">
+<h3>技能如何影响提示词</h3>
+<p>用户可以指定技能或预设场景。自由对话时，系统可先用一次简短的模型调用匹配内置技能。需求不明确时走通用创作，回复表单或重做当前轮时可以沿用原技能。正式写稿时，基础规则、场景模板、技能约束和已确定的偏好放进系统消息。本轮要求、近期历史和能读取的附件随对话消息提交。</p>
+<p>分镜技能要求每镜的提示词都能独立提交，并统一人物和商品的外观描述。口播技能依据已知事实写卖点，把文案控制在指定时长内。广告策划先定创意方向，商品套图则让各图承担不同用途，沿用同一套光线和色调。</p>
+</section>
+<section id="从回复到生成任务" class="level3">
+<h3>从回复到生成任务</h3>
+<p>正文逐步显示，末尾的结构化数据由程序解析成表单、提示词卡片和建议。程序核对卡片引用的素材是否来自本轮或近期附件。提示词、素材和参数可在卡片上调整，<strong>确认后才创建图片或视频任务</strong>，结果会回到原会话。</p>
+</section>
 </section>
 <section id="四长视频局部复刻重做选中区间再放回原片" class="level2">
 <h2>四、长视频局部复刻｜重做选中区间，再放回原片</h2>
-<p>可以手动标出要重做的区间，也可以让模型根据原视频和要求先建议选段，再由用户调整。确认的起止时间决定后续裁哪一段。每个区间会单独裁切、提取音频、转写口播，再让多模态模型结合片段画面做分析。</p>
-<p><strong>脚本换写</strong>使用该段的分析、转写和替换参考图，写清台词、说话人和对应动作。原话有旧商品信息时，先用新素材能确认的信息做局部替换，保持其余表达与原片一致。识别出有台词且换写漏掉整段口播时，可以让模型基于原分析补写一次。<strong>生成提示词</strong>再把改后的脚本写成拍摄指令，补齐机位、画面变化和音轨要求。</p>
-<p>需要时可先确认提示词。提交视频模型的是<strong>换写后的提示词和参考图</strong>，原片片段用在裁切、转写和理解阶段。每段生成可以独立留存版本，再选定用于最终合成的一版。</p>
-<figure class="flow"><figcaption>长视频局部复刻</figcaption><ol><li>手动选段或使用 AI 建议，确认区间并裁切</li><li>转写口播、理解画面，然后换写脚本和编写提示词</li><li>按设置确认提示词并生成片段，选定各段生成版本</li><li>重新排列未替换的原片和新片段，按音轨策略合成</li></ol></figure>
-<p>替换片段可使用模型生成的声音，也可以在合成时接回原段音轨。选保留原声时，新片段的预览可能是静音的。拼接按<strong>生成片段的实际时长</strong>重排。比如原片第 12–20 秒换成 9 秒新视频，原片第 20 秒之后的内容就从成片第 21 秒接着播。后续原画面和音轨都要跟着顺延。</p>
+<p>局部复刻可以手动标出要重做的区间，也可以先让模型推荐选段，再由用户调整。确认后的起止时间决定裁哪一段。</p>
+<figure class="flow"><figcaption>长视频局部复刻</figcaption><ol><li>手动选段或使用 AI 建议，确认区间并裁切</li><li>提取口播、分析画面，然后换写脚本和编写提示词</li><li>按设置确认提示词并生成片段，选定各段生成版本</li><li>按实际时长和音轨设置合成</li></ol></figure>
+<section id="理解原片与换写脚本" class="level3">
+<h3>理解原片与换写脚本</h3>
+<p>每段分别裁切、提取音频和转写口播，多模态模型再结合片段画面做分析。脚本换写使用<strong>原片分析、口播转写和替换参考图</strong>，写清谁说什么，以及对应的动作。旧商品信息按新素材能确认的内容做局部替换。识别结果中有台词、换写稿遗漏整段口播时，系统可根据原分析补写一次。最后再把新脚本编成生成提示词，补齐机位、画面变化和音轨要求。</p>
+</section>
+<section id="生成片段与合成" class="level3">
+<h3>生成片段与合成</h3>
+<p>视频模型接收的是<strong>换写后的提示词和参考图</strong>，原片选段用在前面的转写和理解阶段。每段独立生成和保存版本，再选一版放回原片。选保留原声时，生成片段的预览可能是静音的，合成时才把原段音轨接回来。也可以使用模型随片段生成的声音。</p>
+<p>合成按<strong>实际生成时长</strong>重排。原片第 12–20 秒如果换成 9 秒的新片段，原片第 20 秒之后的画面和音轨就从成片第 21 秒接着播。</p>
+</section>
 </section>
 <section id="五短片逐镜复刻每个镜头独立换写和生成" class="level2">
 <h2>五、短片逐镜复刻｜每个镜头独立换写和生成</h2>
-<p>逐镜复刻先做<strong>拉片报告</strong>。多模态模型看样片和带时间的口播转写，按结构化分镜输出画面主体、动作、光线、机位、台词及镜头边界。程序检查各镜能否首尾相接、覆盖选区，时长是否在模型允许范围内。切点可以在可行范围内微调，调整空间不足时需要重新划分。</p>
-<p>报告确认后，换写模型才加入新人物图、商品图和用户要求。它要让替换的物体能完成新动作，保留仍适用的取景和节奏，并把台词时间换算到镜头内。例如原片第 4 秒的台词，在从第 3 秒开始的镜头里记为第 1 秒。生成稿按分镜标识组织，便于只改其中一镜。</p>
+<p>逐镜复刻先做<strong>拉片报告</strong>，逐镜记录样片怎么拍。多模态模型结合样片和带时间的口播转写，按分镜记录画面主体、动作、光线、机位、台词及镜头边界。程序检查各镜能否首尾相接、覆盖选区，时长是否在模型允许范围内。切点可以在可行范围内微调，调整空间不足时需要重新划分。</p>
+<p>报告确认后，换写模型才加入新人物图、商品图和用户要求。新物体的结构会影响动作，取景和节奏则可沿用仍适用的部分。台词时间也要换算到镜头内。例如原片第 4 秒的台词，在从第 3 秒开始的镜头里记为第 1 秒。生成稿按分镜标识组织，便于只改其中一镜。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -370,13 +393,19 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 </tbody>
 </table></div>
-<p>各镜分别提交、分别保存结果。选定各镜版本后，客户端用 FFmpeg 按顺序拼接。这样只需重做有问题的一镜，也能从多个版本里组合成片。</p>
+<p>各镜独立提交、保存结果和重做。选定各镜版本后，客户端用 FFmpeg 按顺序拼接成片。</p>
 </section>
-<section id="六短片整段复刻用画面和动作参考生成一段视频" class="level2">
-<h2>六、短片整段复刻｜用画面和动作参考生成一段视频</h2>
-<p>整段复刻准备两类线索。画面编辑后的<strong>宫格图</strong>给出构图和光线，<strong>人物或商品图</strong>帮助锁定外观。动作处理得到的<strong>参考视频</strong>则给出姿态、轨迹和运镜。任务至少使用画面参考流程或动作参考流程，两者可以一起启用。</p>
-<p><strong>画面参考</strong>先让模型结合选区视频和口播转写标出镜头。程序按镜头抽代表帧。格子够时先给每镜一帧，再把多余的格子分配给较长的镜头。宫格图交给多模态模型规划改图指令，图片模型根据这份指令和选中的替换照片改图。比如先用杯子图修改宫格里的杯子，其余人物照片仍可以留给最终视频，当作外观依据。</p>
-<p><strong>动作参考</strong>有三种处理办法。它们最后都生成一段参考视频，区别在于这段视频保留了哪些信号。</p>
+<section id="六短片整段复刻用画面和动作约束生成" class="level2">
+<h2>六、短片整段复刻｜用画面和动作约束生成</h2>
+<p>整段复刻可以选画面参考、动作参考，或两者一起用。编辑后的<strong>宫格图</strong>负责构图和光线，<strong>人物或商品图</strong>负责外观，<strong>动作参考视频</strong>负责姿态、轨迹和运镜。</p>
+<figure class="flow"><figcaption>短片整段复刻</figcaption><ol><li>选择样片区间、替换素材和参考方式，转写口播并分析镜头</li><li>仅画面：抽帧、改图并确认画面</li><li>仅动作：准备并确认动作参考</li><li>两者合用：先确认画面，再准备并确认动作参考</li><li>编写整段提示词，确认提示词、素材和参数</li><li>生成视频并处理音轨</li></ol></figure>
+<section id="从样片选帧并改图" class="level3">
+<h3>从样片选帧并改图</h3>
+<p>多模态模型根据选区视频和口播转写标出镜头。程序按镜头抽代表帧，格子够时先给每镜一帧，再把多余的格子分给较长的镜头。然后模型看宫格和选中的替换照，写出改图指令，由图片模型修改宫格。比如改图只用杯子照片替换原杯子，人物照片仍可在最终生成时作为外观参考。</p>
+</section>
+<section id="三种动作参考" class="level3">
+<h3>三种动作参考</h3>
+<p>这三种处理都得到一段参考视频，区别在于各自保留了什么。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -386,37 +415,47 @@ body:has(.reader-tools.is-docked)::after{
 <thead>
 <tr class="header">
 <th>动作参考</th>
-<th>如何生成</th>
+<th>处理方式</th>
 <th>保留的线索</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>云端深度估计</td>
-<td>云端媒体服务估计画面中各处的相对远近</td>
+<td>云端媒体服务估计画面各处的相对远近</td>
 <td>前后移动、遮挡关系、推进或拉远</td>
 </tr>
 <tr class="even">
-<td>本地估深与灰度渲染</td>
-<td>客户端估计每帧的深度，稳定相邻帧，再用灰度明暗表现体积。可在同一镜头内补齐部分深度帧</td>
+<td>本地深度估计与灰度渲染</td>
+<td>客户端估计每帧深度，平滑相邻帧，再用灰度明暗表现体积。可在同一镜头内补齐部分深度帧</td>
 <td>人物姿态、物体体积和空间层次</td>
 </tr>
 <tr class="odd">
 <td>模糊轮廓</td>
-<td>客户端用 FFmpeg 缩小、去色和模糊画面，突出大轮廓</td>
-<td>动作节奏、取景及机位变化</td>
+<td>客户端用 FFmpeg 缩小、去色和模糊画面</td>
+<td>大轮廓、动作节奏和机位变化</td>
 </tr>
 </tbody>
 </table></div>
-<p>两类参考同时启用时，先确认画面，再确认动作。写整段提示词的模型会读取拉片分析、口播转写、已确认的改图指令和按顺序排列的参考图。动作参考视频随最终提示词一起交给视频模型。例如第一张图提供构图，第二张图决定杯子外观，第一段视频提供手部运动和推进镜头。提示词沿时间写各镜，素材编号与实际视频请求对应。口播内容和时间取自转写，声源在画内还是画外、由谁说，则结合画面判断。</p>
-<figure class="flow"><figcaption>短片整段复刻</figcaption><ol><li>选择样片区间、替换素材和参考方式，转写口播并分析镜头</li><li>仅画面：抽帧、拼宫格、改图并确认画面</li><li>仅动作：生成并确认动作参考</li><li>两者合用：先确认画面，再生成并确认动作参考</li><li>按实际素材顺序写整段提示词，确认提示词、素材和参数</li><li>生成连续视频，使用生成声音或合回选区原声</li></ol></figure>
-<p>模型声音随新画面一起生成。选择保留原声时，成片会合回样片选区的音轨，原对白能沿用，口型则取决于生成画面。</p>
+</section>
+<section id="整段提示词与实际参考" class="level3">
+<h3>整段提示词与实际参考</h3>
+<p>同时启用两类参考时，先确认画面，再确认动作。写词模型读拉片分析、口播转写、已确认的改图指令和按顺序排列的参考图。台词和时间以转写为主要依据，说话人及画内外声源结合画面判断。</p>
+<p>生成时，系统按所选流程提交最终提示词与参考素材。<strong>动作参考视频在这一步交给视频模型</strong>。提示词的编号与请求中的素材顺序对应。例如第一张图给出室内构图，第二张图决定杯子外观，第一段视频提供拧盖动作和镜头推进。</p>
+<p>声音可以随画面由模型生成，也可以合回样片选区的原声。保留原声时，口型与原对白能否吻合取决于生成画面。</p>
+</section>
 </section>
 <section id="七ai-剪辑按内容拆分素材再编排成片" class="level2">
 <h2>七、AI 剪辑｜按内容拆分素材，再编排成片</h2>
-<p>几条保温杯实拍里，有人讲材质，有人演示开盖，也有几秒只拍倒水。AI 剪辑先把它们切成能单独使用的<strong>候选片段</strong>，再从候选中选出需要的段落组成<strong>剪辑方案</strong>。</p>
-<p>语音识别（ASR）把口播转成带起止时间的句子。文本模型选连续的句子编号，把一个完整卖点或一个演示步骤尽量留在同一段。程序用句子的真实时间确定切点。遇到只有背景音乐的倒水画面时，系统截取这段视频交给视觉模型，识别动作阶段，再把返回的切点从片段时间换回原素材时间。</p>
-<p>确认候选后，编排模型接收到候选编号、内容、时长、成片目标和已有方案。固定片头片尾先占用一部分时长，模型用剩余时长安排主体、转场及原声。也可按配置加入补充素材或生成片段。程序检查方案里的编号、使用次数和时长。输出格式或候选引用有误时，可以把校验结果反馈给模型做有限的修正。</p>
+<p>几条实拍素材里，有人讲杯身材质，有人演示开盖，也有几秒只拍倒水。AI 剪辑先找出能单独使用的<strong>候选片段</strong>，再挑选和排序，得到<strong>剪辑方案</strong>。</p>
+<figure class="flow"><figcaption>AI 剪辑</figcaption><ol><li>输入实拍素材与成片要求，转写并划分口播区间</li><li>有口播：从相邻口播句子选切点；无口播：看画面识别动作</li><li>收集候选片段及原素材时间，确认分镜或自动推进</li><li>按成片时长和素材约束编排，确认剪辑方案或自动推进</li><li>按渲染清单合成成片</li></ol></figure>
+<section id="拆分口播和动作" class="level3">
+<h3>拆分口播和动作</h3>
+<p>语音识别（ASR）把口播转成带起止时间的句子。文本模型选择连续句子的编号，让一个卖点或演示步骤尽量留在同一段。程序按原句时间取切点。只有背景音乐的倒水片段则交给视觉模型识别动作，系统再将返回的切点换算回原素材时间。</p>
+</section>
+<section id="从候选片段到剪辑方案" class="level3">
+<h3>从候选片段到剪辑方案</h3>
+<p>编排模型收到候选编号、内容、时长、成片目标和已有方案。预留固定片头片尾的时长后，再安排主体段落、转场及原声，也可以按配置加入补充素材或生成片段。程序校验方案引用的编号、片段使用次数和时长，必要时把错误反馈给模型做有限的修正。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -425,17 +464,17 @@ body:has(.reader-tools.is-docked)::after{
 <thead>
 <tr class="header">
 <th>设置</th>
-<th>改变哪个阶段</th>
+<th>影响</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>分镜时长</td>
-<td>拆原素材时每个候选段有多长。可按语义自然切分，也可选偏短（约 5–10 秒）、适中（约 10–15 秒）或更长的目标。切点仍需照顾句子或动作完整</td>
+<td>拆素材时每个候选段的目标长度。可以按语义自然切分，也有约 5–10 秒、10–15 秒或更长的目标，切点仍尽量保留完整句子或动作</td>
 </tr>
 <tr class="even">
 <td>成片时长</td>
-<td>编排时整条片子的目标长度，最终时长由选中的实际片段决定</td>
+<td>编排时整条视频的目标长度，实际长度由选中的片段和时间线决定</td>
 </tr>
 <tr class="odd">
 <td>人工确认</td>
@@ -443,16 +482,19 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 <tr class="even">
 <td>自动推进</td>
-<td>按任务配置通过这两个环节，继续编排与渲染</td>
+<td>分镜和剪辑方案按任务配置自动确认，随后渲染</td>
 </tr>
 </tbody>
 </table></div>
-<figure class="flow"><figcaption>AI 剪辑</figcaption><ol><li>输入商品素材、补充素材和成片要求，转写并区分有口播和无口播区间</li><li>有口播：按语义选句子和切点；无口播：按画面识别动作和切点</li><li>收集候选片段及原素材时间，确认分镜或自动推进</li><li>按成片时长和素材约束编排，确认剪辑方案或自动推进</li><li>生成渲染清单，在本地或云端剪裁、包装并合成</li></ol></figure>
-<p>渲染清单同时记录<strong>源素材的裁切时间</strong>和<strong>片段在成片里的位置</strong>。比如取源素材第 12–16 秒，放在成片第 5 秒开始，原第 13–14 秒的字幕就应在成片第 6–7 秒显示。片头片尾、配乐和字幕按新时间线合成。不同任务可以由客户端 FFmpeg 或云端媒体服务执行渲染。</p>
+</section>
+<section id="按成片时间线渲染" class="level3">
+<h3>按成片时间线渲染</h3>
+<p>渲染清单同时记录<strong>从源素材哪里截</strong>和<strong>放在成片哪里</strong>。比如取源素材第 12–16 秒，放在成片第 5 秒开始，原第 13–14 秒的字幕就要在成片第 6–7 秒显示。片头片尾、配乐和字幕都按这张清单定位，由客户端 FFmpeg 或云端媒体服务完成渲染。</p>
+</section>
 </section>
 <section id="八批量剪辑按分组和组合规则出片" class="level2">
 <h2>八、批量剪辑｜按分组和组合规则出片</h2>
-<p>可以直接把完整素材或已有分镜分组，也可以先用 AI 拆分原片，再从候选里挑选入组。每条成片按顺序从各组取一个片段。以 4 段开场、6 段演示为例。</p>
+<p>可以直接给完整素材或已有分镜分组，也可以先让 AI 拆分原片，再选片段分组。每条成片按顺序从各组取一段。以 4 段开场和 6 段演示为例。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -494,11 +536,12 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 </tbody>
 </table></div>
-<p>程序先算组合数，再根据编号算出每一组该取哪段。随机选中的编号会保存下来，便于重试时恢复同一批组合。当<strong>视频时长为准</strong>时，较短的音轨会循环补齐。当<strong>音轨时长为准</strong>时，画面按音轨长度裁切，过短的画面组合被排除。</p>
+<p>程序先算组合数，再用组合编号找到各组要取的片段。随机选中的编号会保存，重试时可以恢复同一批组合。</p>
+<p>替换音轨时，<strong>以视频时长为准</strong>会循环补齐较短的音轨。<strong>以音轨时长为准</strong>会按音轨长度裁画面，排除画面时长不足的组合。</p>
 </section>
 <section id="九cli-mcp供脚本和外部-agent-调用的视频创作" class="level2">
 <h2>九、CLI / MCP｜供脚本和外部 Agent 调用的视频创作</h2>
-<p>独立 CLI 通过浏览器设备授权连接业务账号，再调用创作 API。输出是 JSON，脚本可以接着使用素材 ID、费用估算、任务进度和下载结果。MCP 把同一套操作作为工具提供给外部 Agent，可由本地进程转接，也可连接远程服务。支持 MCP Apps 的宿主可以直接在对话里预览素材。</p>
+<p>CLI 发起设备授权，用户在浏览器确认连接。之后，命令行调用创作 API，以 JSON 返回素材 ID、估价、任务进度和结果。MCP 将同一套操作作为工具提供给外部 Agent，可通过本地进程或远程服务接入。支持 MCP Apps 的应用可以直接在对话里预览素材。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -535,34 +578,37 @@ body:has(.reader-tools.is-docked)::after{
 <h2>十、素材与后期功能</h2>
 <section id="ai-生图" class="level3">
 <h3>AI 生图</h3>
-<p><strong>文字生图</strong>提交描述和画幅、分辨率、张数等参数。<strong>参考图编辑</strong>还会提交实际图片，用图约束外观、构图或待修改的区域。画了框、箭头或文字时，客户端另导出一张标注图。原图和标注图都交给模型，提示词带上标注位置和修改指令，并要求清除成图里的辅助标记。生成图片可以加入资产库，再作为视频创作或复刻的参考。</p>
+<p>文字生图提交描述、画幅、分辨率和张数。参考图编辑再附上要参考或修改的图片。画了框、箭头或文字时，客户端会另存一张标注图，让模型同时看到<strong>原图和标注图</strong>。提示词记录标注位置及修改要求，约定在输出中清除辅助标记。成图可以加入资产库，继续用于视频创作或复刻。</p>
 </section>
 <section id="去字幕与加字幕" class="level3">
 <h3>去字幕与加字幕</h3>
-<p><strong>去字幕</strong>的输入是已经带字的画面，输出是擦除后的新视频。简单背景可用快速自动擦除。复杂背景或运动镜头可用逐帧修复，还可指定擦除时段及文字类型。逐帧修复处理单条视频时，也能指定画面区域。批量任务的区域由系统自动识别。</p>
-<p><strong>加字幕</strong>先根据源音轨生成带起止时间的字幕条目。可直接按样式烧录，也可先校对词句和时间。去字幕与识别可以并行。两项都开时，烧录用擦除后的画面和识别出的新字幕。只加字幕时，底片是原视频。</p>
+<p>去字幕从带字画面生成一份擦除后的视频。简单背景可用快速自动擦除，复杂背景或运动镜头可用逐帧修复。逐帧修复支持指定时段和文字类型，处理单条视频时还能限定画面区域。批量任务的区域由系统自动识别。</p>
+<p>加字幕从原音轨识别带起止时间的字幕条目，可先校对，再将字幕写进画面。去字幕与语音识别可以并行。两项都开时，新字幕写在擦除后的视频上。只加字幕时，直接使用原视频。</p>
 </section>
 <section id="数字人口播" class="level3">
 <h3>数字人口播</h3>
-<p>音频有两个来源。可以用文本和选定音色先合成一段语音，再确认生成。也可以直接使用已有音频。确认后的音频作为驱动素材，人物图片走图生口播视频，已有视频走口型同步。需要字幕时，还会在生成后接上识别和烧录。</p>
+<p>可以直接用已有音频，也可以选音色将文案合成语音，试听确认后再生成。人物图片和这段音频一起用来生成口播画面。使用已有视频时，根据音频重新生成口型。需要字幕时，生成后再做语音识别和字幕合成。</p>
 </section>
 <section id="声音克隆" class="level3">
 <h3>声音克隆</h3>
-<p>输入是已获授权的声音样本。服务生成试听音频和音色标识，完成激活后保存成可重复选择的音色。以后做数字人口播时，文案可以用这份音色合成新的语音，和本次的图片或视频组成口播任务。</p>
+<p>服务从已获授权的声音样本生成试听音频和音色标识。音色激活后保存，可以在口播任务中选择它，把新文案合成为驱动人物图片或视频的语音。</p>
 </section>
 <section id="资产库商品素材与通用素材" class="level3">
 <h3>资产库、商品素材与通用素材</h3>
-<p>商品素材按商品组织，通用素材可以跨商品搭配。个人素材视图用于找上传文件和生成结果，资产库还提供个人、团队或平台共享的素材入口。预览可以用封面或代理文件，实际任务持有原文件的引用。遇到要求专用资产库的模型，任务准备阶段会为同一原素材等待或复用供应商副本。</p>
+<p>商品素材按商品归档，通用素材可以跨商品使用。个人素材页用于查找上传文件和生成结果。资产库提供个人空间、团队共享素材和平台素材。界面可用封面或预览文件展示素材，实际任务保存原文件的引用。模型需要专用资产库时，再准备或复用对应的供应商副本。</p>
 </section>
 <section id="素材导入与预处理" class="level3">
 <h3>素材导入与预处理</h3>
-<p>本地文件可以直接进入处理链路，链接素材先解析并获取实际媒体。媒体探测提供时长、尺寸和格式，之后按选定的预设处理画面、声音并重新编码。较强的处理预设会多做一些画面或音轨处理，耗时也会更长。输出是一个新的文件版本，可以留在本地、上传到云端，或归到具体商品的素材中。</p>
+<p>本地文件可以直接处理，链接素材先解析并获取媒体。程序读取时长、尺寸和格式，再按预设处理画面、声音并重编码。处理项较多的预设也更耗时。输出保存为新文件，可以留在本地、上传到云端或归入商品素材。</p>
 </section>
 <section id="账号授权与内容发现" class="level3">
 <h3>账号授权与内容发现</h3>
-<p>连接已授权的业务账号后，可以按类别和条件浏览榜单商品、趋势及关联视频。选中的商品和视频可整理进商品素材。这样榜单页面用于发现候选，后续的脚本拆解、复刻或剪辑使用的是已引用的实际文件。</p>
-<p>任务创建时保存<strong>模型、模板和素材引用的快照</strong>，执行中记录已完成阶段和供应商任务 ID。修改提示词可以提交新版本。已有任务恢复时按自己的快照继续，已被供应商接收的任务可以用原 ID 查结果。这样，原片、处理副本和最终产物即使分别保存，也能追到同一次任务。</p>
+<p>连接已授权的业务账号后，可以按条件浏览榜单商品、趋势和关联视频。选中的商品及视频可导入商品素材，供后续拆解、复刻或剪辑使用。</p>
 </section>
+</section>
+<section id="任务怎样保存版本与进度" class="level2">
+<h2>任务怎样保存版本与进度</h2>
+<p>创建任务时保存<strong>模型、模板和素材引用的快照</strong>。执行时再记录已完成的阶段和供应商任务 ID。修改提示词可以提交新版本，旧任务恢复时按自己的快照继续。供应商已接收的任务用原 ID 查询结果。凭这些记录，可以追溯一条成片用了哪个原片、哪些处理副本和哪个生成版本。</p>
 </section>
 </section>
 <span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main><div class="read-progress" id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div></div><script>
