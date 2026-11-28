@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从素材、提示词到生成、复刻与剪辑成片的 AI 视频工作流。">
+<meta name="theme-color" content="#fff4e8"><title>从素材到成片｜AI 视频工作流</title>
+<link rel="canonical" href="https://kx2463098213.github.io/reading-room/ai-video-workflows/">
+<style>
+:root{color-scheme:light;--paper:#f3f6fa;--panel:#fff;--ink:#152438;--muted:#495c73;--accent:#1c508d;--line:#dce4ee;--soft:#eef4fa;--navy:#12253c;--ochre:#ebb974}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #936320;outline-offset:4px}.layout{display:grid;grid-template-columns:197px minmax(0,840px);gap:32px;max-width:1120px;margin:27px auto 55px;padding:0 24px;align-items:start}.toc{position:sticky;top:23px;padding:13px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.toc b{display:block;margin:0 5px 6px;padding:4px 5px 8px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted);letter-spacing:.09em}.toc a{display:flex;gap:.67em;align-items:baseline;padding:6px 9px;border-radius:7px;color:var(--ink);font-size:.86rem;line-height:1.6;text-decoration:none}.toc a:hover,.toc a:focus-visible{background:#eaf2fb;color:var(--accent)}.toc a span{color:var(--accent);font:.77rem ui-monospace,monospace}.paper{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4.4vw,54px);box-shadow:0 5px 22px #15243807}
+h1,h2,h3{line-height:1.42;text-wrap:pretty}h1{font-size:clamp(1.6rem,3.17vw,2.32rem);font-weight:770;margin:0 0 .58em;letter-spacing:-.016em}h2{font-size:clamp(1.37rem,2.3vw,1.73rem);margin:1.8em 0 .66em;border-top:1px solid var(--line);padding-top:1em;letter-spacing:-.012em}h3{font-size:1.14rem;margin:1.7em 0 .55em}section{scroll-margin-top:22px}section:target>h2{color:var(--accent)}p,ul{margin:0 0 .98em}li{margin:.16em 0}ul{padding-inline-start:1.35em}code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere;background:var(--soft);border-radius:4px;padding:.09em .2em}pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:13px;border-radius:9px;font-size:.88em}pre code{background:none;padding:0}.table-scroll{overflow:auto;margin:1.1em 0 1.42em;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:540px;font-size:.9em;line-height:1.65}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#eaf0f8;color:#263e5a}tbody tr:nth-child(even){background:#f8fafc}tbody tr:last-child td{border-bottom:0}.flow{background:var(--soft);border:1px solid #d8e4f2;border-radius:10px;padding:15px 17px;margin:1.25em 0 1.42em}.flow figcaption{font-weight:780;color:var(--accent);margin-bottom:.55em}.flow ol{margin:0;padding-left:1.6em}.flow li{padding:.32em .65em;background:var(--panel);border-radius:5px;margin:.4em 0}.flow li::marker{color:var(--accent);font-weight:750}.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 0}.fork p{margin:0;padding:8px 10px;border:1px solid #d2deed;border-radius:6px;font-size:.87em}.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:15px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:790px){.layout{display:block;margin:14px auto 35px;padding:0 14px}.toc{position:static;margin:0 0 13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}.toc b{grid-column:1/-1}.paper{padding:20px}.fork{grid-template-columns:1fr}}@media(max-width:390px){.layout{padding:0 10px}.paper{padding:16px}.toc a{padding:5px 6px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.toc,.end{display:none}.layout{display:block;margin:0;padding:0}.paper{border:0;padding:0;box-shadow:none}body{background:#fff}}
+
+/* Reading palette: midnight blue, mist, and copper. */
+:root{--paper:#e8eff8;--panel:#fffdfa;--ink:#132740;--muted:#415674;--accent:#1b4e91;--line:#ccd9ea;--soft:#eaf2fd;--copper:#984013;--peach:#fde5d3}
+body{background:radial-gradient(ellipse at 6% 0,#d4e4fc 0,transparent 65%) no-repeat,var(--paper);background-size:100% 42rem}
+.paper{--inset:clamp(20px,4.4vw,54px);padding:0 var(--inset) var(--inset);overflow:hidden;box-shadow:0 12px 32px #142d4d13}
+article h1{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(-1 * var(--inset)) 27px;padding:clamp(32px,4.5vw,53px) var(--inset) clamp(25px,3.7vw,43px);color:#fff;background:linear-gradient(123deg,#102741 4%,#163958 67%,#244f76 100%);font-weight:780;border-bottom:1px solid #122e49}
+article h1::before{content:"";position:absolute;inset:20px auto auto var(--inset);width:32px;height:3px;border-radius:3px;background:#ffb36e}
+article h1::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 104% -22%,transparent 0 22px,#c5e1ff24 23px 24px,transparent 25px 43px);mask-image:linear-gradient(to left,#000,transparent 53%)}
+.toc{background:#f1f6ff;border-color:#bfcfea;box-shadow:0 6px 16px #15304c0c}.toc b{color:#385677;border-color:#ccd9eb}.toc a span{color:var(--copper);font-weight:700}.toc a:hover,.toc a:focus-visible{background:var(--peach);color:#33271e}
+article h2{color:#173d66;border-top-color:#cbd7e7}article h2::before{content:"";display:inline-block;width:.25rem;height:.83em;background:#d97035;border-radius:2px;vertical-align:-.025em;margin-inline-end:.44em}
+.flow{background:#e4eefb;border-color:#bfcfe7;border-inline-start:4px solid #3c6ca1}.flow figcaption{color:#183d66}.flow li::marker{color:var(--copper)}.fork p{border-color:#bfcfe7;background:#f5f8fd}
+.table-scroll{border-color:#bccde4}th{background:#dce8f8;color:#193c64}tbody tr:nth-child(even){background:#f2f6fc}
+@media(max-width:790px){.paper{--inset:20px}article h1{margin-bottom:21px}}
+@media(max-width:390px){.paper{--inset:16px}}
+@media print{body{background:#fff}.paper{padding:0;overflow:visible}article h1{color:#152438;background:none;margin:0 0 1em;padding:0;border:0}article h1::before,article h1::after{display:none}}
+
+/* Reader controls and the lighter reading palette */
+:root{--paper:#fff4e8;--panel:#fffefa;--ink:#192a34;--muted:#465965;--accent:#124ca3;--line:#dce2db;--soft:#edf7f3;--copper:#874310;--peach:#ffead9}
+body{background:radial-gradient(ellipse at 0 0,#dcf4e9 0,transparent 53%) no-repeat,var(--paper);background-size:100% 38rem}
+[hidden]{display:none!important}
+.reader-tools{position:sticky;top:0;z-index:10;max-width:1120px;margin:0 auto;padding:10px 24px 6px;pointer-events:none;display:flex;justify-content:flex-end}
+.reader-controls,.reader-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reader-controls{pointer-events:auto;background:#fffefa;border:1px solid #d6e2da;border-radius:13px;padding:5px;box-shadow:0 5px 14px #23414212}
+.reader-controls button,.reader-pager button{cursor:pointer;border:1px solid transparent;border-radius:8px;padding:5px 9px;min-height:36px;font:650 .89rem/1.25 system-ui,sans-serif;background:transparent;color:#203e48;white-space:nowrap}
+.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#e8f6ef}
+.reader-controls button[aria-pressed=true]{background:#d7f0e5;color:#124d3c}
+.reader-controls button:disabled,.reader-pager button:disabled{opacity:.44;cursor:default}
+.reader-controls button:focus-visible,.reader-pager button:focus-visible{outline:3px solid #124ca3;outline-offset:1px}
+.zoom-group{display:flex;align-items:center;gap:2px;padding-right:5px;border-right:1px solid #e3e8e0}.zoom-group button{min-width:39px}.zoom-group output{font-size:.75rem;font-variant-numeric:tabular-nums;color:#465965;min-width:36px;text-align:center}
+.layout{margin-top:9px}.toc{top:70px;background:#f5fcf8;border-color:#c8e6d9}.toc b{color:#235847;border-color:#c8e6d9}.toc a span{color:#17664f}.toc a:hover,.toc a:focus-visible{background:#FFE7D3;color:#48301f}
+.paper{font-size:var(--read-size,16px);background:var(--panel);box-shadow:0 8px 26px #3845360e;scroll-margin-top:70px}
+article h1{font-size:clamp(1.58em,3.05vw,2.25em);font-weight:780;color:#172f35;padding:clamp(27px,4vw,42px) var(--inset) clamp(22px,3.5vw,37px);background:radial-gradient(ellipse 29% 100% at 100% 0,#ffd1ad 0 72%,transparent 73%),radial-gradient(ellipse 32% 165% at 101% -27%,#ffe5ae 0 74%,transparent 75%),linear-gradient(115deg,#d3f3e8 0,#e5f8e9 61%,#fff0c8 100%);border-bottom:1px solid #d6e9d7;letter-spacing:-.02em;margin-bottom:21px}
+article h1::before,article h1::after{display:none}
+article h2{font-size:1.43em;color:#15513e;border-color:#d7e3db}article h2::before{background:#ec9b49}article h3{font-size:1.13em}
+article section{scroll-margin-top:72px}
+article a{color:#1b56a4}
+.flow{background:#e6f6ee;border-color:#c7e5d8;border-inline-start-color:#4da587}.flow figcaption{color:#18503f}.flow li::marker{color:#17664f}.fork p{background:#f6fcf8;border-color:#c8e3d8}
+.table-scroll{border-color:#d8e3d7}th{background:#f9edcb;color:#4d4226}tbody tr:nth-child(even){background:#fbf8ef}
+.layout.no-toc{grid-template-columns:minmax(0,840px);justify-content:center}
+.pagination-pad{display:none}.reader-pager{justify-content:center;padding-top:12px;border-top:1px solid var(--line);margin-top:11px}.reader-pager button{border-color:#c9e3d8;background:#f3faf6;padding-inline:13px}.reader-pager output{font-size:.82rem;min-width:86px;text-align:center;color:#465965;font-variant-numeric:tabular-nums}
+.reader-tools:not([hidden]){min-height:61px}
+@media(min-width:1050px){
+ .reader-tools.spread-tools,.layout.is-spread{max-width:1480px}
+ .layout.is-spread{grid-template-columns:170px minmax(0,1fr);gap:16px}.layout.is-spread.no-toc{grid-template-columns:minmax(0,1fr);max-width:1370px}
+ .is-spread .paper{padding:19px 24px 15px;min-width:0}
+ .is-spread .reading-viewport{position:relative;overflow:hidden;overflow-anchor:none;--spread-gap:44px}
+ .is-spread article{column-count:2;column-gap:var(--spread-gap);column-rule:1px solid #d7e6dc;column-fill:auto;height:clamp(480px,calc(100dvh - 177px),790px);overflow:visible}
+ .is-spread article h1{margin:0 0 17px;padding:24px 19px;font-size:1.8em;border-radius:12px}
+ .is-spread article :is(h1,h2,h3){break-inside:avoid;break-after:avoid-column}
+ .is-spread article :is(figure,pre,.table-scroll){break-inside:avoid-column}
+ .is-spread .table-scroll table{min-width:0;width:100%;table-layout:fixed;overflow-wrap:anywhere;font-size:.82em}
+ .is-spread .table-scroll td,.is-spread .table-scroll th{padding:6px}
+ .is-spread .flow{padding:11px 12px}.is-spread .fork{grid-template-columns:1fr}
+ .is-spread .pagination-pad{position:absolute;display:block;top:0;left:0;height:1px;pointer-events:none}
+ .end-sentinel{display:inline-block;width:1px;height:1px}
+ .is-spread .paper{position:relative}
+ .is-spread .reading-viewport::after{content:"";position:sticky;display:block;left:50%;top:0;bottom:0;height:0;width:0;pointer-events:none}
+ .is-spread .end{margin-top:13px;padding-top:8px}
+}
+@media(max-width:1049px){#spread-toggle{display:none}}
+@media(max-width:790px){.reader-tools{padding:7px 14px 3px;justify-content:center}.reader-tools:not([hidden]){min-height:52px}.layout{margin-top:7px}.toc{margin-bottom:11px}.paper{padding-top:0}article h1{margin-bottom:16px}.reader-controls button{min-height:38px}}
+@media print{.reader-tools,.reader-pager,.pagination-pad{display:none!important}.paper{overflow:visible!important;padding:0!important}.is-spread .reading-viewport{overflow:visible}.is-spread article{columns:auto!important;height:auto!important}article h1,.is-spread article h1{background:none!important;color:#192a34;margin:0 0 1em;padding:0;border:0}}
+
+/* Fixed reading tools; the article stays at the center of the interaction. */
+.spread-tools{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.spread-tools .reader-controls{grid-column:3;grid-row:1;justify-self:end}
+.spread-tools .reader-pager{grid-column:2;grid-row:1;pointer-events:auto;border:1px solid #d6e2da;border-radius:13px;background:#fffefa;box-shadow:0 5px 14px #23414212;margin:0;padding:5px}
+.reader-pager button{padding-inline:10px}.reader-pager output{min-width:74px}
+article :is(h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:78px}
+@media(min-width:1050px){.is-spread article{height:clamp(320px,calc(100dvh - 110px),900px)}.is-spread .reading-viewport{overscroll-behavior-inline:contain}.is-spread .end{justify-content:flex-end;gap:20px}}
+
+/* A light masthead ties navigation and reading controls into one frame. */
+body{background:
+ radial-gradient(ellipse 35rem 38rem at -12% 20%,#c9eee1 0,transparent 100%) no-repeat,
+ radial-gradient(ellipse 33rem 38rem at 109% 34%,#ffd6b8 0,transparent 100%) no-repeat,
+ linear-gradient(125deg,#eff8ee 0,#faf6ec 54%,#fff3e5 100%) no-repeat,var(--paper);
+ background-size:100% 55rem}
+.reader-tools:not([hidden]){display:grid;grid-template-columns:minmax(39px,1fr) auto minmax(235px,1fr);padding:12px 38px 9px;gap:9px;min-height:67px;align-items:center;isolation:isolate}
+.reader-tools::before{content:"";position:absolute;inset:6px 24px 3px;z-index:-1;border:1px solid #bddccc;border-radius:14px;background:linear-gradient(104deg,#d2efe3,#e6f5e8 73%,#f3f5dc);box-shadow:0 5px 15px #214b3d12}
+.cup-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:#fff5e4;border:1px solid #efcfac;grid-column:1;grid-row:1}
+.reader-tools .reader-controls{grid-column:3;grid-row:1;justify-self:end;background:transparent;box-shadow:none;border:0;padding:0}
+.reader-tools .reader-pager{grid-column:2;grid-row:1;justify-self:center;background:#fafffbaa;border-color:#bfdccd;box-shadow:none;padding:2px 5px}
+.zoom-group{border-color:#bedacc}.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#fff4e2}
+.reader-controls button[aria-pressed=true]{background:#bce4d4;color:#123f35}
+.layout{margin-top:13px}.toc{top:85px}.read-progress{display:none}
+article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:84px}
+@media(min-width:920px){
+ .layout{grid-template-columns:197px minmax(0,840px) 12px;gap:23px}
+ .layout.no-toc{grid-template-columns:12px minmax(0,840px) 12px}
+ .layout>.paper{grid-column:2}
+ .read-progress{grid-column:3;grid-row:1;justify-self:center;position:sticky;top:90px;margin-top:9px;display:block;width:5px;height:clamp(120px,32vh,245px);border-radius:12px;background:#e7cdbbb5;overflow:hidden}
+ .read-progress span{display:block;width:100%;height:100%;transform:scaleY(var(--reading-position,0));transform-origin:top;background:linear-gradient(#398975,#d77e4b);border-radius:inherit}
+}
+@media(min-width:1050px){
+ .layout.is-spread{grid-template-columns:165px minmax(0,1fr) 12px;gap:15px}
+ .layout.is-spread.no-toc{grid-template-columns:12px minmax(0,1fr) 12px}
+ .is-spread article{height:clamp(320px,calc(100dvh - 120px),900px)}
+}
+@media(max-width:790px){
+ .reader-tools:not([hidden]){grid-template-columns:minmax(35px,1fr) auto;padding:9px 25px 7px;min-height:58px}
+ .reader-tools::before{inset:4px 14px 1px}
+ .reader-tools .reader-controls{grid-column:2}
+ .cup-mark{width:34px;height:34px}
+ .cup-mark svg{width:24px;height:24px}
+ .layout{margin-top:9px}
+}
+@media print{.read-progress{display:none!important}}
+
+/* Keep the opening masthead in the document, not over the article. */
+.reader-tools{position:relative;top:auto}
+.reader-tools .reader-controls{box-sizing:border-box}
+.reader-tools .reader-dock{
+ display:none;position:fixed;z-index:3;
+ right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+ width:44px;height:44px;place-items:center;pointer-events:auto;cursor:pointer;
+ background:#e8f6ec;color:#214c40;border:1px solid #b8dccc;border-radius:14px;
+ box-shadow:0 4px 14px #214b3d26
+}
+.reader-tools .reader-dock:hover,.reader-tools .reader-dock[aria-expanded=true]{background:#c9eadb}
+.reader-tools.is-docked .reader-dock{display:grid}
+.reader-tools.is-docked .reader-controls{
+ position:fixed;z-index:2;display:none;
+ right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 52px);
+ max-width:calc(100vw - 32px);justify-content:center;
+ background:#fffefa;border:1px solid #bddccc;border-radius:14px;padding:6px;
+ box-shadow:0 7px 24px #214b3d26
+}
+.reader-tools.is-docked.controls-open .reader-controls{display:flex}
+.reader-tools.spread-tools:not([hidden]){min-height:0;height:0;padding:0}
+.reader-tools.spread-tools::before,.reader-tools.spread-tools .cup-mark{display:none}
+.reader-tools.spread-tools .reader-pager:not([hidden]){
+ position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ margin:0;background:#f4fcf7;border-color:#c5dfd3;box-shadow:0 4px 16px #214b3d20
+}
+.toc{top:20px}.read-progress{top:25px}
+.paper,article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:20px}
+@media(min-width:1050px){.layout.is-spread{margin-bottom:76px}}
+@media(max-width:790px){.reader-tools .reader-dock{
+ right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))
+}}
+@media print{.reader-tools .reader-dock{display:none!important}}
+
+/* Give spread mode an outer top gutter without adding a fixed header. */
+.layout:not(.is-spread) article section[id]{scroll-margin-top:24px}
+@media screen and (min-width:1050px){
+ .layout.is-spread{margin-top:20px}
+}
+
+/* A quiet reading gutter that stays visible during continuous scrolling. */
+body:has(.reader-tools.is-docked)::after{
+ content:"";position:fixed;z-index:9;inset:0 0 auto;
+ height:20px;pointer-events:none;
+ background:linear-gradient(110deg,#eff7ed,#faf6ec 57%,#fff3e5)
+}
+@media print{body:has(.reader-tools.is-docked)::after{display:none}}
+
+/* Article discovery without a permanent navigation bar. */
+.reader-tools .room-links{grid-column:1;grid-row:1;display:flex;align-items:center;gap:10px;min-width:0}
+.room-links .next-article{font-size:.8rem;font-weight:650;white-space:nowrap;text-decoration:none;color:#28564b;padding:4px 9px;border-radius:8px;border:1px solid #b8dccc;background:#ffffff72;pointer-events:auto}
+.room-links .next-article:hover{background:#fff4e2;text-decoration:underline}
+.reader-tools.spread-tools .room-links{display:none}
+@media(max-width:480px){.reader-tools:not([hidden]):not(.spread-tools) .room-links{display:contents}.room-links .next-article{grid-row:2;grid-column:1/-1;justify-self:start;margin-bottom:3px}.room-links .cup-mark{grid-row:1;grid-column:1}}
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#一ai-视频创作从用户要求到生成请求"><span>01</span>AI 视频创作</a><a href="#二脚本拆解从样片反推用新素材换写"><span>02</span>脚本拆解</a><a href="#三创作-agent从创作对话到生成卡片"><span>03</span>创作 Agent</a><a href="#四长视频局部复刻重做选中区间再放回原片"><span>04</span>长视频局部复刻</a><a href="#五短片逐镜复刻每个镜头独立换写和生成"><span>05</span>短片逐镜复刻</a><a href="#六短片整段复刻用画面和动作参考生成一段视频"><span>06</span>短片整段复刻</a><a href="#七ai-剪辑按内容拆分素材再编排成片"><span>07</span>AI 剪辑</a><a href="#八批量剪辑按分组和组合规则出片"><span>08</span>批量剪辑</a><a href="#九cli-mcp供脚本和外部-agent-调用的视频创作"><span>09</span>CLI / MCP</a><a href="#十素材与后期功能"><span>10</span>素材与后期</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="从素材到成片ai-视频工作流" class="level1">
+<h1>从素材到成片｜AI 视频工作流</h1>
+<p>一条保温杯样片从杯身特写开始，接着拍开盖、倒水。脚本拆解会把它变成带时间的文字。逐镜复刻会换一个杯子，把每个镜头重做一遍。整段复刻会把构图和动作变成参考，让视频模型一次生成一段。手头已有几条实拍时，AI 剪辑则从原素材里选出能用的片段，再编排成片。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>功能</th>
+<th>从什么开始</th>
+<th>得到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI 视频创作</td>
+<td>想法、生成提示词或参考素材</td>
+<td>一条新视频</td>
+</tr>
+<tr class="even">
+<td>脚本拆解</td>
+<td>样片或已有脚本</td>
+<td>反推脚本或换写后的提示词</td>
+</tr>
+<tr class="odd">
+<td>创作 Agent</td>
+<td>创作需求、素材、多轮对话</td>
+<td>创作方案、脚本和可提交的生成卡片</td>
+</tr>
+<tr class="even">
+<td>长视频局部复刻</td>
+<td>长视频和待替换区间</td>
+<td>局部重做后合成的长视频</td>
+</tr>
+<tr class="odd">
+<td>短片逐镜复刻</td>
+<td>样片、替换图片</td>
+<td>可分别重做的镜头和拼接后的成片</td>
+</tr>
+<tr class="even">
+<td>短片整段复刻</td>
+<td>样片区间、替换图片</td>
+<td>依据画面或动作参考生成的连续视频</td>
+</tr>
+<tr class="odd">
+<td>AI 剪辑</td>
+<td>多条实拍素材和成片要求</td>
+<td>按内容选片、编排并渲染的成片</td>
+</tr>
+<tr class="even">
+<td>批量剪辑</td>
+<td>已分组的素材或候选片段</td>
+<td>按组合规则制作的多条成片</td>
+</tr>
+<tr class="odd">
+<td>CLI / MCP</td>
+<td>提示词、生成参数和素材</td>
+<td>可由脚本或外部 Agent 提交和跟踪的视频任务</td>
+</tr>
+</tbody>
+</table></div>
+<section id="一ai-视频创作从用户要求到生成请求" class="level2">
+<h2>一、AI 视频创作｜从用户要求到生成请求</h2>
+<p>生成视频前有两个决定。其一是<strong>谁来写提示词</strong>，其二是<strong>素材在请求中扮演什么角色</strong>。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>设置</th>
+<th>选项</th>
+<th>实际行为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>提示词</td>
+<td>手动</td>
+<td>使用用户写好的提示词，系统根据实际素材补充相应的引用说明和约束</td>
+</tr>
+<tr class="even">
+<td>提示词</td>
+<td>自动</td>
+<td>根据场景模板、任务参数、用户要求和素材写词，可按设置在生成前确认或编辑</td>
+</tr>
+<tr class="odd">
+<td>参考方式</td>
+<td>多模态参考</td>
+<td>按模型能力传入图片、视频或音频，分别提供外观、动作或声音线索</td>
+</tr>
+<tr class="even">
+<td>参考方式</td>
+<td>首尾帧</td>
+<td>两张图分别作为开头和结尾，以手动提示词描述中间要发生的变化</td>
+</tr>
+</tbody>
+</table></div>
+<p>自动模式里，写词模型的<strong>系统消息</strong>由平台基础规则和场景的系统模板组成。它约定怎样看素材、怎样描述镜头、输出什么格式。<strong>用户消息</strong>包括场景的用户模板、用户补充要求、任务参数和素材信息。画幅、时长等占位符先换成本次任务的值，能读取的图片和视频也会随消息提交。比如场景是「商品开箱」，用户要求「桌上只出现手和杯子」，蓝色旋盖杯的结构由图片提供。写词模型把三者合成同一份拍摄指令。</p>
+<p>成片生成时，最终提示词与<strong>实际素材、素材角色、画幅和时长</strong>一起提交。首尾帧会分开标记，参考音频则由支持它的手动生成链路提交。</p>
+<figure class="flow"><figcaption>生成请求</figcaption><ol><li>自动写词：基础规则、系统模板，以及场景用户模板、用户要求、参数和实际素材 → 多模态模型 → 最终提示词（可先确认或编辑）</li><li>手动写词：使用用户写好的提示词</li><li>两路汇合：绑定素材角色、画幅和时长</li><li>提交视频模型并保存生成结果</li></ol></figure>
+<section id="早期人物模式处理了哪些素材" class="level3">
+<h3>早期人物模式处理了哪些素材</h3>
+<p>最早的打码链路用于自动提示词下的样片复刻。它同时准备<strong>一段处理过的样片视频</strong>和<strong>一张新生成的人物参考图</strong>。普通参考图片是在后续版本才加入这条素材处理链路的。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>素材</th>
+<th>处理方式</th>
+<th>最终用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>样片视频</td>
+<td>浏览器用 MediaPipe 定位人脸区域，用 Canvas 处理画面，再由 MediaRecorder 导出无音轨的 WebM 副本。早期流程可预览处理版再上传</td>
+<td>作为样片参考，提供动作、构图和镜头节奏</td>
+</tr>
+<tr class="even">
+<td>单独提供的人物参考图</td>
+<td>用户上传原始照片，或从样片里选一帧。该图上传后交给图生图模型，由它另生成一张人物图。服务端下载新图，再做局部模糊并保存</td>
+<td><strong>后处理过的新图</strong>作为独立图片参考，追加到视频生成请求中</td>
+</tr>
+<tr class="odd">
+<td>其余参考图片</td>
+<td>初版按普通图片上传。后续版本开启人物模式时，也会在浏览器检测和处理选中的参考图，再另存处理副本</td>
+<td>界面可展示原图，生成任务使用处理副本。它们是已有图片的副本，与另行生成的人物图是两类素材</td>
+</tr>
+</tbody>
+</table></div>
+<p>在最初的自动流程里，写词模型读取的是任务中已准备好的样片及普通参考图。另行生成的人物图是在<strong>视频任务执行阶段</strong>准备的。后来，原样片和处理版也可以分别保存，界面展示和模型输入各有自己的素材引用。</p>
+<p>后续的新任务按模型能力准备原素材。部分模型需要先在供应商资产库登记，执行端为原素材创建或复用副本，等其就绪后提交资产引用。其他适用模型接收原素材的授权链接。历史任务重试时沿用创建时保存的素材策略。</p>
+</section>
+</section>
+<section id="二脚本拆解从样片反推用新素材换写" class="level2">
+<h2>二、脚本拆解｜从样片反推，用新素材换写</h2>
+<p><strong>反推</strong>把视频文件和时长交给多模态模型。提示词让模型沿时间记录主体、动作、构图、运镜、环境和可辨认的声音。反推结果可以是自然语言时间线，例如「第 3–6 秒，镜头推近杯口，右手按下开关，杯盖弹起」。时间、拍法和动作都写清后，其他人也能据此修改。</p>
+<p><strong>换写</strong>接收反推结果或用户已有的脚本，再结合替换素材与创作要求。比如把弹盖杯换成旋盖杯时，镜头仍可以推近杯口，但手部动作要从按键改成拧盖，口播里提到的「按开」也需要一起调整。新素材约束外观、结构和可执行的动作，原脚本提供镜头节奏和叙事顺序。换写稿可以继续编辑，也可作为视频创作的手动提示词。</p>
+</section>
+<section id="三创作-agent从创作对话到生成卡片" class="level2">
+<h2>三、创作 Agent｜从创作对话到生成卡片</h2>
+<p>给一张保温杯图，说「想拍一条通勤短视频，画面干净一点」，就可以先讨论方向，再展开口播和分镜。改某个镜头时，本轮会带上近期对话、附件、已确定的画幅和上轮卡片，便于在同一版方案上修改。</p>
+<p>系统先确定用哪类创作规则。用户可以选技能或预设场景。没有显式选择时，可通过一次简短的模型调用匹配内置技能，需求还不明确时走通用创作。回复表单或重做一轮可以沿用原技能。正式写稿时，系统消息装入基础规则、场景模板、技能约束与用户已确定的偏好。对话消息带上本轮要求、近期历史和实际能读取的附件。</p>
+<p>技能的差别体现在提示词上。<strong>写分镜</strong>时，每镜要能独立提交，共用的人物和商品要沿用相同的外观描述。<strong>写带货口播</strong>时，卖点从已知事实里取，话要能在指定时长内说完。<strong>做广告策划</strong>时，先定创意方向。<strong>做商品套图</strong>时，每张图有不同用途，整组沿用同一套光线和色调。</p>
+<p>正文逐步显示，回复末尾的结构化数据由程序解析成表单、提示词卡片和建议。程序核对卡片引用的素材是否在本轮或近期附件里。用户可在卡片上改提示词、素材和参数。确认生成后，系统才创建生图或生视频任务，并把结果关联回原会话。</p>
+<figure class="flow"><figcaption>创作 Agent</figcaption><ol><li>接收需求和附件，选择场景或技能，或自动匹配技能</li><li>组装本轮规则、近期对话和素材，输出流式正文与结构化内容</li><li>缺少关键信息：通过表单补充，然后回到本轮组装</li><li>方案可生成：展示可编辑的提示词卡片，估价并确认</li><li>创建生图或生视频任务，在原会话查看结果</li></ol></figure>
+</section>
+<section id="四长视频局部复刻重做选中区间再放回原片" class="level2">
+<h2>四、长视频局部复刻｜重做选中区间，再放回原片</h2>
+<p>可以手动标出要重做的区间，也可以让模型根据原视频和要求先建议选段，再由用户调整。确认的起止时间决定后续裁哪一段。每个区间会单独裁切、提取音频、转写口播，再让多模态模型结合片段画面做分析。</p>
+<p><strong>脚本换写</strong>使用该段的分析、转写和替换参考图，写清台词、说话人和对应动作。原话有旧商品信息时，先用新素材能确认的信息做局部替换，保持其余表达与原片一致。识别出有台词且换写漏掉整段口播时，可以让模型基于原分析补写一次。<strong>生成提示词</strong>再把改后的脚本写成拍摄指令，补齐机位、画面变化和音轨要求。</p>
+<p>需要时可先确认提示词。提交视频模型的是<strong>换写后的提示词和参考图</strong>，原片片段用在裁切、转写和理解阶段。每段生成可以独立留存版本，再选定用于最终合成的一版。</p>
+<figure class="flow"><figcaption>长视频局部复刻</figcaption><ol><li>手动选段或使用 AI 建议，确认区间并裁切</li><li>转写口播、理解画面，然后换写脚本和编写提示词</li><li>按设置确认提示词并生成片段，选定各段生成版本</li><li>重新排列未替换的原片和新片段，按音轨策略合成</li></ol></figure>
+<p>替换片段可使用模型生成的声音，也可以在合成时接回原段音轨。选保留原声时，新片段的预览可能是静音的。拼接按<strong>生成片段的实际时长</strong>重排。比如原片第 12–20 秒换成 9 秒新视频，原片第 20 秒之后的内容就从成片第 21 秒接着播。后续原画面和音轨都要跟着顺延。</p>
+</section>
+<section id="五短片逐镜复刻每个镜头独立换写和生成" class="level2">
+<h2>五、短片逐镜复刻｜每个镜头独立换写和生成</h2>
+<p>逐镜复刻先做<strong>拉片报告</strong>。多模态模型看样片和带时间的口播转写，按结构化分镜输出画面主体、动作、光线、机位、台词及镜头边界。程序检查各镜能否首尾相接、覆盖选区，时长是否在模型允许范围内。切点可以在可行范围内微调，调整空间不足时需要重新划分。</p>
+<p>报告确认后，换写模型才加入新人物图、商品图和用户要求。它要让替换的物体能完成新动作，保留仍适用的取景和节奏，并把台词时间换算到镜头内。例如原片第 4 秒的台词，在从第 3 秒开始的镜头里记为第 1 秒。生成稿按分镜标识组织，便于只改其中一镜。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>生成方式</th>
+<th>送给生成模型的参考</th>
+<th>差别</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>按提示词和图片生成</td>
+<td>分镜提示词、新人物或商品图</td>
+<td>原片动作和运镜由文字传达</td>
+</tr>
+<tr class="even">
+<td>加入原片视频参考</td>
+<td>提示词、替换图和该镜在原片中的片段</td>
+<td>支持视频参考的模型能直接参考动作和运镜</td>
+</tr>
+<tr class="odd">
+<td>定向替换对象或迁移动作</td>
+<td>分镜提示词、绑定到指定目标的替换图和该镜的原片片段</td>
+<td>从分析中选定要改的对象或要迁移的动作。选择保留原声时，可在生成后将原音轨合回</td>
+</tr>
+</tbody>
+</table></div>
+<p>各镜分别提交、分别保存结果。选定各镜版本后，客户端用 FFmpeg 按顺序拼接。这样只需重做有问题的一镜，也能从多个版本里组合成片。</p>
+</section>
+<section id="六短片整段复刻用画面和动作参考生成一段视频" class="level2">
+<h2>六、短片整段复刻｜用画面和动作参考生成一段视频</h2>
+<p>整段复刻准备两类线索。画面编辑后的<strong>宫格图</strong>给出构图和光线，<strong>人物或商品图</strong>帮助锁定外观。动作处理得到的<strong>参考视频</strong>则给出姿态、轨迹和运镜。任务至少使用画面参考流程或动作参考流程，两者可以一起启用。</p>
+<p><strong>画面参考</strong>先让模型结合选区视频和口播转写标出镜头。程序按镜头抽代表帧。格子够时先给每镜一帧，再把多余的格子分配给较长的镜头。宫格图交给多模态模型规划改图指令，图片模型根据这份指令和选中的替换照片改图。比如先用杯子图修改宫格里的杯子，其余人物照片仍可以留给最终视频，当作外观依据。</p>
+<p><strong>动作参考</strong>有三种处理办法。它们最后都生成一段参考视频，区别在于这段视频保留了哪些信号。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>动作参考</th>
+<th>如何生成</th>
+<th>保留的线索</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>云端深度估计</td>
+<td>云端媒体服务估计画面中各处的相对远近</td>
+<td>前后移动、遮挡关系、推进或拉远</td>
+</tr>
+<tr class="even">
+<td>本地估深与灰度渲染</td>
+<td>客户端估计每帧的深度，稳定相邻帧，再用灰度明暗表现体积。可在同一镜头内补齐部分深度帧</td>
+<td>人物姿态、物体体积和空间层次</td>
+</tr>
+<tr class="odd">
+<td>模糊轮廓</td>
+<td>客户端用 FFmpeg 缩小、去色和模糊画面，突出大轮廓</td>
+<td>动作节奏、取景及机位变化</td>
+</tr>
+</tbody>
+</table></div>
+<p>两类参考同时启用时，先确认画面，再确认动作。写整段提示词的模型会读取拉片分析、口播转写、已确认的改图指令和按顺序排列的参考图。动作参考视频随最终提示词一起交给视频模型。例如第一张图提供构图，第二张图决定杯子外观，第一段视频提供手部运动和推进镜头。提示词沿时间写各镜，素材编号与实际视频请求对应。口播内容和时间取自转写，声源在画内还是画外、由谁说，则结合画面判断。</p>
+<figure class="flow"><figcaption>短片整段复刻</figcaption><ol><li>选择样片区间、替换素材和参考方式，转写口播并分析镜头</li><li>仅画面：抽帧、拼宫格、改图并确认画面</li><li>仅动作：生成并确认动作参考</li><li>两者合用：先确认画面，再生成并确认动作参考</li><li>按实际素材顺序写整段提示词，确认提示词、素材和参数</li><li>生成连续视频，使用生成声音或合回选区原声</li></ol></figure>
+<p>模型声音随新画面一起生成。选择保留原声时，成片会合回样片选区的音轨，原对白能沿用，口型则取决于生成画面。</p>
+</section>
+<section id="七ai-剪辑按内容拆分素材再编排成片" class="level2">
+<h2>七、AI 剪辑｜按内容拆分素材，再编排成片</h2>
+<p>几条保温杯实拍里，有人讲材质，有人演示开盖，也有几秒只拍倒水。AI 剪辑先把它们切成能单独使用的<strong>候选片段</strong>，再从候选中选出需要的段落组成<strong>剪辑方案</strong>。</p>
+<p>语音识别（ASR）把口播转成带起止时间的句子。文本模型选连续的句子编号，把一个完整卖点或一个演示步骤尽量留在同一段。程序用句子的真实时间确定切点。遇到只有背景音乐的倒水画面时，系统截取这段视频交给视觉模型，识别动作阶段，再把返回的切点从片段时间换回原素材时间。</p>
+<p>确认候选后，编排模型接收到候选编号、内容、时长、成片目标和已有方案。固定片头片尾先占用一部分时长，模型用剩余时长安排主体、转场及原声。也可按配置加入补充素材或生成片段。程序检查方案里的编号、使用次数和时长。输出格式或候选引用有误时，可以把校验结果反馈给模型做有限的修正。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>设置</th>
+<th>改变哪个阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>分镜时长</td>
+<td>拆原素材时每个候选段有多长。可按语义自然切分，也可选偏短（约 5–10 秒）、适中（约 10–15 秒）或更长的目标。切点仍需照顾句子或动作完整</td>
+</tr>
+<tr class="even">
+<td>成片时长</td>
+<td>编排时整条片子的目标长度，最终时长由选中的实际片段决定</td>
+</tr>
+<tr class="odd">
+<td>人工确认</td>
+<td>候选分镜和剪辑方案分别可选、可改</td>
+</tr>
+<tr class="even">
+<td>自动推进</td>
+<td>按任务配置通过这两个环节，继续编排与渲染</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="flow"><figcaption>AI 剪辑</figcaption><ol><li>输入商品素材、补充素材和成片要求，转写并区分有口播和无口播区间</li><li>有口播：按语义选句子和切点；无口播：按画面识别动作和切点</li><li>收集候选片段及原素材时间，确认分镜或自动推进</li><li>按成片时长和素材约束编排，确认剪辑方案或自动推进</li><li>生成渲染清单，在本地或云端剪裁、包装并合成</li></ol></figure>
+<p>渲染清单同时记录<strong>源素材的裁切时间</strong>和<strong>片段在成片里的位置</strong>。比如取源素材第 12–16 秒，放在成片第 5 秒开始，原第 13–14 秒的字幕就应在成片第 6–7 秒显示。片头片尾、配乐和字幕按新时间线合成。不同任务可以由客户端 FFmpeg 或云端媒体服务执行渲染。</p>
+</section>
+<section id="八批量剪辑按分组和组合规则出片" class="level2">
+<h2>八、批量剪辑｜按分组和组合规则出片</h2>
+<p>可以直接把完整素材或已有分镜分组，也可以先用 AI 拆分原片，再从候选里挑选入组。每条成片按顺序从各组取一个片段。以 4 段开场、6 段演示为例。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>组合规则</th>
+<th>取法</th>
+<th>组合数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>穷举所有组合</td>
+<td>每个开场配每个演示</td>
+<td>24 组</td>
+</tr>
+<tr class="even">
+<td>按位置配对</td>
+<td>第一个配第一个，到短组末尾停止</td>
+<td>4 组</td>
+</tr>
+<tr class="odd">
+<td>循环到最长组结束</td>
+<td>短组用完从头继续，到长组末尾停止</td>
+<td>6 组</td>
+</tr>
+<tr class="even">
+<td>循环到各组同时复位</td>
+<td>各组按各自长度循环，到同时回到起点时停止</td>
+<td>12 组</td>
+</tr>
+<tr class="odd">
+<td>随机抽样</td>
+<td>从已有组合中抽取，同一个组合只取一次</td>
+<td>按指定数量抽取，最多 24 组</td>
+</tr>
+</tbody>
+</table></div>
+<p>程序先算组合数，再根据编号算出每一组该取哪段。随机选中的编号会保存下来，便于重试时恢复同一批组合。当<strong>视频时长为准</strong>时，较短的音轨会循环补齐。当<strong>音轨时长为准</strong>时，画面按音轨长度裁切，过短的画面组合被排除。</p>
+</section>
+<section id="九cli-mcp供脚本和外部-agent-调用的视频创作" class="level2">
+<h2>九、CLI / MCP｜供脚本和外部 Agent 调用的视频创作</h2>
+<p>独立 CLI 通过浏览器设备授权连接业务账号，再调用创作 API。输出是 JSON，脚本可以接着使用素材 ID、费用估算、任务进度和下载结果。MCP 把同一套操作作为工具提供给外部 Agent，可由本地进程转接，也可连接远程服务。支持 MCP Apps 的宿主可以直接在对话里预览素材。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>环节</th>
+<th>输入、输出和用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>找素材或上传</td>
+<td>查有权限的个人、团队或平台素材，或上传本地文件，得到统一的素材引用</td>
+</tr>
+<tr class="even">
+<td>检查及估价</td>
+<td>先查模型支持的时长、画幅和素材类型，检查实际素材组合，再计算预计消耗和所需额度</td>
+</tr>
+<tr class="odd">
+<td>提交</td>
+<td>使用写好的提示词、模型参数、素材引用、额度上限和请求标识。相同请求标识及输入可以找回原任务，避免网络超时后重复创建</td>
+</tr>
+<tr class="even">
+<td>跟踪及下载</td>
+<td>用任务 ID 查询状态，生成成功后下载成片。一次查询结束后，后续仍可查询同一后台任务</td>
+</tr>
+</tbody>
+</table></div>
+<p>CLI 在条件允许时先读取本地文件的尺寸、格式和时长，服务端再校验实际素材。较大的素材可分片上传，中断后用原会话补传缺失分片。外部 Agent 可以一次整理多条视频的创意与参数，再逐条提交到同一工作区。每条任务各有标识和状态。</p>
+</section>
+<section id="十素材与后期功能" class="level2">
+<h2>十、素材与后期功能</h2>
+<section id="ai-生图" class="level3">
+<h3>AI 生图</h3>
+<p><strong>文字生图</strong>提交描述和画幅、分辨率、张数等参数。<strong>参考图编辑</strong>还会提交实际图片，用图约束外观、构图或待修改的区域。画了框、箭头或文字时，客户端另导出一张标注图。原图和标注图都交给模型，提示词带上标注位置和修改指令，并要求清除成图里的辅助标记。生成图片可以加入资产库，再作为视频创作或复刻的参考。</p>
+</section>
+<section id="去字幕与加字幕" class="level3">
+<h3>去字幕与加字幕</h3>
+<p><strong>去字幕</strong>的输入是已经带字的画面，输出是擦除后的新视频。简单背景可用快速自动擦除。复杂背景或运动镜头可用逐帧修复，还可指定擦除时段及文字类型。逐帧修复处理单条视频时，也能指定画面区域。批量任务的区域由系统自动识别。</p>
+<p><strong>加字幕</strong>先根据源音轨生成带起止时间的字幕条目。可直接按样式烧录，也可先校对词句和时间。去字幕与识别可以并行。两项都开时，烧录用擦除后的画面和识别出的新字幕。只加字幕时，底片是原视频。</p>
+</section>
+<section id="数字人口播" class="level3">
+<h3>数字人口播</h3>
+<p>音频有两个来源。可以用文本和选定音色先合成一段语音，再确认生成。也可以直接使用已有音频。确认后的音频作为驱动素材，人物图片走图生口播视频，已有视频走口型同步。需要字幕时，还会在生成后接上识别和烧录。</p>
+</section>
+<section id="声音克隆" class="level3">
+<h3>声音克隆</h3>
+<p>输入是已获授权的声音样本。服务生成试听音频和音色标识，完成激活后保存成可重复选择的音色。以后做数字人口播时，文案可以用这份音色合成新的语音，和本次的图片或视频组成口播任务。</p>
+</section>
+<section id="资产库商品素材与通用素材" class="level3">
+<h3>资产库、商品素材与通用素材</h3>
+<p>商品素材按商品组织，通用素材可以跨商品搭配。个人素材视图用于找上传文件和生成结果，资产库还提供个人、团队或平台共享的素材入口。预览可以用封面或代理文件，实际任务持有原文件的引用。遇到要求专用资产库的模型，任务准备阶段会为同一原素材等待或复用供应商副本。</p>
+</section>
+<section id="素材导入与预处理" class="level3">
+<h3>素材导入与预处理</h3>
+<p>本地文件可以直接进入处理链路，链接素材先解析并获取实际媒体。媒体探测提供时长、尺寸和格式，之后按选定的预设处理画面、声音并重新编码。较强的处理预设会多做一些画面或音轨处理，耗时也会更长。输出是一个新的文件版本，可以留在本地、上传到云端，或归到具体商品的素材中。</p>
+</section>
+<section id="账号授权与内容发现" class="level3">
+<h3>账号授权与内容发现</h3>
+<p>连接已授权的业务账号后，可以按类别和条件浏览榜单商品、趋势及关联视频。选中的商品和视频可整理进商品素材。这样榜单页面用于发现候选，后续的脚本拆解、复刻或剪辑使用的是已引用的实际文件。</p>
+<p>任务创建时保存<strong>模型、模板和素材引用的快照</strong>，执行中记录已完成阶段和供应商任务 ID。修改提示词可以提交新版本。已有任务恢复时按自己的快照继续，已被供应商接收的任务可以用原 ID 查结果。这样，原片、处理副本和最终产物即使分别保存，也能追到同一次任务。</p>
+</section>
+</section>
+</section>
+<span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main><div class="read-progress" id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div></div><script>
+(() => {
+  "use strict";
+  const address = new URL(location.href);
+  if (address.searchParams.has("v")) {
+    address.searchParams.delete("v");
+    history.replaceState(history.state, "", address.pathname + address.search + address.hash);
+  }
+  const $ = id => document.getElementById(id);
+  const tools = $("reader-tools"), toc = $("reader-toc"), area = $("reading-viewport"),
+        article = area.querySelector("article"), layout = document.querySelector(".layout"),
+        pager = $("reader-pager"), pad = $("pagination-pad"), end = $("end-sentinel"),
+        down = $("font-down"), up = $("font-up"), contents = $("toc-toggle"),
+        view = $("spread-toggle"), prev = $("previous-spread"), next = $("next-spread"),
+        wide = matchMedia("(min-width: 1050px)"), key = "adtech.reader.v1";
+  const scales = [90,100,110,120,130];
+  const progress = $("read-progress");
+  let previous = {};
+  try { previous = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (_) {}
+  let anchorHint = null, wheelTotal = 0, wheelLocked = false, wheelTimer = 0;
+  let font = scales.includes(previous.font) ? previous.font : 100,
+      listed = previous.listed !== false,
+      preferSpread = previous.spread === true,
+      spread = false, index = 0, count = 1, stride = 1, lastColumn = 0, raf = 0;
+  const headings = [...article.querySelectorAll("h1,h2,h3")];
+  const blocks = [...article.querySelectorAll("h1,h2,h3,p,li,figure,pre,.table-scroll")];
+  function save() { try { localStorage.setItem(key, JSON.stringify({font,listed,spread:preferSpread})); }catch (_) {} }
+  function hashHeading() {
+    try {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      return target && article.contains(target) ? (target.matches("section") ? target.querySelector("h1,h2,h3") : target) : null;
+    } catch (_) { return null; }
+  }
+  function col(rect, bounds, step) {
+    return Math.max(0,Math.floor((rect.left - bounds.left + area.scrollLeft + 1) / step));
+  }
+  function capture() {
+    if (!spread) {
+      const line=tools.getBoundingClientRect().bottom+14;
+      return blocks.find(el => [...el.getClientRects()].some(r => r.height && r.top <= line && r.bottom > line))
+        || blocks.find(el => el.getBoundingClientRect().top > line) || blocks.at(-1);
+    }
+    const bounds=area.getBoundingClientRect(), cw=(area.clientWidth+parseFloat(getComputedStyle(article).columnGap))/2;
+    const visible=(el)=>el && [...el.getClientRects()].some(rect => {
+      if (!rect.width || !rect.height) return false;
+      const column=col(rect,bounds,cw);
+      return column===index*2||column===index*2+1;
+    });
+    if (visible(anchorHint)) return anchorHint;
+    return blocks.find(visible) || headings[0];
+  }
+  const dock=$("reader-dock"), controls=$("reader-controls");
+  let docked=false, controlsOpen=false;
+  function setControls(open){
+    controlsOpen=open;
+    tools.classList.toggle("controls-open",open);
+    dock.setAttribute("aria-expanded",String(open));
+  }
+  function updateDock(){
+    const nextDock=spread||tools.getBoundingClientRect().bottom<=0;
+    if(nextDock===docked)return;
+    const focusedControls=controls.contains(document.activeElement);
+    const focusedDock=document.activeElement===dock;
+    docked=nextDock;
+    tools.classList.toggle("is-docked",docked);
+    setControls(docked && focusedControls);
+    if(!docked && focusedDock)down.disabled?up.focus({preventScroll:true}):down.focus({preventScroll:true});
+  }
+  dock.addEventListener("click",()=>setControls(!controlsOpen));
+  document.addEventListener("pointerdown",e=>{
+    if(controlsOpen&&!controls.contains(e.target)&&!dock.contains(e.target))setControls(false);
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&controlsOpen){setControls(false);dock.focus({preventScroll:true});}
+  });
+  function updateProgress(){
+    const scrollable=document.documentElement.scrollHeight-innerHeight;
+    const ratio=spread?(count>1?index/(count-1):1):(scrollable>0?window.scrollY/scrollable:0);
+    const value=Math.max(0,Math.min(100,Math.round(100*ratio)));
+    if(progress.getAttribute("aria-valuenow")===String(value))return;
+    progress.setAttribute("aria-valuenow",String(value));
+    progress.style.setProperty("--reading-position",value/100);
+  }
+  let progressFrame=0;
+  function requestProgress(){
+    if(progressFrame)return;
+    progressFrame=requestAnimationFrame(()=>{progressFrame=0;updateProgress();updateDock();});
+  }
+  function show(i, anchor=null) {
+    index=Math.max(0,Math.min(count-1,i));
+    anchorHint=anchor;
+    area.scrollLeft=Math.round(index*stride);
+    $("page-label").textContent=(index*2+1)+(index*2<lastColumn ? "–"+(index*2+2) : "")+" / "+(lastColumn+1);
+    prev.disabled=index===0; next.disabled=index>=count-1;
+    updateProgress();
+  }
+  function turn(delta) {
+    if(!spread || index+delta<0 || index+delta>=count) return false;
+    show(index+delta);
+    return true;
+  }
+  function measure(anchor) {
+    if (!spread) return;
+    const width=area.clientWidth, gap=parseFloat(getComputedStyle(article).columnGap), cw=(width+gap)/2;
+    stride=width+gap;
+    const bounds=area.getBoundingClientRect();
+    lastColumn=col(end.getBoundingClientRect(),bounds,cw);
+    count=Math.floor(lastColumn/2)+1;
+    pad.style.width=Math.ceil(width+stride*(count-1))+"px";
+    const destination=anchor ? Math.floor(col(anchor.getBoundingClientRect(),bounds,cw)/2) : index;
+    show(destination,anchor || anchorHint);
+  }
+  function render(anchor, switching) {
+    const was=spread;
+    spread=wide.matches && preferSpread;
+    layout.classList.toggle("is-spread",spread); tools.classList.toggle("spread-tools",spread); updateDock();
+    layout.classList.toggle("no-toc",!listed); toc.hidden=!listed; pager.hidden=!spread;
+    contents.setAttribute("aria-pressed",String(listed)); view.setAttribute("aria-pressed",String(spread));
+    article.parentElement.parentElement.style.setProperty("--read-size",(font*0.16)+"px");
+    $("font-label").textContent=font+"%";
+    down.disabled=font<=scales[0]; up.disabled=font>=scales.at(-1);
+    if (!spread) { area.scrollLeft=0; pad.style.width=""; }
+    if (raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      if(spread) {
+        measure(anchor);
+        if(switching && !was) window.scrollTo({top:0,behavior:"instant"});
+      } else if(switching && was && anchor) {
+        anchor.scrollIntoView({block:"start",behavior:"instant"});
+      }
+      requestProgress();
+    });
+  }
+  function changeFont(direction) {
+    const anchor=spread?capture():null;
+    font=scales[Math.min(scales.length-1,Math.max(0,scales.indexOf(font)+direction))];
+    save(); render(anchor,false);
+  }
+  down.addEventListener("click",()=>changeFont(-1));
+  up.addEventListener("click",()=>changeFont(1));
+  contents.addEventListener("click",()=>{const anchor=spread?capture():null;listed=!listed;save();render(anchor,false);if(listed&&docked&&innerWidth<=790){setControls(false);toc.scrollIntoView({block:"start"});}});
+  view.addEventListener("click",()=>{const anchor=capture();preferSpread=!spread;save();render(anchor,true);});
+  prev.addEventListener("click",()=>turn(-1));next.addEventListener("click",()=>turn(1));
+  wide.addEventListener("change",()=>render(capture(),true));
+  window.addEventListener("resize",()=>{if(spread)render(null,false);requestProgress();},{passive:true});
+  window.addEventListener("scroll",requestProgress,{passive:true});
+  area.addEventListener("focusin",event=>{
+    if(!spread || !article.contains(event.target))return;
+    measure(event.target.closest(".table-scroll") || event.target);
+  });
+  document.addEventListener("keydown",event=>{
+    if(!spread||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest("input,textarea,select,[contenteditable],.table-scroll,pre"))return;
+    if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();turn(event.key==="ArrowRight"?1:-1);}
+  });
+  area.addEventListener("wheel",event=>{
+    if(!spread || event.ctrlKey || event.metaKey || !event.cancelable) return;
+    if(event.target.closest("pre,.table-scroll")) return;
+    const rect=area.getBoundingClientRect();
+    if ((rect.top<0 && event.deltaY<0)||(rect.bottom>innerHeight+8 && event.deltaY>0)) return;
+    const delta = Math.abs(event.deltaX)>Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if(!delta)return;
+    const direction=Math.sign(delta);
+    if(!wheelLocked && (index+direction<0 || index+direction>=count))return;
+    event.preventDefault();
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(()=>{wheelLocked=false;wheelTotal=0;},180);
+    if(wheelLocked)return;
+    if(wheelTotal && Math.sign(wheelTotal)!==direction)wheelTotal=0;
+    wheelTotal+=delta*(event.deltaMode===1 ? 16 : event.deltaMode===2 ? 100 : 1);
+    if(Math.abs(wheelTotal)>=44){
+      wheelLocked=turn(direction);
+      wheelTotal=0;
+    }
+  },{passive:false});
+  toc.addEventListener("click",event=>{
+    const a=event.target.closest("a[href^='#']");if(!spread||!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault(); history.pushState(null,"",a.hash); measure(hashHeading());
+  });
+  window.addEventListener("hashchange",()=>{if(spread)measure(hashHeading());});
+  document.querySelector(".end a[href='#top']").addEventListener("click",event=>{
+    if(!spread)return; event.preventDefault();show(0);history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"instant"});
+  });
+  tools.hidden=false;
+  progress.hidden=false;
+  render(hashHeading(),false);
+})();
+</script></body></html>
