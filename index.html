@@ -2,6 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="用一个 160 元的杯子，讲清广告竞价、DSP 出价、点击归因及企业微信获客。">
 <meta name="theme-color" content="#fff4e8"><title>广告系统是怎么运转的？从 100 毫秒竞价到一笔订单</title>
+<link rel="canonical" href="https://kx2463098213.github.io/adtech-notes/">
 <style>
 :root{color-scheme:light;--paper:#f3f6fa;--panel:#fff;--ink:#152438;--muted:#495c73;--accent:#1c508d;--line:#dce4ee;--soft:#eef4fa;--navy:#12253c;--ochre:#ebb974}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #936320;outline-offset:4px}.layout{display:grid;grid-template-columns:197px minmax(0,840px);gap:32px;max-width:1120px;margin:27px auto 55px;padding:0 24px;align-items:start}.toc{position:sticky;top:23px;padding:13px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.toc b{display:block;margin:0 5px 6px;padding:4px 5px 8px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted);letter-spacing:.09em}.toc a{display:flex;gap:.67em;align-items:baseline;padding:6px 9px;border-radius:7px;color:var(--ink);font-size:.86rem;line-height:1.6;text-decoration:none}.toc a:hover,.toc a:focus-visible{background:#eaf2fb;color:var(--accent)}.toc a span{color:var(--accent);font:.77rem ui-monospace,monospace}.paper{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4.4vw,54px);box-shadow:0 5px 22px #15243807}
@@ -154,6 +155,14 @@ article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:84
 @media screen and (min-width:1050px){
  .layout.is-spread{margin-top:20px}
 }
+
+/* A quiet reading gutter that stays visible during continuous scrolling. */
+body:has(.reader-tools.is-docked)::after{
+ content:"";position:fixed;z-index:9;inset:0 0 auto;
+ height:20px;pointer-events:none;
+ background:linear-gradient(110deg,#eff7ed,#faf6ec 57%,#fff3e5)
+}
+@media print{body:has(.reader-tools.is-docked)::after{display:none}}
 </style><body id="top"><header class="reader-tools" id="reader-tools" hidden><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#快滑到文章底部时谁在帮-app-找广告"><span>01</span>广告链路</a><a href="#45-元的报价为什么输给了-35-元"><span>02</span>竞价与计费</a><a href="#dsp-怎么挑中杯子又怎么算出-35-元"><span>03</span>DSP 与出价</a><a href="#我第二天付了-160-元昨天的点击怎么找回来"><span>04</span>点击与订单归因</a><a href="#阿宁加了企微小周为什么还要等"><span>05</span>企微获客</a><a href="#两笔订单会怎样改变下一次投放"><span>06</span>转化反馈</a><a href="#平时会接到哪些产品"><span>07</span>行业产品</a><a href="#开发时用这两笔单怎么验收"><span>08</span>开发验收</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="广告系统是怎么运转的从-100-毫秒竞价到一笔订单" class="level1">
 <h1>广告系统是怎么运转的？从 100 毫秒竞价到一笔订单</h1>
 <p>周一早上，我在地铁上看一篇徒步攻略。读到「记得带够水」，下面刷出一只保温杯。我点进去看了眼容量，嫌地铁上信号差，直到周二午休才付掉那 160 元。</p>
@@ -435,6 +444,11 @@ article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:84
 <span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main><div class="read-progress" id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div></div><script>
 (() => {
   "use strict";
+  const address = new URL(location.href);
+  if (address.searchParams.has("v")) {
+    address.searchParams.delete("v");
+    history.replaceState(history.state, "", address.pathname + address.search + address.hash);
+  }
   const $ = id => document.getElementById(id);
   const tools = $("reader-tools"), toc = $("reader-toc"), area = $("reading-viewport"),
         article = area.querySelector("article"), layout = document.querySelector(".layout"),
