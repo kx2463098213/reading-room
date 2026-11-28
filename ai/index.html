@@ -170,7 +170,7 @@ body:has(.reader-tools.is-docked)::after{
 .room-links .next-article:hover{background:#fff4e2;text-decoration:underline}
 .reader-tools.spread-tools .room-links{display:none}
 @media(max-width:480px){.reader-tools:not([hidden]):not(.spread-tools) .room-links{display:contents}.room-links .next-article{grid-row:2;grid-column:1/-1;justify-self:start;margin-bottom:3px}.room-links .cup-mark{grid-row:1;grid-column:1}}
-.flow ul{margin:.3em 0 0;padding-inline-start:1.15em}.flow-edge{display:block}.flow li{break-inside:avoid}article h4{scroll-margin-top:24px}
+.flow.flow-graph{padding:12px 12px 10px;background:#fff;border:1px solid #dbe5eb}.flow-graph figcaption{margin:0 0 3px;color:#364454}.flow-canvas{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}.flow-svg{display:block;width:100%;height:auto;margin-inline:auto}.layout:not(.is-spread) .flow-svg{min-width:460px}.is-spread .flow-svg{min-width:0;max-height:calc(clamp(480px,100dvh - 177px,790px) - 70px)}article h4{scroll-margin-top:24px}
 </style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#视频生成"><span>01</span>视频生成</a><a href="#视频剪辑"><span>02</span>视频剪辑</a><a href="#数据采集"><span>03</span>数据采集</a><a href="#素材管理"><span>04</span>素材管理</a><a href="#我的-agentcli-mcp"><span>05</span>我的 Agent</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="ai-视频生成与剪辑的实现原理" class="level1">
 <h1>AI 视频生成与剪辑的实现原理</h1>
 <section id="视频生成" class="level2">
@@ -178,7 +178,105 @@ body:has(.reader-tools.is-docked)::after{
 <section id="ai-创作" class="level3">
 <h3>AI 创作</h3>
 <p>AI 创作把自动写词和视频生成分成两个阶段。写词模型负责把素材和创作要求组织成镜头描述。定稿提交给视频模型时，还会附上实际的参考素材、各素材的角色和输出参数。</p>
-<figure class="flow"><figcaption>AI 创作</figcaption><ul><li><strong>场景模板和系统规则</strong><span class="flow-edge"> → 自动写词</span></li><li><strong>用户要求、任务参数和图片或视频</strong><span class="flow-edge"> → 自动写词</span></li><li><strong>自动写词</strong><span class="flow-edge"> → 生成提示词，可按配置先确认</span></li><li><strong>手动定稿</strong><span class="flow-edge"> → 组装视频生成请求</span></li><li><strong>生成提示词，可按配置先确认</strong><span class="flow-edge"> → 组装视频生成请求</span></li><li><strong>参考素材角色和输出参数</strong><span class="flow-edge"> → 组装视频生成请求</span></li><li><strong>组装视频生成请求</strong><span class="flow-edge"> → 异步生成并取回视频</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>AI 创作</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="AI 创作流程图。场景模板和系统规则至自动写词；用户要求、任务参数和图片或视频至自动写词；自动写词至生成提示词，可按配置先确认；手动定稿至组装视频生成请求；生成提示词，可按配置先确认至组装视频生成请求；参考素材角色和输出参数至组装视频生成请求；组装视频生成请求至异步生成并取回视频"><svg class="flow-svg" aria-hidden="true" focusable="false" width="604pt" height="393pt"
+ viewBox="0.00 0.00 603.90 393.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 386.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M150.54,-335.81C167.14,-324.74 187.72,-311.02 205.19,-299.37"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="206.88,-301.28 211.47,-295.19 204.08,-297.08 206.88,-301.28"/>
+</g>
+
+
+<g class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M242.5,-251.81C242.5,-241.71 242.5,-229.41 242.5,-218.48"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="245.02,-218.39 242.5,-211.19 239.98,-218.39 245.02,-218.39"/>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M335.21,-335.81C318.47,-324.74 297.73,-311.02 280.12,-299.37"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="281.18,-297.05 273.78,-295.19 278.4,-301.26 281.18,-297.05"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M242.5,-167.81C242.5,-157.71 242.5,-145.41 242.5,-134.48"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="245.02,-134.39 242.5,-127.19 239.98,-134.39 245.02,-134.39"/>
+</g>
+
+
+
+<g class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M95.2,-168.44C122.86,-156.81 157.84,-142.1 186.76,-129.94"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="187.93,-132.18 193.6,-127.07 185.98,-127.53 187.93,-132.18"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;H</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M242.5,-83.81C242.5,-73.71 242.5,-61.41 242.5,-50.48"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="245.02,-50.39 242.5,-43.19 239.98,-50.39 245.02,-50.39"/>
+</g>
+
+<g class="edge">
+<title>G&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M427.49,-167.91C392.26,-156.22 348.06,-141.54 311.7,-129.47"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="312.16,-126.97 304.54,-127.09 310.57,-131.75 312.16,-126.97"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="204.5,-379 34.5,-379 34.5,-336 204.5,-336 204.5,-379"/>
+<text text-anchor="middle" x="119.5" y="-354" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">场景模板和系统规则</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="290,-295 195,-295 195,-252 290,-252 290,-295"/>
+<text text-anchor="middle" x="242.5" y="-270" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">自动写词</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="496.5,-379 236.5,-379 236.5,-336 496.5,-336 496.5,-379"/>
+<text text-anchor="middle" x="366.5" y="-354" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">用户要求、任务参数和图片或视频</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="357.5,-211 127.5,-211 127.5,-168 357.5,-168 357.5,-211"/>
+<text text-anchor="middle" x="242.5" y="-186" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">生成提示词，可按配置先确认</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="95,-211 0,-211 0,-168 95,-168 95,-211"/>
+<text text-anchor="middle" x="47.5" y="-186" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">手动定稿</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="320,-127 165,-127 165,-84 320,-84 320,-127"/>
+<text text-anchor="middle" x="242.5" y="-102" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">组装视频生成请求</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="589.5,-211 389.5,-211 389.5,-168 589.5,-168 589.5,-211"/>
+<text text-anchor="middle" x="489.5" y="-186" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">参考素材角色和输出参数</text>
+</g>
+
+<g class="node">
+<title>H</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="327.5,-43 157.5,-43 157.5,0 327.5,0 327.5,-43"/>
+<text text-anchor="middle" x="242.5" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">异步生成并取回视频</text>
+</g>
+</g>
+</svg></div></figure>
 <section id="场景规则怎样和用户要求合在一起" class="level4">
 <h4>场景规则怎样和用户要求合在一起</h4>
 <p>自动写词的<strong>系统消息</strong>由通用写词规则、场景的系统模板和写实人物描述规则组成。通用规则要求根据实际看见的主体、环境和运镜写词，直接给可提交给视频模型的正文。场景模板补充该类视频的拍法，写实人物规则按既定景别和光照选择肤质细节。</p>
@@ -234,7 +332,90 @@ body:has(.reader-tools.is-docked)::after{
 <section id="脚本拆解" class="level3">
 <h3>脚本拆解</h3>
 <p>脚本拆解有「提示词反推」和「提示词换写」两个入口。两步用分镜文本衔接，已有脚本也可以直接用于换写。</p>
-<figure class="flow"><figcaption>脚本拆解</figcaption><ul><li><strong>样片视频与时长</strong><span class="flow-edge"> → 提示词反推</span></li><li><strong>提示词反推</strong><span class="flow-edge"> → 带时间码的分镜文本</span></li><li><strong>带时间码的分镜文本</strong><span class="flow-edge"> → 提示词换写</span></li><li><strong>已有脚本或提示词</strong><span class="flow-edge"> → 提示词换写</span></li><li><strong>新商品参考图</strong><span class="flow-edge"> → 提示词换写</span></li><li><strong>提示词换写</strong><span class="flow-edge"> → 产品信息、分段提示词与变更说明</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>脚本拆解</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="脚本拆解流程图。样片视频与时长至提示词反推；提示词反推至带时间码的分镜文本；带时间码的分镜文本至提示词换写；已有脚本或提示词至提示词换写；新商品参考图至提示词换写；提示词换写至产品信息、分段提示词与变更说明"><svg class="flow-svg" aria-hidden="true" focusable="false" width="529pt" height="393pt"
+ viewBox="0.00 0.00 528.90 393.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 386.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M85,-335.81C85,-325.71 85,-313.41 85,-302.48"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="87.52,-302.39 85,-295.19 82.48,-302.39 87.52,-302.39"/>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M85,-251.81C85,-241.71 85,-229.41 85,-218.48"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="87.52,-218.39 85,-211.19 82.48,-218.39 87.52,-218.39"/>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M133.96,-167.91C161.42,-156.36 195.79,-141.91 224.29,-129.93"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="225.36,-132.21 231.02,-127.09 223.41,-127.56 225.36,-132.21"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M280,-83.81C280,-73.71 280,-61.41 280,-50.48"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="282.52,-50.39 280,-43.19 277.48,-50.39 282.52,-50.39"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M280,-167.81C280,-157.71 280,-145.41 280,-134.48"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="282.52,-134.39 280,-127.19 277.48,-134.39 282.52,-134.39"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M408.6,-167.81C384.57,-156.35 354.61,-142.07 329.65,-130.17"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="330.67,-127.87 323.09,-127.04 328.51,-132.42 330.67,-127.87"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="155,-379 15,-379 15,-336 155,-336 155,-379"/>
+<text text-anchor="middle" x="85" y="-354" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">样片视频与时长</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="140,-295 30,-295 30,-252 140,-252 140,-295"/>
+<text text-anchor="middle" x="85" y="-270" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">提示词反推</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="170,-211 0,-211 0,-168 170,-168 170,-211"/>
+<text text-anchor="middle" x="85" y="-186" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">带时间码的分镜文本</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="335,-127 225,-127 225,-84 335,-84 335,-127"/>
+<text text-anchor="middle" x="280" y="-102" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">提示词换写</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="357.5,-211 202.5,-211 202.5,-168 357.5,-168 357.5,-211"/>
+<text text-anchor="middle" x="280" y="-186" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">已有脚本或提示词</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="514.5,-211 389.5,-211 389.5,-168 514.5,-168 514.5,-211"/>
+<text text-anchor="middle" x="452" y="-186" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">新商品参考图</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="410,-43 150,-43 150,0 410,0 410,-43"/>
+<text text-anchor="middle" x="280" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">产品信息、分段提示词与变更说明</text>
+</g>
+</g>
+</svg></div></figure>
 <section id="提示词反推" class="level4">
 <h4>提示词反推</h4>
 <p>样片可从本地上传，也可由分享链接解析后入库。模型通过临时授权链接读取视频，用户提示词里填入素材的实际时长。反推视频大小上限为 50 MiB，时长上限由所选模型配置决定。使用火山方舟原生接入时，视频和提示词通过 Responses API 提交。 <a href="https://docs.volcengine.com/docs/ark/create-model-responses-api?lang=zh">火山方舟 Responses API</a></p>
@@ -264,7 +445,98 @@ body:has(.reader-tools.is-docked)::after{
 <section id="创作-agent" class="level3">
 <h3>创作 Agent</h3>
 <p>创作 Agent 在对话中逐步确定创意、镜头和规格，再把可执行的提示词整理成生成卡片。讨论方案和生成媒体是两个任务。</p>
-<figure class="flow"><figcaption>创作 Agent</figcaption><ul><li><strong>本轮需求、近期对话与附件</strong><span class="flow-edge"> → 沿用指定技能或匹配技能</span></li><li><strong>沿用指定技能或匹配技能</strong><span class="flow-edge"> → 结合场景和偏好写方案</span></li><li><strong>结合场景和偏好写方案</strong><span class="flow-edge"> → 正文流式返回</span><span class="flow-edge"> → 解析表单或生成卡片</span></li><li><strong>解析表单或生成卡片</strong><span class="flow-edge"> → 补充信息：本轮需求、近期对话与附件</span><span class="flow-edge"> → 估价并确认生成：创建图片或视频任务</span></li><li><strong>创建图片或视频任务</strong><span class="flow-edge"> → 结果关联回对话</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>创作 Agent</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="创作 Agent流程图。本轮需求、近期对话与附件至沿用指定技能或匹配技能；沿用指定技能或匹配技能至结合场景和偏好写方案；结合场景和偏好写方案至正文流式返回；结合场景和偏好写方案至解析表单或生成卡片；解析表单或生成卡片至本轮需求、近期对话与附件（补充信息）；解析表单或生成卡片至创建图片或视频任务（估价并确认生成）；创建图片或视频任务至结果关联回对话"><svg class="flow-svg" aria-hidden="true" focusable="false" width="348pt" height="509pt"
+ viewBox="0.00 0.00 348.40 509.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 502.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M155.71,-451.74C145.85,-440.55 133.59,-426.63 123.08,-414.7"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="124.73,-412.76 118.08,-409.03 120.95,-416.09 124.73,-412.76"/>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M100,-365.89C100,-352.32 100,-334.38 100,-319.52"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="102.52,-319.27 100,-312.07 97.48,-319.27 102.52,-319.27"/>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M92.34,-268.74C88.36,-257.95 83.44,-244.64 79.15,-233.01"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="81.43,-231.91 76.57,-226.03 76.7,-233.65 81.43,-231.91"/>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M136.45,-268.95C157.46,-257.1 184,-242.14 206.03,-229.73"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="207.38,-231.86 212.41,-226.13 204.9,-227.47 207.38,-231.86"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;A</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M248.5,-226.18C246.97,-263.82 240.82,-345.49 216,-409 210.97,-421.86 203.05,-434.81 195.44,-445.62"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="193.2,-444.41 191.01,-451.72 197.28,-447.37 193.2,-444.41"/>
+<text text-anchor="middle" x="260" y="-336.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">补充信息</text>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M249,-182.89C249,-169.32 249,-151.38 249,-136.52"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="251.52,-136.27 249,-129.07 246.48,-136.27 251.52,-136.27"/>
+<text text-anchor="middle" x="288.5" y="-153.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">估价并确认生成</text>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M249,-85.74C249,-75.06 249,-61.89 249,-50.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="251.52,-50.23 249,-43.03 246.48,-50.23 251.52,-50.23"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="281.5,-495 66.5,-495 66.5,-452 281.5,-452 281.5,-495"/>
+<text text-anchor="middle" x="174" y="-470" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">本轮需求、近期对话与附件</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="200,-409 0,-409 0,-366 200,-366 200,-409"/>
+<text text-anchor="middle" x="100" y="-384" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">沿用指定技能或匹配技能</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="192.5,-312 7.5,-312 7.5,-269 192.5,-269 192.5,-312"/>
+<text text-anchor="middle" x="100" y="-287" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">结合场景和偏好写方案</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="131.5,-226 6.5,-226 6.5,-183 131.5,-183 131.5,-226"/>
+<text text-anchor="middle" x="69" y="-201" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">正文流式返回</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="334,-226 164,-226 164,-183 334,-183 334,-226"/>
+<text text-anchor="middle" x="249" y="-201" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">解析表单或生成卡片</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="334,-129 164,-129 164,-86 334,-86 334,-129"/>
+<text text-anchor="middle" x="249" y="-104" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">创建图片或视频任务</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="319,-43 179,-43 179,0 319,0 319,-43"/>
+<text text-anchor="middle" x="249" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">结果关联回对话</text>
+</g>
+</g>
+</svg></div></figure>
 <section id="技能与对话上下文" class="level4">
 <h4>技能与对话上下文</h4>
 <p>用户可以直接指定技能。需要匹配时，系统先做一次简短的模型调用，根据需求、所选场景和近期对话选择技能，新会话还可以同时得到一个标题。匹配失败时按通用创作规则继续。正式写稿的系统消息包含基础规则、场景模板、技能指令和已确定的画幅、时长等偏好。对话通过 Chat Completions 兼容接口提交。 <a href="https://docs.volcengine.com/docs/ark/chat-api?lang=en">火山方舟 Chat API</a></p>
@@ -285,7 +557,159 @@ body:has(.reader-tools.is-docked)::after{
 <h3>长片复刻</h3>
 <p>长片复刻为原片中选定的区间生成替换片段，常规模式会把新片段放回原时间线。</p>
 <p><strong>AI 预圈选</strong>看整段原片，找持续出现商品的位置。按默认规则，包装、特写、手持、陈列和使用演示都可以作为线索。同一次拿起、展示、操作的连续动作尽量留在一个区间。模型给出相对于原片起点的起止时间，可以附理由和置信度。参与区间计算的是起止时间，程序据此排序、去除无效和重叠区间，按段数和时长上限截取，并尝试补齐过短的区间。结果是一份供确认和修改的草稿。</p>
-<figure class="flow"><figcaption>长片复刻</figcaption><ul><li><strong>整条原片</strong><span class="flow-edge"> → AI 预圈选：全片画面定位</span><span class="flow-edge"> → 手工标注：确认原片区间</span><span class="flow-edge"> → 回填时读取未选中的区间：选择生成版本并合成</span></li><li><strong>全片画面定位</strong><span class="flow-edge"> → 确认原片区间</span></li><li><strong>确认原片区间</strong><span class="flow-edge"> → 裁出片段</span></li><li><strong>裁出片段</strong><span class="flow-edge"> → 语音转写</span><span class="flow-edge"> → 片段画面分析</span></li><li><strong>语音转写</strong><span class="flow-edge"> → 片段画面分析</span><span class="flow-edge"> → 换写脚本与提示词</span></li><li><strong>片段画面分析</strong><span class="flow-edge"> → 换写脚本与提示词</span></li><li><strong>替换参考图</strong><span class="flow-edge"> → 换写脚本与提示词</span><span class="flow-edge"> → 逐段图生视频</span></li><li><strong>换写脚本与提示词</strong><span class="flow-edge"> → 逐段图生视频</span></li><li><strong>逐段图生视频</strong><span class="flow-edge"> → 选择生成版本并合成</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>长片复刻</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="长片复刻流程图。整条原片至全片画面定位（AI 预圈选）；整条原片至确认原片区间（手工标注）；全片画面定位至确认原片区间；确认原片区间至裁出片段；裁出片段至语音转写；裁出片段至片段画面分析；语音转写至片段画面分析；语音转写至换写脚本与提示词；片段画面分析至换写脚本与提示词；替换参考图至换写脚本与提示词；换写脚本与提示词至逐段图生视频；替换参考图至逐段图生视频；逐段图生视频至选择生成版本并合成；整条原片至选择生成版本并合成（回填时读取未选中的区间）"><svg class="flow-svg" aria-hidden="true" focusable="false" width="532pt" height="756pt"
+ viewBox="0.00 0.00 531.90 756.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 749.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M281.5,-698.89C281.5,-685.32 281.5,-667.38 281.5,-652.52"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="284.02,-652.27 281.5,-645.07 278.98,-652.27 284.02,-652.27"/>
+<text text-anchor="middle" x="304.5" y="-669.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">AI 预圈选</text>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M233.77,-704.06C206.3,-692.47 174.03,-673.59 157.5,-645 143.78,-621.27 145.28,-589.31 148.97,-566.61"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="151.49,-566.82 150.29,-559.29 146.53,-565.93 151.49,-566.82"/>
+<text text-anchor="middle" x="180.5" y="-620.7" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">手工标注</text>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;J</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M329.32,-700.81C359.76,-685.44 393.5,-660.32 393.5,-624.5 393.5,-624.5 393.5,-624.5 393.5,-106.5 393.5,-84.49 380.02,-63.86 366.29,-48.55"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="368.01,-46.7 361.25,-43.16 364.33,-50.14 368.01,-46.7"/>
+<text text-anchor="middle" x="455.5" y="-362.7" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">回填时读取未选中的区间</text>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M250.68,-601.95C233.13,-590.26 211.04,-575.53 192.56,-563.21"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="193.83,-561.02 186.44,-559.13 191.03,-565.22 193.83,-561.02"/>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M155.5,-515.74C155.5,-505.06 155.5,-491.89 155.5,-480.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="158.02,-480.23 155.5,-473.03 152.98,-480.23 158.02,-480.23"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M156.49,-429.74C157,-419.06 157.62,-405.89 158.17,-394.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="160.7,-394.34 158.52,-387.03 155.66,-394.1 160.7,-394.34"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M131.36,-429.93C119.13,-418.4 104.91,-403.11 95.5,-387 81.11,-362.37 72.35,-330.82 67.51,-308.46"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="69.95,-307.8 66.02,-301.26 65.01,-308.82 69.95,-307.8"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M135.52,-343.74C122.37,-332.34 105.94,-318.12 92.01,-306.05"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="93.29,-303.83 86.2,-301.03 89.99,-307.64 93.29,-303.83"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M160.34,-343.99C161.6,-313.62 163.94,-256.58 165.35,-222.42"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="167.87,-222.38 165.65,-215.08 162.84,-222.17 167.87,-222.38"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M87.94,-257.95C102.17,-246.46 120.02,-232.04 135.11,-219.85"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="136.94,-221.61 140.96,-215.13 133.78,-217.69 136.94,-221.61"/>
+</g>
+
+<g class="edge">
+<title>G&#45;&gt;I</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M194.63,-171.95C210.5,-160.36 230.46,-145.78 247.24,-133.53"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="248.93,-135.41 253.26,-129.13 245.96,-131.34 248.93,-135.41"/>
+</g>
+
+<g class="edge">
+<title>H&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M256.39,-257.95C239.97,-246.36 219.32,-231.78 201.96,-219.53"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="203.06,-217.22 195.72,-215.13 200.15,-221.34 203.06,-217.22"/>
+</g>
+
+<g class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M285.02,-257.99C284.3,-227.62 282.96,-170.58 282.16,-136.42"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="284.67,-136.22 281.98,-129.08 279.63,-136.34 284.67,-136.22"/>
+</g>
+
+<g class="edge">
+<title>I&#45;&gt;J</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M295.34,-85.74C302.73,-74.65 311.91,-60.88 319.82,-49.03"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="321.92,-50.41 323.82,-43.03 317.73,-47.62 321.92,-50.41"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="329,-742 234,-742 234,-699 329,-699 329,-742"/>
+<text text-anchor="middle" x="281.5" y="-717" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">整条原片</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="344,-645 219,-645 219,-602 344,-602 344,-645"/>
+<text text-anchor="middle" x="281.5" y="-620" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">全片画面定位</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="218,-559 93,-559 93,-516 218,-516 218,-559"/>
+<text text-anchor="middle" x="155.5" y="-534" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">确认原片区间</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="203,-473 108,-473 108,-430 203,-430 203,-473"/>
+<text text-anchor="middle" x="155.5" y="-448" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">裁出片段</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="207,-387 112,-387 112,-344 207,-344 207,-387"/>
+<text text-anchor="middle" x="159.5" y="-362" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">语音转写</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="125,-301 0,-301 0,-258 125,-258 125,-301"/>
+<text text-anchor="middle" x="62.5" y="-276" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">片段画面分析</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="244,-215 89,-215 89,-172 244,-172 244,-215"/>
+<text text-anchor="middle" x="166.5" y="-190" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">换写脚本与提示词</text>
+</g>
+
+<g class="node">
+<title>H</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="340.5,-301 230.5,-301 230.5,-258 340.5,-258 340.5,-301"/>
+<text text-anchor="middle" x="285.5" y="-276" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">替换参考图</text>
+</g>
+
+<g class="node">
+<title>I</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="344,-129 219,-129 219,-86 344,-86 344,-129"/>
+<text text-anchor="middle" x="281.5" y="-104" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">逐段图生视频</text>
+</g>
+
+<g class="node">
+<title>J</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="422.5,-43 252.5,-43 252.5,0 422.5,0 422.5,-43"/>
+<text text-anchor="middle" x="337.5" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">选择生成版本并合成</text>
+</g>
+</g>
+</svg></div></figure>
 <p>AI 预圈选的系统提示词和用户模板可独立配置。系统提示词指定要找的画面及区间边界，用户模板可接收原片时长、段数上限和单段最短、最长时长。圈选与后续画面分析各有模型绑定，可以用同一个支持视频输入的模型。初始化规则示例分别使用豆包 Seed 2.0 Pro（<code>doubao-seed-2-0-pro-260215</code>）和豆包 Seed 2.1 Pro（<code>doubao-seed-2-1-pro-260628</code>）。每个任务使用创建时保存的规则版本和模型配置。走方舟原生接入时，预圈选通过兼容 Chat Completions 的接口提交，逐段画面分析调用 Responses API。 <a href="https://docs.volcengine.com/docs/ark/chat-api?lang=en">火山方舟 Chat API</a> · <a href="https://docs.volcengine.com/docs/ark/create-model-responses-api?lang=zh">火山方舟 Responses API</a></p>
 <p>区间确认后，系统通过火山引擎 AI MediaKit 裁切视频、提取音轨并转写。异步任务返回供应商任务 ID，后续用该 ID 查询状态和结果。 <a href="https://docs.volcengine.com/docs/intelligent-processing/trim-video?lang=zh">视频裁剪 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/extract-audio?lang=zh">音频提取 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/submit-speech-to-subtitle-asrtask-api?lang=zh">语音转字幕 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/query-task?lang=zh">异步任务查询 API</a></p>
 <section id="从选区写到生成提示词" class="level4">
@@ -305,7 +729,97 @@ body:has(.reader-tools.is-docked)::after{
 <h3>爆款复刻</h3>
 <p>爆款复刻按镜头组织生成。拉片报告根据样片和口播转写记录主体、动作、光线、机位、对白和切点。程序按选定模型的时长范围检查生成分镜的首尾能否相接、能否覆盖选区。确认后的分镜起止点会作为换写的约束。</p>
 <p>走方舟的视频分析链路时，样片可以先通过 Files API 登记，再以文件 ID 提交给理解模型。同一份仍有效的文件可用于后续分析。 <a href="https://docs.volcengine.com/docs/ark/file-api?lang=zh">火山方舟 Files API</a></p>
-<figure class="flow"><figcaption>爆款复刻</figcaption><ul><li><strong>样片与口播转写</strong><span class="flow-edge"> → 拉片与切点校验</span><span class="flow-edge"> → 需要原片时取对应片段：按模式组装单镜参考</span></li><li><strong>拉片与切点校验</strong><span class="flow-edge"> → 逐镜换写</span></li><li><strong>替换图及对象绑定</strong><span class="flow-edge"> → 逐镜换写</span></li><li><strong>逐镜换写</strong><span class="flow-edge"> → 按模式组装单镜参考</span></li><li><strong>按模式组装单镜参考</strong><span class="flow-edge"> → 逐镜生成</span></li><li><strong>逐镜生成</strong><span class="flow-edge"> → 选版本并拼接</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>爆款复刻</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="爆款复刻流程图。样片与口播转写至拉片与切点校验；拉片与切点校验至逐镜换写；替换图及对象绑定至逐镜换写；逐镜换写至按模式组装单镜参考；样片与口播转写至按模式组装单镜参考（需要原片时取对应片段）；按模式组装单镜参考至逐镜生成；逐镜生成至选版本并拼接"><svg class="flow-svg" aria-hidden="true" focusable="false" width="1121pt" height="184pt"
+ viewBox="0.00 0.00 1121.40 184.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 177.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M140.12,-40.57C154.21,-44.45 169.1,-48.56 183.41,-52.51"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="182.78,-54.95 190.39,-54.43 184.12,-50.09 182.78,-54.95"/>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M140.22,-21.5C257.08,-21.5 493.43,-21.5 623.7,-21.5"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="623.77,-24.02 630.97,-21.5 623.77,-18.98 623.77,-24.02"/>
+<text text-anchor="middle" x="415.5" y="-24.7" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">需要原片时取对应片段</text>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M330.58,-73.5C378.41,-73.5 441.17,-73.5 485.38,-73.5"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="485.39,-76.02 492.59,-73.5 485.39,-70.98 485.39,-76.02"/>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M588.45,-59.43C603.2,-55.01 619.92,-50 636.25,-45.1"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="637.04,-47.5 643.22,-43.01 635.6,-42.67 637.04,-47.5"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M338.09,-132.66C378.28,-123.76 428.14,-111.78 472,-98.5 476.58,-97.11 481.3,-95.58 486.02,-93.98"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="486.93,-96.33 492.91,-91.59 485.28,-91.57 486.93,-96.33"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M801.21,-21.5C813.25,-21.5 825.35,-21.5 836.6,-21.5"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="836.65,-24.02 843.85,-21.5 836.65,-18.98 836.65,-24.02"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M939.04,-21.5C950.23,-21.5 962.43,-21.5 974.41,-21.5"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="974.63,-24.02 981.83,-21.5 974.63,-18.98 974.63,-24.02"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="140,-43 0,-43 0,0 140,0 140,-43"/>
+<text text-anchor="middle" x="70" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">样片与口播转写</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="330.5,-95 190.5,-95 190.5,-52 330.5,-52 330.5,-95"/>
+<text text-anchor="middle" x="260.5" y="-70" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">拉片与切点校验</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="588,-95 493,-95 493,-52 588,-52 588,-95"/>
+<text text-anchor="middle" x="540.5" y="-70" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">逐镜换写</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="338,-170 183,-170 183,-127 338,-127 338,-170"/>
+<text text-anchor="middle" x="260.5" y="-145" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">替换图及对象绑定</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="801,-43 631,-43 631,0 801,0 801,-43"/>
+<text text-anchor="middle" x="716" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">按模式组装单镜参考</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="939,-43 844,-43 844,0 939,0 939,-43"/>
+<text text-anchor="middle" x="891.5" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">逐镜生成</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="1107,-43 982,-43 982,0 1107,0 1107,-43"/>
+<text text-anchor="middle" x="1044.5" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">选版本并拼接</text>
+</g>
+</g>
+</svg></div></figure>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -348,7 +862,130 @@ body:has(.reader-tools.is-docked)::after{
 <section id="爆款复刻-2.0" class="level3">
 <h3>爆款复刻 2.0</h3>
 <p>爆款复刻 2.0 每次生成一整个样片选区，让模型在同一次生成中处理连续动作。<strong>镜头编辑</strong>准备宫格图，保留构图、光线和主体在画面中的位置。<strong>动作复刻</strong>准备视频，记录姿态和机位随时间的变化。两类参考可以单独使用，也可以合用。合用时先确认改过的画面，再确认动作参考。独立的人物和商品图用于约束主体的外观。</p>
-<figure class="flow"><figcaption>爆款复刻 2.0</figcaption><ul><li><strong>样片选区</strong><span class="flow-edge"> → 画面分析与口播转写</span></li><li><strong>画面分析与口播转写</strong><span class="flow-edge"> → 镜头编辑：选帧、拼宫格、调用图片模型改图</span><span class="flow-edge"> → 动作复刻：制作动作参考视频</span><span class="flow-edge"> → 写整段提示词</span></li><li><strong>选帧、拼宫格、调用图片模型改图</strong><span class="flow-edge"> → 确认参考版本与素材顺序</span></li><li><strong>制作动作参考视频</strong><span class="flow-edge"> → 确认参考版本与素材顺序</span></li><li><strong>人物和商品参考图</strong><span class="flow-edge"> → 选入镜头编辑的图片：选帧、拼宫格、调用图片模型改图</span><span class="flow-edge"> → 成片使用的参考图：确认参考版本与素材顺序</span></li><li><strong>确认参考版本与素材顺序</strong><span class="flow-edge"> → 写整段提示词</span><span class="flow-edge"> → 整段视频生成</span></li><li><strong>写整段提示词</strong><span class="flow-edge"> → 整段视频生成</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>爆款复刻 2.0</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="爆款复刻 2.0流程图。样片选区至画面分析与口播转写；画面分析与口播转写至选帧、拼宫格、调用图片模型改图（镜头编辑）；画面分析与口播转写至制作动作参考视频（动作复刻）；选帧、拼宫格、调用图片模型改图至确认参考版本与素材顺序；制作动作参考视频至确认参考版本与素材顺序；人物和商品参考图至选帧、拼宫格、调用图片模型改图（选入镜头编辑的图片）；人物和商品参考图至确认参考版本与素材顺序（成片使用的参考图）；画面分析与口播转写至写整段提示词；确认参考版本与素材顺序至写整段提示词；确认参考版本与素材顺序至整段视频生成；写整段提示词至整段视频生成"><svg class="flow-svg" aria-hidden="true" focusable="false" width="624pt" height="498pt"
+ viewBox="0.00 0.00 624.08 498.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 491.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M99.68,-440.74C99.68,-430.06 99.68,-416.89 99.68,-405.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="102.2,-405.23 99.68,-398.03 97.16,-405.23 102.2,-405.23"/>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M151.75,-354.89C189.81,-339.82 241.45,-319.38 280.97,-303.74"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="281.94,-306.07 287.7,-301.07 280.08,-301.38 281.94,-306.07"/>
+<text text-anchor="middle" x="257.68" y="-325.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">镜头编辑</text>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M99.68,-354.89C99.68,-341.32 99.68,-323.38 99.68,-308.52"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="102.2,-308.27 99.68,-301.07 97.16,-308.27 102.2,-308.27"/>
+<text text-anchor="middle" x="122.68" y="-325.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">动作复刻</text>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M58.95,-354.74C38.96,-342.16 16.83,-324.06 5.68,-301 -2.64,-283.79 -0.4,-276.12 5.68,-258 22.36,-208.26 62.86,-161.87 90.55,-134.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="92.53,-135.93 95.91,-129.09 89.01,-132.33 92.53,-135.93"/>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M313.01,-257.95C297.97,-246.36 279.06,-231.78 263.16,-219.53"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="264.69,-217.53 257.45,-215.13 261.61,-221.52 264.69,-217.53"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M131.72,-257.95C150.04,-246.21 173.13,-231.4 192.4,-219.05"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="193.81,-221.14 198.51,-215.13 191.09,-216.89 193.81,-221.14"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M203.28,-171.95C187.82,-160.36 168.39,-145.78 152.05,-133.53"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="153.45,-131.43 146.18,-129.13 150.43,-135.46 153.45,-131.43"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;H</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M224.18,-171.64C217.45,-150.13 206.55,-115.65 196.68,-86 192.75,-74.19 188.28,-61.21 184.39,-50.07"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="186.69,-49.01 181.94,-43.05 181.94,-50.68 186.69,-49.01"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M428.94,-354.89C411.61,-340.45 388.35,-321.06 369.92,-305.7"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="371.51,-303.75 364.37,-301.07 368.28,-307.62 371.51,-303.75"/>
+<text text-anchor="middle" x="453.68" y="-325.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">选入镜头编辑的图片</text>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M494.26,-354.87C501.68,-349.16 508.41,-342.22 512.68,-334 525.95,-308.44 524.41,-291.15 485.68,-258 444.96,-223.15 387.91,-206.92 338.1,-199.55"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="338.29,-197.03 330.81,-198.52 337.59,-202.02 338.29,-197.03"/>
+<text text-anchor="middle" x="564.18" y="-276.7" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">成片使用的参考图</text>
+</g>
+
+<g class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M132.52,-85.74C139.91,-74.65 149.09,-60.88 156.99,-49.03"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="159.1,-50.41 160.99,-43.03 154.9,-47.62 159.1,-50.41"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="147.18,-484 52.18,-484 52.18,-441 147.18,-441 147.18,-484"/>
+<text text-anchor="middle" x="99.68" y="-459" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">样片选区</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="184.68,-398 14.68,-398 14.68,-355 184.68,-355 184.68,-398"/>
+<text text-anchor="middle" x="99.68" y="-373" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">画面分析与口播转写</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="469.68,-301 209.68,-301 209.68,-258 469.68,-258 469.68,-301"/>
+<text text-anchor="middle" x="339.68" y="-276" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">选帧、拼宫格、调用图片模型改图</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="177.18,-301 22.18,-301 22.18,-258 177.18,-258 177.18,-301"/>
+<text text-anchor="middle" x="99.68" y="-276" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">制作动作参考视频</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="330.68,-215 130.68,-215 130.68,-172 330.68,-172 330.68,-215"/>
+<text text-anchor="middle" x="230.68" y="-190" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">确认参考版本与素材顺序</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="531.18,-398 376.18,-398 376.18,-355 531.18,-355 531.18,-398"/>
+<text text-anchor="middle" x="453.68" y="-373" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">人物和商品参考图</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="181.18,-129 56.18,-129 56.18,-86 181.18,-86 181.18,-129"/>
+<text text-anchor="middle" x="118.68" y="-104" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">写整段提示词</text>
+</g>
+
+<g class="node">
+<title>H</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="237.18,-43 112.18,-43 112.18,0 237.18,0 237.18,-43"/>
+<text text-anchor="middle" x="174.68" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">整段视频生成</text>
+</g>
+</g>
+</svg></div></figure>
 <section id="镜头编辑" class="level4">
 <h4>镜头编辑</h4>
 <p>拉片请求提交原视频、选区起止点和口播转写，要求模型聚焦选区内的画面与声音。镜头时间沿用原片的毫秒坐标，程序校验首尾覆盖选区且相邻镜头时间连续。客户端据此选代表帧并按镜头顺序拼接宫格。格子充足时先给每镜一帧，再把多余的格子分给较长的镜头。</p>
@@ -474,7 +1111,107 @@ body:has(.reader-tools.is-docked)::after{
 <section id="去字幕-加字幕" class="level3">
 <h3>去字幕 / 加字幕</h3>
 <p>去字幕处理已经压进画面的文字。加字幕从声音生成带时间的文本，再写进视频。两项可以组合使用，擦除画面和识别原音轨的任务可以同时执行。</p>
-<figure class="flow"><figcaption>去字幕 / 加字幕</figcaption><ul><li><strong>原视频</strong><span class="flow-edge"> → 去字幕：擦除画面上的文字</span><span class="flow-edge"> → 加字幕：识别原音轨</span><span class="flow-edge"> → 仅加字幕时沿用原画面：把字幕写进选定画面</span></li><li><strong>识别原音轨</strong><span class="flow-edge"> → 带时间的字幕条目，可选校对</span></li><li><strong>擦除画面上的文字</strong><span class="flow-edge"> → 仅去字幕：擦除后的成片</span><span class="flow-edge"> → 两项都启用：把字幕写进选定画面</span></li><li><strong>带时间的字幕条目，可选校对</strong><span class="flow-edge"> → 把字幕写进选定画面</span></li><li><strong>把字幕写进选定画面</strong><span class="flow-edge"> → 带新字幕的成片</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>去字幕 / 加字幕</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="去字幕 / 加字幕流程图。原视频至擦除画面上的文字（去字幕）；原视频至识别原音轨（加字幕）；识别原音轨至带时间的字幕条目，可选校对；擦除画面上的文字至擦除后的成片（仅去字幕）；擦除画面上的文字至把字幕写进选定画面（两项都启用）；原视频至把字幕写进选定画面（仅加字幕时沿用原画面）；带时间的字幕条目，可选校对至把字幕写进选定画面；把字幕写进选定画面至带新字幕的成片"><svg class="flow-svg" aria-hidden="true" focusable="false" width="659pt" height="423pt"
+ viewBox="0.00 0.00 658.90 423.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 416.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M353.2,-367.73C320.86,-352.67 275.29,-331.45 240.43,-315.22"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="241.2,-312.8 233.61,-312.04 239.07,-317.37 241.2,-312.8"/>
+<text text-anchor="middle" x="321.5" y="-336.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">去字幕</text>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M393.5,-365.89C393.5,-352.32 393.5,-334.38 393.5,-319.52"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="396.02,-319.27 393.5,-312.07 390.98,-319.27 396.02,-319.27"/>
+<text text-anchor="middle" x="410.5" y="-336.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">加字幕</text>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M422.71,-366C473.55,-327.71 568.87,-242.81 524.5,-172 513.5,-154.45 496.13,-141.63 477.58,-132.31"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="478.29,-129.86 470.7,-129.03 476.12,-134.4 478.29,-129.86"/>
+<text text-anchor="middle" x="588" y="-239.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">仅加字幕时沿用原画面</text>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M150.5,-268.89C139.8,-262.66 128.42,-255.48 118.5,-248 107.55,-239.75 96.44,-229.58 87.03,-220.33"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="88.58,-218.32 81.7,-215.02 85.02,-221.88 88.58,-218.32"/>
+<text text-anchor="middle" x="141.5" y="-239.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">仅去字幕</text>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M186.26,-268.67C183.48,-242.96 182.95,-199.31 205.5,-172 229.05,-143.48 265.91,-127.71 300.78,-119.02"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="301.76,-121.38 308.19,-117.27 300.6,-116.47 301.76,-121.38"/>
+<text text-anchor="middle" x="234" y="-190.7" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">两项都启用</text>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M393.5,-268.89C393.5,-255.32 393.5,-237.38 393.5,-222.52"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="396.02,-222.27 393.5,-215.07 390.98,-222.27 396.02,-222.27"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M393.5,-171.74C393.5,-161.06 393.5,-147.89 393.5,-136.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="396.02,-136.23 393.5,-129.03 390.98,-136.23 396.02,-136.23"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M393.5,-85.74C393.5,-75.06 393.5,-61.89 393.5,-50.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="396.02,-50.23 393.5,-43.03 390.98,-50.23 396.02,-50.23"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="433.5,-409 353.5,-409 353.5,-366 433.5,-366 433.5,-409"/>
+<text text-anchor="middle" x="393.5" y="-384" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">原视频</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="267,-312 112,-312 112,-269 267,-269 267,-312"/>
+<text text-anchor="middle" x="189.5" y="-287" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">擦除画面上的文字</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="448.5,-312 338.5,-312 338.5,-269 448.5,-269 448.5,-312"/>
+<text text-anchor="middle" x="393.5" y="-287" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">识别原音轨</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="508.5,-215 278.5,-215 278.5,-172 508.5,-172 508.5,-215"/>
+<text text-anchor="middle" x="393.5" y="-190" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">带时间的字幕条目，可选校对</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="125,-215 0,-215 0,-172 125,-172 125,-215"/>
+<text text-anchor="middle" x="62.5" y="-190" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">擦除后的成片</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="478.5,-129 308.5,-129 308.5,-86 478.5,-86 478.5,-129"/>
+<text text-anchor="middle" x="393.5" y="-104" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">把字幕写进选定画面</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="463.5,-43 323.5,-43 323.5,0 463.5,0 463.5,-43"/>
+<text text-anchor="middle" x="393.5" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">带新字幕的成片</text>
+</g>
+</g>
+</svg></div></figure>
 <section id="擦除的范围" class="level4">
 <h4>擦除的范围</h4>
 <p>标准版自动识别视频中的字幕并处理。精细化版可选要擦字幕还是更广范围的文字，也能只擦指定时段，或在处理时跳过部分时段。单条任务可以用框限制擦除区域，应用把框换算成占画面比例的坐标，再交给供应商。批量任务为每条视频分别执行，复用一套处理配置。 <a href="https://docs.volcengine.com/docs/intelligent-processing/erase-video-subtitle?lang=zh">字幕擦除标准版 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/erase-video-subtitle-pro?lang=zh">字幕擦除精细化版 API</a></p>
@@ -488,7 +1225,111 @@ body:has(.reader-tools.is-docked)::after{
 <section id="数字人口播" class="level3">
 <h3>数字人口播</h3>
 <p>数字人口播先确定实际驱动的音频，再根据人物素材走两条视频生成路径。音频可以直接上传，也可以把文案、音色、语速、音量、音调和情绪交给 Vidu 生成。已有音频和合成音频都进入确认阶段，这时可以根据音频的实际时长设置视频输出。 <a href="https://platform.vidu.cn/docs/api-reference/audio-generation/text-to-speech">Vidu 语音合成 API</a></p>
-<figure class="flow"><figcaption>数字人口播</figcaption><ul><li><strong>文案、音色与配音参数</strong><span class="flow-edge"> → Vidu 合成语音</span></li><li><strong>Vidu 合成语音</strong><span class="flow-edge"> → 试听并确认驱动音频与视频设置</span></li><li><strong>已有音频</strong><span class="flow-edge"> → 试听并确认驱动音频与视频设置</span></li><li><strong>试听并确认驱动音频与视频设置</strong><span class="flow-edge"> → 人物图片：Vidu 异步生成口播画面</span><span class="flow-edge"> → 已有视频：准备源视频，再调用 Vidu 同步口型</span></li><li><strong>Vidu 异步生成口播画面</strong><span class="flow-edge"> → 按设置转写并添加字幕</span></li><li><strong>准备源视频，再调用 Vidu 同步口型</strong><span class="flow-edge"> → 按设置转写并添加字幕</span></li><li><strong>按设置转写并添加字幕</strong><span class="flow-edge"> → 保存视频、音频与封面</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>数字人口播</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="数字人口播流程图。文案、音色与配音参数至Vidu 合成语音；Vidu 合成语音至试听并确认驱动音频与视频设置；已有音频至试听并确认驱动音频与视频设置；试听并确认驱动音频与视频设置至Vidu 异步生成口播画面（人物图片）；试听并确认驱动音频与视频设置至准备源视频，再调用 Vidu 同步口型（已有视频）；Vidu 异步生成口播画面至按设置转写并添加字幕；准备源视频，再调用 Vidu 同步口型至按设置转写并添加字幕；按设置转写并添加字幕至保存视频、音频与封面"><svg class="flow-svg" aria-hidden="true" focusable="false" width="440pt" height="515pt"
+ viewBox="0.00 0.00 439.90 515.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 508.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M136.5,-457.74C136.5,-447.06 136.5,-433.89 136.5,-422.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="139.02,-422.23 136.5,-415.03 133.98,-422.23 139.02,-422.23"/>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M154.3,-371.74C163.89,-360.55 175.82,-346.63 186.04,-334.7"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="188.13,-336.13 190.91,-329.03 184.31,-332.85 188.13,-336.13"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M185.7,-285.8C167.69,-269.44 142.43,-246.52 123.06,-228.93"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="124.28,-226.63 117.26,-223.66 120.89,-230.37 124.28,-226.63"/>
+<text text-anchor="middle" x="185.5" y="-256.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">人物图片</text>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M231.5,-285.8C246.94,-271.9 267.65,-253.26 285.52,-237.18"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="287.3,-238.97 290.96,-232.28 283.92,-235.23 287.3,-238.97"/>
+<text text-anchor="middle" x="288.5" y="-256.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">已有视频</text>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M262.7,-371.74C253.11,-360.55 241.18,-346.63 230.96,-334.7"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="232.69,-332.85 226.09,-329.03 228.87,-336.13 232.69,-332.85"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M119.8,-180.47C136.66,-166.79 158.93,-148.72 176.95,-134.1"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="178.87,-135.78 182.88,-129.29 175.7,-131.87 178.87,-135.78"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M287.43,-171.99C272.19,-159.73 254.62,-145.59 239.92,-133.77"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="241.42,-131.75 234.23,-129.2 238.26,-135.67 241.42,-131.75"/>
+</g>
+
+<g class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M208.5,-85.74C208.5,-75.06 208.5,-61.89 208.5,-50.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="211.02,-50.23 208.5,-43.03 205.98,-50.23 211.02,-50.23"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="229,-501 44,-501 44,-458 229,-458 229,-501"/>
+<text text-anchor="middle" x="136.5" y="-476" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">文案、音色与配音参数</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="201,-415 72,-415 72,-372 201,-372 201,-415"/>
+<text text-anchor="middle" x="136.5" y="-390" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">Vidu 合成语音</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="331,-329 86,-329 86,-286 331,-286 331,-329"/>
+<text text-anchor="middle" x="208.5" y="-304" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">试听并确认驱动音频与视频设置</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="328,-415 233,-415 233,-372 328,-372 328,-415"/>
+<text text-anchor="middle" x="280.5" y="-390" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">已有音频</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="189,-223.5 0,-223.5 0,-180.5 189,-180.5 189,-223.5"/>
+<text text-anchor="middle" x="94.5" y="-198.5" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">Vidu 异步生成口播画面</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="425.5,-232 221.5,-232 221.5,-172 425.5,-172 425.5,-232"/>
+<text text-anchor="middle" x="323.5" y="-207" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">准备源视频，再调用 Vidu</text>
+<text text-anchor="middle" x="323.5" y="-190" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">同步口型</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="301,-129 116,-129 116,-86 301,-86 301,-129"/>
+<text text-anchor="middle" x="208.5" y="-104" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">按设置转写并添加字幕</text>
+</g>
+
+<g class="node">
+<title>H</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="301,-43 116,-43 116,0 301,0 301,-43"/>
+<text text-anchor="middle" x="208.5" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">保存视频、音频与封面</text>
+</g>
+</g>
+</svg></div></figure>
 <ul>
 <li><strong>图片驱动</strong>用人物图和音频生成新画面。可以为特定时段写动作描述，例如一句话开始时抬手，结束前放下。动作区间按音频时间排序，校验是否重叠或超出音频长度。 <a href="https://platform.vidu.cn/vidu-stream/doc/s2-avatar/async/parameters">Vidu 异步数字人 API</a></li>
 <li><strong>视频驱动</strong>先由客户端将源视频准备到与音频时长相符，再把视频和驱动音频交给口型同步接口。画面以已有视频为输入，供应商按音频调整口型。 <a href="https://platform.vidu.cn/docs/api-reference/solutions/general/lip-sync">Vidu 口型同步 API</a></li>
@@ -519,7 +1360,122 @@ body:has(.reader-tools.is-docked)::after{
 <section id="ai-剪辑" class="level3">
 <h3>AI 剪辑</h3>
 <p>AI 剪辑先把素材拆成可独立使用的片段，再从候选里按成片要求选取和排序。分析模型的判断最终要落到一份可执行的渲染清单上。</p>
-<figure class="flow"><figcaption>AI 剪辑</figcaption><ul><li><strong>实拍素材</strong><span class="flow-edge"> → 语音转写与区间划分</span></li><li><strong>语音转写与区间划分</strong><span class="flow-edge"> → 口播区间：按完整语义选句子边界</span><span class="flow-edge"> → 无口播区间：识别动作并计算切点</span></li><li><strong>按完整语义选句子边界</strong><span class="flow-edge"> → 候选片段与源时间码</span></li><li><strong>识别动作并计算切点</strong><span class="flow-edge"> → 候选片段与源时间码</span></li><li><strong>候选片段与源时间码</strong><span class="flow-edge"> → 编排与校验剪辑方案</span></li><li><strong>成片时长、数量及素材要求</strong><span class="flow-edge"> → 编排与校验剪辑方案</span></li><li><strong>编排与校验剪辑方案</strong><span class="flow-edge"> → 渲染清单</span></li><li><strong>渲染清单</strong><span class="flow-edge"> → FFmpeg 或云端渲染</span></li></ul></figure>
+<figure class="flow flow-graph"><figcaption>AI 剪辑</figcaption><div class="flow-canvas" tabindex="0" role="img" aria-label="AI 剪辑流程图。实拍素材至语音转写与区间划分；语音转写与区间划分至按完整语义选句子边界（口播区间）；语音转写与区间划分至识别动作并计算切点（无口播区间）；按完整语义选句子边界至候选片段与源时间码；识别动作并计算切点至候选片段与源时间码；候选片段与源时间码至编排与校验剪辑方案；成片时长、数量及素材要求至编排与校验剪辑方案；编排与校验剪辑方案至渲染清单；渲染清单至FFmpeg 或云端渲染"><svg class="flow-svg" aria-hidden="true" focusable="false" width="543pt" height="584pt"
+ viewBox="0.00 0.00 543.40 584.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(7.2 577.2)">
+<title>Flow</title>
+
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M196.5,-526.74C196.5,-516.06 196.5,-502.89 196.5,-491.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="199.02,-491.23 196.5,-484.03 193.98,-491.23 199.02,-491.23"/>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M173.93,-440.89C158.26,-426.57 137.27,-407.4 120.52,-392.1"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="122.04,-390.07 115.02,-387.07 118.64,-393.79 122.04,-390.07"/>
+<text text-anchor="middle" x="174.5" y="-411.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">口播区间</text>
+</g>
+
+<g class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M219.5,-440.89C235.47,-426.57 256.87,-407.4 273.94,-392.1"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="275.86,-393.76 279.54,-387.07 272.5,-390 275.86,-393.76"/>
+<text text-anchor="middle" x="284" y="-411.2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.00" fill="#364454">无口播区间</text>
+</g>
+
+<g class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M117.94,-343.95C132.17,-332.46 150.02,-318.04 165.11,-305.85"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="166.94,-307.61 170.96,-301.13 163.78,-303.69 166.94,-307.61"/>
+</g>
+
+<g class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M276.57,-343.95C262.07,-332.46 243.87,-318.04 228.49,-305.85"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="229.74,-303.62 222.53,-301.13 226.61,-307.57 229.74,-303.62"/>
+</g>
+
+<g class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M223.9,-257.95C239.36,-246.36 258.79,-231.78 275.13,-219.53"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="276.75,-221.46 281,-215.13 273.72,-217.43 276.75,-221.46"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;H</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M308.5,-171.74C308.5,-161.06 308.5,-147.89 308.5,-136.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="311.02,-136.23 308.5,-129.03 305.98,-136.23 311.02,-136.23"/>
+</g>
+
+<g class="edge">
+<title>G&#45;&gt;F</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M393.86,-257.95C378.26,-246.36 358.66,-231.78 342.17,-219.53"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="343.53,-217.4 336.25,-215.13 340.52,-221.45 343.53,-217.4"/>
+</g>
+
+<g class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#246786" stroke-width="1.13" d="M308.5,-85.74C308.5,-75.06 308.5,-61.89 308.5,-50.34"/>
+<polygon fill="#246786" stroke="#246786" stroke-width="1.13" points="311.02,-50.23 308.5,-43.03 305.98,-50.23 311.02,-50.23"/>
+</g>
+
+<g class="node">
+<title>A</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="244,-570 149,-570 149,-527 244,-527 244,-570"/>
+<text text-anchor="middle" x="196.5" y="-545" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">实拍素材</text>
+</g>
+
+<g class="node">
+<title>B</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="281.5,-484 111.5,-484 111.5,-441 281.5,-441 281.5,-484"/>
+<text text-anchor="middle" x="196.5" y="-459" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">语音转写与区间划分</text>
+</g>
+
+<g class="node">
+<title>C</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="185,-387 0,-387 0,-344 185,-344 185,-387"/>
+<text text-anchor="middle" x="92.5" y="-362" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">按完整语义选句子边界</text>
+</g>
+
+<g class="node">
+<title>D</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="387.5,-387 217.5,-387 217.5,-344 387.5,-344 387.5,-387"/>
+<text text-anchor="middle" x="302.5" y="-362" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">识别动作并计算切点</text>
+</g>
+
+<g class="node">
+<title>E</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="281.5,-301 111.5,-301 111.5,-258 281.5,-258 281.5,-301"/>
+<text text-anchor="middle" x="196.5" y="-276" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">候选片段与源时间码</text>
+</g>
+
+<g class="node">
+<title>F</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="393.5,-215 223.5,-215 223.5,-172 393.5,-172 393.5,-215"/>
+<text text-anchor="middle" x="308.5" y="-190" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">编排与校验剪辑方案</text>
+</g>
+
+<g class="node">
+<title>G</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="529,-301 314,-301 314,-258 529,-258 529,-301"/>
+<text text-anchor="middle" x="421.5" y="-276" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">成片时长、数量及素材要求</text>
+</g>
+
+<g class="node">
+<title>H</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="356,-129 261,-129 261,-86 356,-86 356,-129"/>
+<text text-anchor="middle" x="308.5" y="-104" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">渲染清单</text>
+</g>
+
+<g class="node">
+<title>I</title>
+<polygon fill="#f4f6f8" stroke="#246786" stroke-width="1.15" points="393,-43 224,-43 224,0 393,0 393,-43"/>
+<text text-anchor="middle" x="308.5" y="-18" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.00" fill="#364454">FFmpeg 或云端渲染</text>
+</g>
+</g>
+</svg></div></figure>
 <section id="口播和实拍画面怎样拆" class="level4">
 <h4>口播和实拍画面怎样拆</h4>
 <p>腾讯云录音文件识别给出逐句转写和起止时间。文本模型从连续的句子里找出一个可独立理解的卖点、演示或说明，返回它覆盖的句子编号。程序用首句和末句的时间还原真实切点，也保留期间的停顿。这样可以按语义选择片段，又能沿用已经对齐到音轨的时间。 <a href="https://cloud.tencent.com/document/product/1093/37823">腾讯云录音文件识别 API</a></p>
