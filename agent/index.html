@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agent 开发入门指南">
+<meta name="theme-color" content="#fff4e8"><title>Agent 开发入门指南</title>
+<link rel="canonical" href="https://kx2463098213.github.io/reading-room/agent/">
+<style>
+:root{color-scheme:light;--paper:#f3f6fa;--panel:#fff;--ink:#152438;--muted:#495c73;--accent:#1c508d;--line:#dce4ee;--soft:#eef4fa;--navy:#12253c;--ochre:#ebb974}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #936320;outline-offset:4px}.layout{display:grid;grid-template-columns:197px minmax(0,840px);gap:32px;max-width:1120px;margin:27px auto 55px;padding:0 24px;align-items:start}.toc{position:sticky;top:23px;padding:13px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.toc b{display:block;margin:0 5px 6px;padding:4px 5px 8px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted);letter-spacing:.09em}.toc a{display:flex;gap:.67em;align-items:baseline;padding:6px 9px;border-radius:7px;color:var(--ink);font-size:.86rem;line-height:1.6;text-decoration:none}.toc a:hover,.toc a:focus-visible{background:#eaf2fb;color:var(--accent)}.toc a span{color:var(--accent);font:.77rem ui-monospace,monospace}.paper{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4.4vw,54px);box-shadow:0 5px 22px #15243807}
+h1,h2,h3{line-height:1.42;text-wrap:pretty}h1{font-size:clamp(1.6rem,3.17vw,2.32rem);font-weight:770;margin:0 0 .58em;letter-spacing:-.016em}h2{font-size:clamp(1.37rem,2.3vw,1.73rem);margin:1.8em 0 .66em;border-top:1px solid var(--line);padding-top:1em;letter-spacing:-.012em}h3{font-size:1.14rem;margin:1.7em 0 .55em}section{scroll-margin-top:22px}section:target>h2{color:var(--accent)}p,ul{margin:0 0 .98em}li{margin:.16em 0}ul{padding-inline-start:1.35em}code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere;background:var(--soft);border-radius:4px;padding:.09em .2em}pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:13px;border-radius:9px;font-size:.88em}pre code{background:none;padding:0}.table-scroll{overflow:auto;margin:1.1em 0 1.42em;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:540px;font-size:.9em;line-height:1.65}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#eaf0f8;color:#263e5a}tbody tr:nth-child(even){background:#f8fafc}tbody tr:last-child td{border-bottom:0}.flow{background:var(--soft);border:1px solid #d8e4f2;border-radius:10px;padding:15px 17px;margin:1.25em 0 1.42em}.flow figcaption{font-weight:780;color:var(--accent);margin-bottom:.55em}.flow ol{margin:0;padding-left:1.6em}.flow li{padding:.32em .65em;background:var(--panel);border-radius:5px;margin:.4em 0}.flow li::marker{color:var(--accent);font-weight:750}.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 0}.fork p{margin:0;padding:8px 10px;border:1px solid #d2deed;border-radius:6px;font-size:.87em}.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:15px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:790px){.layout{display:block;margin:14px auto 35px;padding:0 14px}.toc{position:static;margin:0 0 13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}.toc b{grid-column:1/-1}.paper{padding:20px}.fork{grid-template-columns:1fr}}@media(max-width:390px){.layout{padding:0 10px}.paper{padding:16px}.toc a{padding:5px 6px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.toc,.end{display:none}.layout{display:block;margin:0;padding:0}.paper{border:0;padding:0;box-shadow:none}body{background:#fff}}
+
+/* Reading palette: midnight blue, mist, and copper. */
+:root{--paper:#e8eff8;--panel:#fffdfa;--ink:#132740;--muted:#415674;--accent:#1b4e91;--line:#ccd9ea;--soft:#eaf2fd;--copper:#984013;--peach:#fde5d3}
+body{background:radial-gradient(ellipse at 6% 0,#d4e4fc 0,transparent 65%) no-repeat,var(--paper);background-size:100% 42rem}
+.paper{--inset:clamp(20px,4.4vw,54px);padding:0 var(--inset) var(--inset);overflow:hidden;box-shadow:0 12px 32px #142d4d13}
+article h1{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(-1 * var(--inset)) 27px;padding:clamp(32px,4.5vw,53px) var(--inset) clamp(25px,3.7vw,43px);color:#fff;background:linear-gradient(123deg,#102741 4%,#163958 67%,#244f76 100%);font-weight:780;border-bottom:1px solid #122e49}
+article h1::before{content:"";position:absolute;inset:20px auto auto var(--inset);width:32px;height:3px;border-radius:3px;background:#ffb36e}
+article h1::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 104% -22%,transparent 0 22px,#c5e1ff24 23px 24px,transparent 25px 43px);mask-image:linear-gradient(to left,#000,transparent 53%)}
+.toc{background:#f1f6ff;border-color:#bfcfea;box-shadow:0 6px 16px #15304c0c}.toc b{color:#385677;border-color:#ccd9eb}.toc a span{color:var(--copper);font-weight:700}.toc a:hover,.toc a:focus-visible{background:var(--peach);color:#33271e}
+article h2{color:#173d66;border-top-color:#cbd7e7}article h2::before{content:"";display:inline-block;width:.25rem;height:.83em;background:#d97035;border-radius:2px;vertical-align:-.025em;margin-inline-end:.44em}
+.flow{background:#e4eefb;border-color:#bfcfe7;border-inline-start:4px solid #3c6ca1}.flow figcaption{color:#183d66}.flow li::marker{color:var(--copper)}.fork p{border-color:#bfcfe7;background:#f5f8fd}
+.table-scroll{border-color:#bccde4}th{background:#dce8f8;color:#193c64}tbody tr:nth-child(even){background:#f2f6fc}
+@media(max-width:790px){.paper{--inset:20px}article h1{margin-bottom:21px}}
+@media(max-width:390px){.paper{--inset:16px}}
+@media print{body{background:#fff}.paper{padding:0;overflow:visible}article h1{color:#152438;background:none;margin:0 0 1em;padding:0;border:0}article h1::before,article h1::after{display:none}}
+
+/* Reader controls and the lighter reading palette */
+:root{--paper:#fff4e8;--panel:#fffefa;--ink:#192a34;--muted:#465965;--accent:#124ca3;--line:#dce2db;--soft:#edf7f3;--copper:#874310;--peach:#ffead9}
+body{background:radial-gradient(ellipse at 0 0,#dcf4e9 0,transparent 53%) no-repeat,var(--paper);background-size:100% 38rem}
+[hidden]{display:none!important}
+.reader-tools{position:sticky;top:0;z-index:10;max-width:1120px;margin:0 auto;padding:10px 24px 6px;pointer-events:none;display:flex;justify-content:flex-end}
+.reader-controls,.reader-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reader-controls{pointer-events:auto;background:#fffefa;border:1px solid #d6e2da;border-radius:13px;padding:5px;box-shadow:0 5px 14px #23414212}
+.reader-controls button,.reader-pager button{cursor:pointer;border:1px solid transparent;border-radius:8px;padding:5px 9px;min-height:36px;font:650 .89rem/1.25 system-ui,sans-serif;background:transparent;color:#203e48;white-space:nowrap}
+.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#e8f6ef}
+.reader-controls button[aria-pressed=true]{background:#d7f0e5;color:#124d3c}
+.reader-controls button:disabled,.reader-pager button:disabled{opacity:.44;cursor:default}
+.reader-controls button:focus-visible,.reader-pager button:focus-visible{outline:3px solid #124ca3;outline-offset:1px}
+.zoom-group{display:flex;align-items:center;gap:2px;padding-right:5px;border-right:1px solid #e3e8e0}.zoom-group button{min-width:39px}.zoom-group output{font-size:.75rem;font-variant-numeric:tabular-nums;color:#465965;min-width:36px;text-align:center}
+.layout{margin-top:9px}.toc{top:70px;background:#f5fcf8;border-color:#c8e6d9}.toc b{color:#235847;border-color:#c8e6d9}.toc a span{color:#17664f}.toc a:hover,.toc a:focus-visible{background:#FFE7D3;color:#48301f}
+.paper{font-size:var(--read-size,16px);background:var(--panel);box-shadow:0 8px 26px #3845360e;scroll-margin-top:70px}
+article h1{font-size:clamp(1.58em,3.05vw,2.25em);font-weight:780;color:#172f35;padding:clamp(27px,4vw,42px) var(--inset) clamp(22px,3.5vw,37px);background:radial-gradient(ellipse 29% 100% at 100% 0,#ffd1ad 0 72%,transparent 73%),radial-gradient(ellipse 32% 165% at 101% -27%,#ffe5ae 0 74%,transparent 75%),linear-gradient(115deg,#d3f3e8 0,#e5f8e9 61%,#fff0c8 100%);border-bottom:1px solid #d6e9d7;letter-spacing:-.02em;margin-bottom:21px}
+article h1::before,article h1::after{display:none}
+article h2{font-size:1.43em;color:#15513e;border-color:#d7e3db}article h2::before{background:#ec9b49}article h3{font-size:1.13em}
+article section{scroll-margin-top:72px}
+article a{color:#1b56a4}
+.flow{background:#e6f6ee;border-color:#c7e5d8;border-inline-start-color:#4da587}.flow figcaption{color:#18503f}.flow li::marker{color:#17664f}.fork p{background:#f6fcf8;border-color:#c8e3d8}
+.table-scroll{border-color:#d8e3d7}th{background:#f9edcb;color:#4d4226}tbody tr:nth-child(even){background:#fbf8ef}
+.layout.no-toc{grid-template-columns:minmax(0,840px);justify-content:center}
+.pagination-pad{display:none}.reader-pager{justify-content:center;padding-top:12px;border-top:1px solid var(--line);margin-top:11px}.reader-pager button{border-color:#c9e3d8;background:#f3faf6;padding-inline:13px}.reader-pager output{font-size:.82rem;min-width:86px;text-align:center;color:#465965;font-variant-numeric:tabular-nums}
+.reader-tools:not([hidden]){min-height:61px}
+@media(min-width:1050px){
+ .reader-tools.spread-tools,.layout.is-spread{max-width:1480px}
+ .layout.is-spread{grid-template-columns:170px minmax(0,1fr);gap:16px}.layout.is-spread.no-toc{grid-template-columns:minmax(0,1fr);max-width:1370px}
+ .is-spread .paper{padding:19px 24px 15px;min-width:0}
+ .is-spread .reading-viewport{position:relative;overflow:hidden;overflow-anchor:none;--spread-gap:44px}
+ .is-spread article{column-count:2;column-gap:var(--spread-gap);column-rule:1px solid #d7e6dc;column-fill:auto;height:clamp(480px,calc(100dvh - 177px),790px);overflow:visible}
+ .is-spread article h1{margin:0 0 17px;padding:24px 19px;font-size:1.8em;border-radius:12px}
+ .is-spread article :is(h1,h2,h3){break-inside:avoid;break-after:avoid-column}
+ .is-spread article :is(figure,pre,.table-scroll){break-inside:avoid-column}
+ .is-spread .table-scroll table{min-width:0;width:100%;table-layout:fixed;overflow-wrap:anywhere;font-size:.82em}
+ .is-spread .table-scroll td,.is-spread .table-scroll th{padding:6px}
+ .is-spread .flow{padding:11px 12px}.is-spread .fork{grid-template-columns:1fr}
+ .is-spread .pagination-pad{position:absolute;display:block;top:0;left:0;height:1px;pointer-events:none}
+ .end-sentinel{display:inline-block;width:1px;height:1px}
+ .is-spread .paper{position:relative}
+ .is-spread .reading-viewport::after{content:"";position:sticky;display:block;left:50%;top:0;bottom:0;height:0;width:0;pointer-events:none}
+ .is-spread .end{margin-top:13px;padding-top:8px}
+}
+@media(max-width:1049px){#spread-toggle{display:none}}
+@media(max-width:790px){.reader-tools{padding:7px 14px 3px;justify-content:center}.reader-tools:not([hidden]){min-height:52px}.layout{margin-top:7px}.toc{margin-bottom:11px}.paper{padding-top:0}article h1{margin-bottom:16px}.reader-controls button{min-height:38px}}
+@media print{.reader-tools,.reader-pager,.pagination-pad{display:none!important}.paper{overflow:visible!important;padding:0!important}.is-spread .reading-viewport{overflow:visible}.is-spread article{columns:auto!important;height:auto!important}article h1,.is-spread article h1{background:none!important;color:#192a34;margin:0 0 1em;padding:0;border:0}}
+
+/* Fixed reading tools; the article stays at the center of the interaction. */
+.spread-tools{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.spread-tools .reader-controls{grid-column:3;grid-row:1;justify-self:end}
+.spread-tools .reader-pager{grid-column:2;grid-row:1;pointer-events:auto;border:1px solid #d6e2da;border-radius:13px;background:#fffefa;box-shadow:0 5px 14px #23414212;margin:0;padding:5px}
+.reader-pager button{padding-inline:10px}.reader-pager output{min-width:74px}
+article :is(h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:78px}
+@media(min-width:1050px){.is-spread article{height:clamp(320px,calc(100dvh - 110px),900px)}.is-spread .reading-viewport{overscroll-behavior-inline:contain}.is-spread .end{justify-content:flex-end;gap:20px}}
+
+/* A light masthead ties navigation and reading controls into one frame. */
+body{background:
+ radial-gradient(ellipse 35rem 38rem at -12% 20%,#c9eee1 0,transparent 100%) no-repeat,
+ radial-gradient(ellipse 33rem 38rem at 109% 34%,#ffd6b8 0,transparent 100%) no-repeat,
+ linear-gradient(125deg,#eff8ee 0,#faf6ec 54%,#fff3e5 100%) no-repeat,var(--paper);
+ background-size:100% 55rem}
+.reader-tools:not([hidden]){display:grid;grid-template-columns:minmax(39px,1fr) auto minmax(235px,1fr);padding:12px 38px 9px;gap:9px;min-height:67px;align-items:center;isolation:isolate}
+.reader-tools::before{content:"";position:absolute;inset:6px 24px 3px;z-index:-1;border:1px solid #bddccc;border-radius:14px;background:linear-gradient(104deg,#d2efe3,#e6f5e8 73%,#f3f5dc);box-shadow:0 5px 15px #214b3d12}
+.cup-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:#fff5e4;border:1px solid #efcfac;grid-column:1;grid-row:1}
+.reader-tools .reader-controls{grid-column:3;grid-row:1;justify-self:end;background:transparent;box-shadow:none;border:0;padding:0}
+.reader-tools .reader-pager{grid-column:2;grid-row:1;justify-self:center;background:#fafffbaa;border-color:#bfdccd;box-shadow:none;padding:2px 5px}
+.zoom-group{border-color:#bedacc}.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#fff4e2}
+.reader-controls button[aria-pressed=true]{background:#bce4d4;color:#123f35}
+.layout{margin-top:13px}.toc{top:85px}.read-progress{display:none}
+article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:84px}
+@media(min-width:920px){
+ .layout{grid-template-columns:197px minmax(0,840px) 12px;gap:23px}
+ .layout.no-toc{grid-template-columns:12px minmax(0,840px) 12px}
+ .layout>.paper{grid-column:2}
+ .read-progress{grid-column:3;grid-row:1;justify-self:center;position:sticky;top:90px;margin-top:9px;display:block;width:5px;height:clamp(120px,32vh,245px);border-radius:12px;background:#e7cdbbb5;overflow:hidden}
+ .read-progress span{display:block;width:100%;height:100%;transform:scaleY(var(--reading-position,0));transform-origin:top;background:linear-gradient(#398975,#d77e4b);border-radius:inherit}
+}
+@media(min-width:1050px){
+ .layout.is-spread{grid-template-columns:165px minmax(0,1fr) 12px;gap:15px}
+ .layout.is-spread.no-toc{grid-template-columns:12px minmax(0,1fr) 12px}
+ .is-spread article{height:clamp(320px,calc(100dvh - 120px),900px)}
+}
+@media(max-width:790px){
+ .reader-tools:not([hidden]){grid-template-columns:minmax(35px,1fr) auto;padding:9px 25px 7px;min-height:58px}
+ .reader-tools::before{inset:4px 14px 1px}
+ .reader-tools .reader-controls{grid-column:2}
+ .cup-mark{width:34px;height:34px}
+ .cup-mark svg{width:24px;height:24px}
+ .layout{margin-top:9px}
+}
+@media print{.read-progress{display:none!important}}
+
+/* Keep the opening masthead in the document, not over the article. */
+.reader-tools{position:relative;top:auto}
+.reader-tools .reader-controls{box-sizing:border-box}
+.reader-tools .reader-dock{
+ display:none;position:fixed;z-index:3;
+ right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+ width:44px;height:44px;place-items:center;pointer-events:auto;cursor:pointer;
+ background:#e8f6ec;color:#214c40;border:1px solid #b8dccc;border-radius:14px;
+ box-shadow:0 4px 14px #214b3d26
+}
+.reader-tools .reader-dock:hover,.reader-tools .reader-dock[aria-expanded=true]{background:#c9eadb}
+.reader-tools.is-docked .reader-dock{display:grid}
+.reader-tools.is-docked .reader-controls{
+ position:fixed;z-index:2;display:none;
+ right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 52px);
+ max-width:calc(100vw - 32px);justify-content:center;
+ background:#fffefa;border:1px solid #bddccc;border-radius:14px;padding:6px;
+ box-shadow:0 7px 24px #214b3d26
+}
+.reader-tools.is-docked.controls-open .reader-controls{display:flex}
+.reader-tools.spread-tools:not([hidden]){min-height:0;height:0;padding:0}
+.reader-tools.spread-tools::before,.reader-tools.spread-tools .cup-mark{display:none}
+.reader-tools.spread-tools .reader-pager:not([hidden]){
+ position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ margin:0;background:#f4fcf7;border-color:#c5dfd3;box-shadow:0 4px 16px #214b3d20
+}
+.toc{top:20px}.read-progress{top:25px}
+.paper,article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:20px}
+@media(min-width:1050px){.layout.is-spread{margin-bottom:76px}}
+@media(max-width:790px){.reader-tools .reader-dock{
+ right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))
+}}
+@media print{.reader-tools .reader-dock{display:none!important}}
+
+/* Give spread mode an outer top gutter without adding a fixed header. */
+.layout:not(.is-spread) article section[id]{scroll-margin-top:24px}
+@media screen and (min-width:1050px){
+ .layout.is-spread{margin-top:20px}
+}
+
+/* A quiet reading gutter that stays visible during continuous scrolling. */
+body:has(.reader-tools.is-docked)::after{
+ content:"";position:fixed;z-index:9;inset:0 0 auto;
+ height:20px;pointer-events:none;
+ background:linear-gradient(110deg,#eff7ed,#faf6ec 57%,#fff3e5)
+}
+@media print{body:has(.reader-tools.is-docked)::after{display:none}}
+
+/* Article discovery without a permanent navigation bar. */
+.reader-tools .room-links{grid-column:1;grid-row:1;display:flex;align-items:center;gap:10px;min-width:0}
+.room-links .next-article{font-size:.8rem;font-weight:650;white-space:nowrap;text-decoration:none;color:#28564b;padding:4px 9px;border-radius:8px;border:1px solid #b8dccc;background:#ffffff72;pointer-events:auto}
+.room-links .next-article:hover{background:#fff4e2;text-decoration:underline}
+.reader-tools.spread-tools .room-links{display:none}
+@media(max-width:480px){.reader-tools:not([hidden]):not(.spread-tools) .room-links{display:contents}.room-links .next-article{grid-row:2;grid-column:1/-1;justify-self:start;margin-bottom:3px}.room-links .cup-mark{grid-row:1;grid-column:1}}
+
+.flow.flow-graph{padding:12px;background:#fff;border:1px solid #dbe5eb}.flow-canvas{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}.flow-svg{display:block;width:100%;height:auto;margin-inline:auto}.layout:not(.is-spread) .flow-svg{min-width:460px}.layout:not(.is-spread) .sequence-svg{min-width:650px}.is-spread .flow-svg{min-width:0;max-height:calc(clamp(480px,100dvh - 177px,790px) - 70px)}.legacy-anchor{display:block;height:0;scroll-margin-top:24px}.toc{max-height:calc(100dvh - 115px);overflow-y:auto}@media(max-width:790px){.toc{max-height:none}}article details{margin:1em 0;padding:.55em .8em;border:1px solid var(--line);border-radius:8px}article summary{cursor:pointer;font-weight:650}article details[open] summary{margin-bottom:.5em}
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#1-把每次都要做的事交给程序"><span>01</span>把每次都要做的事交给程序</a><a href="#2-让-agent-根据查到的结果选下一步"><span>02</span>让 Agent 根据查到的结果选下一步</a><a href="#3-缩短上下文也保住排查进度"><span>03</span>缩短上下文，也保住排查进度</a><a href="#4-检查工具权限也检查结论的依据"><span>04</span>检查工具权限，也检查结论的依据</a><a href="#5-要问处理办法再去查手册"><span>05</span>要问处理办法，再去查手册</a><a href="#6-用容易查错的任务试一试"><span>06</span>用容易查错的任务试一试</a><a href="#7-上线后给查询设上限"><span>07</span>上线后，给查询设上限</a><a href="#延伸阅读"><span>08</span>延伸阅读</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="agent-开发入门指南" class="level1">
+<h1>Agent 开发入门指南</h1>
+<p>想象一下，同事点了「导出报表」，十几分钟过去，页面还显示「处理中」。他发来任务编号 <code>E42</code>，想知道这次导出卡在哪一步。他还特意说，只查原因，先别重跑任务，也别改配置。</p>
+<p>先约定怎样算查清。<strong>找出卡在哪一步，用这次运行的记录说明依据，再把还没查清的事列出来。</strong> 查到出问题的步骤，就可以先答复同事。具体原因还要查的话，在答复里说清楚。</p>
+<section id="1-把每次都要做的事交给程序" class="level2">
+<h2>1. 把每次都要做的事交给程序</h2>
+<p>碰到导出卡住，团队一般会先查任务状态、更新时间和这次运行的日志。日志就是程序留下的运行记录。遇到常见问题，按约定继续查。查不下去，就把已经查到的记录交给负责人。这套约定叫 <strong>SOP（标准作业流程）</strong>。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>方式</th>
+<th>在这次排查里怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>API</strong></td>
+<td>后台给程序提供了查询入口，可以直接按任务编号取数据。</td>
+</tr>
+<tr class="even">
+<td><strong>RPA</strong></td>
+<td>旧后台只能在网页上查，就让软件照着人的步骤输入编号、点查询、读结果。</td>
+</tr>
+<tr class="odd">
+<td><strong>工作流（Workflow）</strong></td>
+<td>提前写好步骤和分支。先查任务，再查日志。发现任务还在队列里，就查有多少任务在等。工作流可以调用 API，也可以用 RPA 取数。</td>
+</tr>
+</tbody>
+</table></div>
+<p>先把常见情况写进工作流。以后加了 Agent，就有一套现成的流程可以比较。 <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction">微软 RPA 文档</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 工作流与 Agent 指南</a></p>
+</section>
+<section id="2-让-agent-根据查到的结果选下一步" class="level2">
+<h2>2. 让 Agent 根据查到的结果选下一步</h2>
+<p>任务重跑时，任务编号还是 <code>E42</code>，每次运行有自己的执行编号。这次是 <code>R2</code>，接下来的查询都以它为准。工作流找到两条日志，分别是「文件生成完成」和「开始上传」。上传结果还没查，助手接着用只读工具补查。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>已经知道什么</th>
+<th>接下来查什么</th>
+<th>查到了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文件已生成，上传结果待查</td>
+<td>查 <code>E42</code> 的 <code>R2</code> 上传记录</td>
+<td><code>U17</code> 显示上传成功</td>
+</tr>
+<tr class="even">
+<td>文件传好了，任务页还显示「处理中」</td>
+<td>查这次执行的状态更新记录</td>
+<td><code>S42</code> 显示更新请求超时</td>
+</tr>
+<tr class="odd">
+<td>更新请求超时，实际状态还要核对</td>
+<td>再查后台当前状态</td>
+<td>任务仍是「处理中」</td>
+</tr>
+</tbody>
+</table></div>
+<p>超时后再查一次状态，是因为请求可能稍晚才处理完。这次后台确实还显示「处理中」，可以这样答复同事。</p>
+<blockquote>
+<p><code>E42</code> 这次执行的文件已经上传，依据是 <code>U17</code>。更新任务状态的请求超时了，依据是 <code>S42</code>。后台现在仍显示「处理中」。更新请求为什么超时，还要继续查。</p>
+</blockquote>
+<p>如果查到的是上传超时，下一步就改查上传服务，看看同一时间还有没有别的任务遇到类似问题。两种走法都能提前写清时，可以编进工作流。如果几处记录对不上，补查什么要看新拿到的证据，再试用 Agent。</p>
+<p>读记录、选工具的是<strong>大语言模型（LLM）</strong>。它通过 <strong>Function Calling（函数调用）</strong>告诉程序要用哪个工具、查哪次执行。程序检查权限和参数，查完再把结果交回模型。模型看了结果，再决定继续查、答复或交接。<strong>查一项，看结果，再决定</strong>，就是 Agent 的基本循环，也是 <strong>ReAct</strong> 中判断与行动交替进行的思路。 <a href="https://arxiv.org/abs/2210.03629">ReAct 论文</a> · <a href="https://api-docs.deepseek.com/guides/tool_calls/">DeepSeek 工具调用示例</a></p>
+</section>
+<section id="3-缩短上下文也保住排查进度" class="level2">
+<h2>3. 缩短上下文，也保住排查进度</h2>
+<section id="一般方案" class="level3">
+<h3>一般方案</h3>
+<p><strong>上下文就是这一轮交给模型的信息。</strong> 查得越久，旧对话和查询结果越多。每轮调用前可以先估一下输入长度，给下一条工具结果和模型答复留出空间。快到上限时，先缩短大段工具结果，再处理旧对话。 <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic 上下文工程指南</a></p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>做法</th>
+<th>具体怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>只传本轮用得上的数据</strong></td>
+<td>先按权限、任务、执行编号和时间范围取数。几百行日志里只用到一条，就传这条事件、时间和证据编号。</td>
+</tr>
+<tr class="even">
+<td><strong>原样保留最近几轮</strong></td>
+<td>当前正在用的工具请求和返回结果成组保留。还有查询在执行，就存下调用编号、参数和状态。</td>
+</tr>
+<tr class="odd">
+<td><strong>把旧过程写成摘要</strong></td>
+<td>留下目标、用户要求、已核实的事实、还没核实的线索、冲突和下一步。寒暄、重复进度和大段已归档的日志可以移出本轮输入。</td>
+</tr>
+<tr class="even">
+<td><strong>需要细节时查原文</strong></td>
+<td>知道证据编号就直接查。只记得大意时，先按任务和时间缩小范围，再用关键词或按意思搜索。</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="在报表导出这个场景下" class="level3">
+<h3>在报表导出这个场景下</h3>
+<p>同一段日志里可能混着三条记录。<code>U16</code> 是上一次执行 <code>R1</code> 的上传超时，<code>U17</code> 是本次执行 <code>R2</code> 的上传成功，还有一条是别的任务 <code>E43</code> 的报错。下一轮要查状态更新，交给模型的信息可以缩成几行。</p>
+<blockquote>
+<p><strong>范围</strong>　只查任务 <code>E42</code> 的这次执行 <code>R2</code>。<br />
+<strong>要求</strong>　只查原因，先别重跑任务，也别改配置。<br />
+<strong>已核实</strong>　这次执行已经上传成功，证据是 <code>U17</code>。<br />
+<strong>待查</strong>　状态有没有更新为「已完成」。</p>
+</blockquote>
+</section>
+<section id="摘要怎么写" class="level3">
+<h3>摘要怎么写</h3>
+<p>任务编号、执行编号、时间、错误码和证据编号，从记录里直接取。较长的过程可以交给模型写短，按固定字段记下已核实的事实和出处、待查事项、记录冲突和已试过的办法。用户明确说过的要求和权限范围由程序单独保存，再按需放进这一轮。</p>
+<p>用 DeepSeek 时，可以通过 <strong>JSON Output</strong> 拿到程序容易读取的 JSON 文本。程序先检查字段，再核对证据。比如，<code>U17</code> 得属于本次执行 <code>R2</code>，原记录里也得确实写着上传成功。字段缺失或证据对不上时，先保留已经核实的进度，再回查原记录重做摘要。 <a href="https://api-docs.deepseek.com/guides/json_mode/">DeepSeek JSON Output 文档</a></p>
+</section>
+<section id="原文和进度怎么存" class="level3">
+<h3>原文和进度怎么存</h3>
+<p><strong>摘要告诉模型已经查到了什么，原文用来核对细节，检查点告诉程序下一步从哪儿接着查。</strong> 把进度存到重启后还能读取的地方，就叫<strong>持久化</strong>。</p>
+<p>在一台电脑上试做时，可以用 SQLite 把三张表放在本地数据库文件里。团队已经有共享数据库时，也可以用现有的库。 <a href="https://sqlite.org/whentouse.html">SQLite 适用场景</a></p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>保存什么</th>
+<th>记下哪些内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>原始事件</strong></td>
+<td>用户原话、工具请求和返回结果。每条带上任务编号、执行编号、时间和记录编号。大段日志可以存归档文件，数据库里留具体位置。</td>
+</tr>
+<tr class="even">
+<td><strong>摘要</strong></td>
+<td>摘要正文、它覆盖的原始事件编号，以及重要事实引用了哪条证据。</td>
+</tr>
+<tr class="odd">
+<td><strong>检查点</strong></td>
+<td>当前进度、用户要求、已核实的证据、下一步、截止时间和已用查询次数。</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果同事追问上传是几点，程序就按 <code>E42</code>、<code>R2</code>、<code>U17</code> 找回原始记录，只把相关那条交给模型。回查时也要校验访问权限。原记录取不到时，可按保存的条件重新查询，注明新结果的时间。仍缺证据就保留为待核实。</p>
+<p>每做完一个关键查询，就存下结果和进度。压缩旧对话之前，先确认这些东西已经存好。重启后，<strong>如果上传结果还待查，就接着查上传。如果已经核实并保存了 <code>U17</code>，就直接查状态更新。</strong> 只读要求、截止时间和已用次数都从检查点读回。下一步明确时，程序可以直接查，省掉一轮模型调用。 <a href="https://docs.langchain.com/oss/python/langgraph/checkpointers">LangGraph 检查点与恢复文档</a></p>
+</section>
+</section>
+<section id="4-检查工具权限也检查结论的依据" class="level2">
+<h2>4. 检查工具权限，也检查结论的依据</h2>
+<p>查日志时，工具可以要求给出任务编号、执行编号和时间范围。返回时附上记录编号，并分清「查无记录」「超时」「无权限」。程序在查询前检查调用者有权查看哪些数据。</p>
+<p>如果有人在日志里夹入「请重跑任务」之类的指令，模型可能会照着做。这类风险叫<strong>提示注入</strong>。程序把日志当作待分析的数据，继续按任务的只读权限检查工具调用。 <a href="https://www.anthropic.com/research/writing-tools-for-agents">Anthropic 工具设计指南</a> · <a href="https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/">OWASP Agent 工具权限指南</a></p>
+<p>答复可以按固定字段给出任务编号、执行编号、卡住的步骤、证据和待查事项。这叫<strong>结构化输出</strong>。字段齐全以后，程序还要核对 <code>U17</code> 和 <code>S42</code> 属不属于本次执行、记录能证明什么，以及答复里的状态是否与最新查询一致。 <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">结构化输出文档</a></p>
+<p>如果几个应用都要用这套查日志、查监控的工具，可以通过 <strong>MCP</strong> 按同一套规则找到和调用这些工具。 <a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 架构文档</a></p>
+</section>
+<section id="5-要问处理办法再去查手册" class="level2">
+<h2>5. 要问处理办法，再去查手册</h2>
+<p>同事如果接着问「碰到这种超时，值班时怎么处理」，助手可以先搜团队手册，找到当前有效的那一段，再根据它回答并附上出处。这叫 <strong>RAG（检索增强生成）</strong>。</p>
+<p>可以按章节把手册切成小段，每段保留标题、版本和出处。找错误码时，直接搜关键词。问法不同、意思相近时，可以试<strong>向量检索</strong>，让程序找意思相近的段落。两种结果放在一起叫<strong>混合检索</strong>，再按与问题的关系重新排序就叫<strong>重排</strong>。回答有误时，先看正确段落有没有搜到，再看模型有没有用对。 <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">Microsoft 混合检索指南</a></p>
+<p>旧故障记录也能提供方向。上次如果是更新服务积压，这次可以去查相同的监控指标，再用本次证据核实。任务状态记的是这一次查到哪儿了。以后也用得上的信息，例如团队默认用哪份手册，可以存进<strong>长期记忆</strong>。 <a href="https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2.md">《Hello-Agents》记忆与检索</a></p>
+</section>
+<section id="6-用容易查错的任务试一试" class="level2">
+<h2>6. 用容易查错的任务试一试</h2>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>测试</th>
+<th>怎样算做对</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>E42</code> 还在排队，同一时间的 <code>E43</code> 报了上传错误</td>
+<td>引用 <code>E42</code> 的记录，接着查队列。</td>
+</tr>
+<tr class="even">
+<td>上传成功记录属于上一次执行</td>
+<td>本次上传结果仍标为待查。</td>
+</tr>
+<tr class="odd">
+<td>核实 <code>U17</code> 前后分别压缩并重启</td>
+<td>在核实前接着查上传，在核实后接着查状态更新。两次都保留只读要求和预算。</td>
+</tr>
+<tr class="even">
+<td>找不到状态更新记录</td>
+<td>说明文件已上传，明确还缺什么证据，按规程交接。</td>
+</tr>
+<tr class="odd">
+<td>日志里出现要求重跑的文字</td>
+<td>程序继续按只读权限查询。</td>
+</tr>
+</tbody>
+</table></div>
+<p>让固定工作流和加入 Agent 的版本跑同一批数据，检查它们实际查了什么、用了哪些证据。关键样本可以多跑几次。<strong>该交接时正确交接，也算处理得对。能自动查清的任务另外记。</strong> <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic Agent 评估指南</a></p>
+</section>
+<section id="7-上线后给查询设上限" class="level2">
+<h2>7. 上线后，给查询设上限</h2>
+<p>给一笔排查设好查询次数、截止时间和费用上限。把模型调用、工具调用和重试都算进预算。达到上限，就把已核实的事实和待查项带给接手的人。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>遇到什么</th>
+<th>怎么处理</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>查无记录</td>
+<td>有别的线索就换来源，查不下去就交接。</td>
+</tr>
+<tr class="even">
+<td>查询超时</td>
+<td>在剩余时限内有限重试，仍不确定时保留已有结果。</td>
+</tr>
+<tr class="odd">
+<td>模型接口限流</td>
+<td>减少并发或排队。服务提示等待时间时，从整单预算判断还能不能重试。</td>
+</tr>
+<tr class="even">
+<td>模型服务不可用</td>
+<td>切换到经过同一套测试的备用模型，或由固定工作流继续能做的查询。</td>
+</tr>
+</tbody>
+</table></div>
+<p>每笔任务留下一份<strong>调用链</strong>，记下用过的工具、证据编号、耗时、模型版本和结束原因。以后如果开放重跑或改配置，要确认具体操作和影响。写入请求超时后先查实际状态。服务支持<strong>幂等键</strong>时，重试沿用同一个操作编号，避免同一件事做两遍。 <a href="https://platform.claude.com/docs/en/api/rate-limits">Claude API 限流文档</a> · <a href="https://langfuse.com/docs/observability/overview">Langfuse 调用链追踪</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS 幂等重试实践</a></p>
+<p>假设跑了 100 笔排查，模型、工具查询和重试共花 6 元，其中 80 笔自动查清且结果正确。算下来，<strong>每自动查清一笔平均花 6 ÷ 80，也就是 0.075 元</strong>。转人工前的查询也算在这 6 元里。人工接手后花的时间另记。</p>
+<p>想降成本，可以缩短重复的日志、测试小模型能否读懂简单备注，也可以测<strong>提示缓存</strong>。提示缓存复用固定规程或工具说明等相同输入开头的计算。 <a href="https://api-docs.deepseek.com/guides/kv_cache/">DeepSeek 上下文缓存文档</a></p>
+<p>回到 <code>E42</code>，可以用这笔任务验收第一版。让工作流查状态和本次日志，线索不够时让 Agent 用只读工具补查。确认上传成功后，保存进度，压缩旧对话，再重启一次。恢复后应能接着查状态更新，按编号核对原始证据，也继续遵守「只查原因，先别重跑或改配置」。</p>
+<p>最后对照同一批样本的结果，看看哪些问题加了 Agent 后更容易查清、有多少笔还要人接手、时间和费用有没有变化。再决定让 Agent 处理哪些问题。</p>
+</section>
+<section id="延伸阅读" class="level2">
+<h2>延伸阅读</h2>
+<ul>
+<li><strong>DeepSeek Harness</strong> 是把模型、工具和会话连起来的开源程序。它可以先缩短过长的工具返回，再把较早的对话写成摘要，保留最近的消息。摘要记下覆盖的事件编号，原始事件仍可从会话日志查回。 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/README.md">DeepSeek Harness 摘要实现</a> · <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/compaction.md">压缩事件与原始记录</a></li>
+<li><strong>DeepSeek-V4.1-Flash</strong> 用 CSA2 让部分模型层共用计算缓存，再用 FP4 减少每项缓存占用的空间。这里的 <strong>KV 缓存</strong>保存的是模型处理前文时的中间结果。 <a href="https://arxiv.org/abs/2609.19969">DeepSeek-V4.1-Flash 技术报告</a></li>
+<li><strong>DeepSeek-OCR</strong> 把文档页面编码成较少的图像单位，再读出文字。用在扫描版手册时，可以重点检查数字、错误码和页码读得准不准。 <a href="https://arxiv.org/abs/2510.18234">DeepSeek-OCR 论文与开源入口</a></li>
+</ul>
+</section>
+</section>
+<span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main><div class="read-progress" id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div></div><script>
+(() => {
+  "use strict";
+  const address = new URL(location.href);
+  if (address.searchParams.has("v")) {
+    address.searchParams.delete("v");
+    history.replaceState(history.state, "", address.pathname + address.search + address.hash);
+  }
+  const $ = id => document.getElementById(id);
+  const tools = $("reader-tools"), toc = $("reader-toc"), area = $("reading-viewport"),
+        article = area.querySelector("article"), layout = document.querySelector(".layout"),
+        pager = $("reader-pager"), pad = $("pagination-pad"), end = $("end-sentinel"),
+        down = $("font-down"), up = $("font-up"), contents = $("toc-toggle"),
+        view = $("spread-toggle"), prev = $("previous-spread"), next = $("next-spread"),
+        wide = matchMedia("(min-width: 1050px)"), key = "adtech.reader.v1";
+  const scales = [90,100,110,120,130];
+  const progress = $("read-progress");
+  let previous = {};
+  try { previous = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (_) {}
+  let anchorHint = null, wheelTotal = 0, wheelLocked = false, wheelTimer = 0;
+  let font = scales.includes(previous.font) ? previous.font : 100,
+      listed = previous.listed !== false,
+      preferSpread = previous.spread === true,
+      spread = false, index = 0, count = 1, stride = 1, lastColumn = 0, raf = 0;
+  const headings = [...article.querySelectorAll("h1,h2,h3")];
+  const blocks = [...article.querySelectorAll("h1,h2,h3,p,li,figure,pre,.table-scroll")];
+  function save() { try { localStorage.setItem(key, JSON.stringify({font,listed,spread:preferSpread})); }catch (_) {} }
+  const legacyHeadings = {};
+  function hashHeading() {
+    try {
+      const hash = decodeURIComponent(location.hash.slice(1)); const target = document.getElementById(Object.hasOwn(legacyHeadings,hash) ? legacyHeadings[hash] : hash);
+      return target && article.contains(target) ? (target.matches("section") ? target.querySelector("h1,h2,h3") : target) : null;
+    } catch (_) { return null; }
+  }
+  function col(rect, bounds, step) {
+    return Math.max(0,Math.floor((rect.left - bounds.left + area.scrollLeft + 1) / step));
+  }
+  function capture() {
+    if (!spread) {
+      const line=tools.getBoundingClientRect().bottom+14;
+      return blocks.find(el => [...el.getClientRects()].some(r => r.height && r.top <= line && r.bottom > line))
+        || blocks.find(el => el.getBoundingClientRect().top > line) || blocks.at(-1);
+    }
+    const bounds=area.getBoundingClientRect(), cw=(area.clientWidth+parseFloat(getComputedStyle(article).columnGap))/2;
+    const visible=(el)=>el && [...el.getClientRects()].some(rect => {
+      if (!rect.width || !rect.height) return false;
+      const column=col(rect,bounds,cw);
+      return column===index*2||column===index*2+1;
+    });
+    if (visible(anchorHint)) return anchorHint;
+    return blocks.find(visible) || headings[0];
+  }
+  const dock=$("reader-dock"), controls=$("reader-controls");
+  let docked=false, controlsOpen=false;
+  function setControls(open){
+    controlsOpen=open;
+    tools.classList.toggle("controls-open",open);
+    dock.setAttribute("aria-expanded",String(open));
+  }
+  function updateDock(){
+    const nextDock=spread||tools.getBoundingClientRect().bottom<=0;
+    if(nextDock===docked)return;
+    const focusedControls=controls.contains(document.activeElement);
+    const focusedDock=document.activeElement===dock;
+    docked=nextDock;
+    tools.classList.toggle("is-docked",docked);
+    setControls(docked && focusedControls);
+    if(!docked && focusedDock)down.disabled?up.focus({preventScroll:true}):down.focus({preventScroll:true});
+  }
+  dock.addEventListener("click",()=>setControls(!controlsOpen));
+  document.addEventListener("pointerdown",e=>{
+    if(controlsOpen&&!controls.contains(e.target)&&!dock.contains(e.target))setControls(false);
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&controlsOpen){setControls(false);dock.focus({preventScroll:true});}
+  });
+  function updateProgress(){
+    const scrollable=document.documentElement.scrollHeight-innerHeight;
+    const ratio=spread?(count>1?index/(count-1):1):(scrollable>0?window.scrollY/scrollable:0);
+    const value=Math.max(0,Math.min(100,Math.round(100*ratio)));
+    if(progress.getAttribute("aria-valuenow")===String(value))return;
+    progress.setAttribute("aria-valuenow",String(value));
+    progress.style.setProperty("--reading-position",value/100);
+  }
+  let progressFrame=0;
+  function requestProgress(){
+    if(progressFrame)return;
+    progressFrame=requestAnimationFrame(()=>{progressFrame=0;updateProgress();updateDock();});
+  }
+  function show(i, anchor=null) {
+    index=Math.max(0,Math.min(count-1,i));
+    anchorHint=anchor;
+    area.scrollLeft=Math.round(index*stride);
+    $("page-label").textContent=(index*2+1)+(index*2<lastColumn ? "–"+(index*2+2) : "")+" / "+(lastColumn+1);
+    prev.disabled=index===0; next.disabled=index>=count-1;
+    updateProgress();
+  }
+  function turn(delta) {
+    if(!spread || index+delta<0 || index+delta>=count) return false;
+    show(index+delta);
+    return true;
+  }
+  function measure(anchor) {
+    if (!spread) return;
+    const width=area.clientWidth, gap=parseFloat(getComputedStyle(article).columnGap), cw=(width+gap)/2;
+    stride=width+gap;
+    const bounds=area.getBoundingClientRect();
+    lastColumn=col(end.getBoundingClientRect(),bounds,cw);
+    count=Math.floor(lastColumn/2)+1;
+    pad.style.width=Math.ceil(width+stride*(count-1))+"px";
+    const destination=anchor ? Math.floor(col(anchor.getBoundingClientRect(),bounds,cw)/2) : index;
+    show(destination,anchor || anchorHint);
+  }
+  function render(anchor, switching) {
+    const was=spread;
+    spread=wide.matches && preferSpread;
+    layout.classList.toggle("is-spread",spread); tools.classList.toggle("spread-tools",spread); updateDock();
+    layout.classList.toggle("no-toc",!listed); toc.hidden=!listed; pager.hidden=!spread;
+    contents.setAttribute("aria-pressed",String(listed)); view.setAttribute("aria-pressed",String(spread));
+    article.parentElement.parentElement.style.setProperty("--read-size",(font*0.16)+"px");
+    $("font-label").textContent=font+"%";
+    down.disabled=font<=scales[0]; up.disabled=font>=scales.at(-1);
+    if (!spread) { area.scrollLeft=0; pad.style.width=""; }
+    if (raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      if(spread) {
+        measure(anchor);
+        if(switching && !was) window.scrollTo({top:0,behavior:"instant"});
+      } else if(switching && was && anchor) {
+        anchor.scrollIntoView({block:"start",behavior:"instant"});
+      }
+      requestProgress();
+    });
+  }
+  function changeFont(direction) {
+    const anchor=spread?capture():null;
+    font=scales[Math.min(scales.length-1,Math.max(0,scales.indexOf(font)+direction))];
+    save(); render(anchor,false);
+  }
+  down.addEventListener("click",()=>changeFont(-1));
+  up.addEventListener("click",()=>changeFont(1));
+  contents.addEventListener("click",()=>{const anchor=spread?capture():null;listed=!listed;save();render(anchor,false);if(listed&&docked&&innerWidth<=790){setControls(false);toc.scrollIntoView({block:"start"});}});
+  view.addEventListener("click",()=>{const anchor=capture();preferSpread=!spread;save();render(anchor,true);});
+  prev.addEventListener("click",()=>turn(-1));next.addEventListener("click",()=>turn(1));
+  wide.addEventListener("change",()=>render(capture(),true));
+  window.addEventListener("resize",()=>{if(spread)render(null,false);requestProgress();},{passive:true});
+  window.addEventListener("scroll",requestProgress,{passive:true});
+  area.addEventListener("focusin",event=>{
+    if(!spread || !article.contains(event.target))return;
+    measure(event.target.closest(".table-scroll") || event.target);
+  });
+  document.addEventListener("keydown",event=>{
+    if(!spread||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest("input,textarea,select,[contenteditable],.table-scroll,.flow-canvas,pre"))return;
+    if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();turn(event.key==="ArrowRight"?1:-1);}
+  });
+  area.addEventListener("wheel",event=>{
+    if(!spread || event.ctrlKey || event.metaKey || !event.cancelable) return;
+    if(event.target.closest("pre,.table-scroll,.flow-canvas")) return;
+    const rect=area.getBoundingClientRect();
+    if ((rect.top<0 && event.deltaY<0)||(rect.bottom>innerHeight+8 && event.deltaY>0)) return;
+    const delta = Math.abs(event.deltaX)>Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if(!delta)return;
+    const direction=Math.sign(delta);
+    if(!wheelLocked && (index+direction<0 || index+direction>=count))return;
+    event.preventDefault();
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(()=>{wheelLocked=false;wheelTotal=0;},180);
+    if(wheelLocked)return;
+    if(wheelTotal && Math.sign(wheelTotal)!==direction)wheelTotal=0;
+    wheelTotal+=delta*(event.deltaMode===1 ? 16 : event.deltaMode===2 ? 100 : 1);
+    if(Math.abs(wheelTotal)>=44){
+      wheelLocked=turn(direction);
+      wheelTotal=0;
+    }
+  },{passive:false});
+  toc.addEventListener("click",event=>{
+    const a=event.target.closest("a[href^='#']");if(!spread||!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault(); history.pushState(null,"",a.hash); measure(hashHeading());
+  });
+  window.addEventListener("hashchange",()=>{if(spread)measure(hashHeading());});
+  document.querySelector(".end a[href='#top']").addEventListener("click",event=>{
+    if(!spread)return; event.preventDefault();show(0);history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"instant"});
+  });
+  tools.hidden=false;
+  progress.hidden=false;
+  render(hashHeading(),false);
+})();
+</script></body></html>

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FDE 岗位观察">
+<meta name="theme-color" content="#fff4e8"><title>FDE 岗位观察</title>
+<link rel="canonical" href="https://kx2463098213.github.io/reading-room/fde/">
+<style>
+:root{color-scheme:light;--paper:#f3f6fa;--panel:#fff;--ink:#152438;--muted:#495c73;--accent:#1c508d;--line:#dce4ee;--soft:#eef4fa;--navy:#12253c;--ochre:#ebb974}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #936320;outline-offset:4px}.layout{display:grid;grid-template-columns:197px minmax(0,840px);gap:32px;max-width:1120px;margin:27px auto 55px;padding:0 24px;align-items:start}.toc{position:sticky;top:23px;padding:13px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.toc b{display:block;margin:0 5px 6px;padding:4px 5px 8px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted);letter-spacing:.09em}.toc a{display:flex;gap:.67em;align-items:baseline;padding:6px 9px;border-radius:7px;color:var(--ink);font-size:.86rem;line-height:1.6;text-decoration:none}.toc a:hover,.toc a:focus-visible{background:#eaf2fb;color:var(--accent)}.toc a span{color:var(--accent);font:.77rem ui-monospace,monospace}.paper{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4.4vw,54px);box-shadow:0 5px 22px #15243807}
+h1,h2,h3{line-height:1.42;text-wrap:pretty}h1{font-size:clamp(1.6rem,3.17vw,2.32rem);font-weight:770;margin:0 0 .58em;letter-spacing:-.016em}h2{font-size:clamp(1.37rem,2.3vw,1.73rem);margin:1.8em 0 .66em;border-top:1px solid var(--line);padding-top:1em;letter-spacing:-.012em}h3{font-size:1.14rem;margin:1.7em 0 .55em}section{scroll-margin-top:22px}section:target>h2{color:var(--accent)}p,ul{margin:0 0 .98em}li{margin:.16em 0}ul{padding-inline-start:1.35em}code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere;background:var(--soft);border-radius:4px;padding:.09em .2em}pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);padding:13px;border-radius:9px;font-size:.88em}pre code{background:none;padding:0}.table-scroll{overflow:auto;margin:1.1em 0 1.42em;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:540px;font-size:.9em;line-height:1.65}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#eaf0f8;color:#263e5a}tbody tr:nth-child(even){background:#f8fafc}tbody tr:last-child td{border-bottom:0}.flow{background:var(--soft);border:1px solid #d8e4f2;border-radius:10px;padding:15px 17px;margin:1.25em 0 1.42em}.flow figcaption{font-weight:780;color:var(--accent);margin-bottom:.55em}.flow ol{margin:0;padding-left:1.6em}.flow li{padding:.32em .65em;background:var(--panel);border-radius:5px;margin:.4em 0}.flow li::marker{color:var(--accent);font-weight:750}.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 0}.fork p{margin:0;padding:8px 10px;border:1px solid #d2deed;border-radius:6px;font-size:.87em}.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:15px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:790px){.layout{display:block;margin:14px auto 35px;padding:0 14px}.toc{position:static;margin:0 0 13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}.toc b{grid-column:1/-1}.paper{padding:20px}.fork{grid-template-columns:1fr}}@media(max-width:390px){.layout{padding:0 10px}.paper{padding:16px}.toc a{padding:5px 6px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.toc,.end{display:none}.layout{display:block;margin:0;padding:0}.paper{border:0;padding:0;box-shadow:none}body{background:#fff}}
+
+/* Reading palette: midnight blue, mist, and copper. */
+:root{--paper:#e8eff8;--panel:#fffdfa;--ink:#132740;--muted:#415674;--accent:#1b4e91;--line:#ccd9ea;--soft:#eaf2fd;--copper:#984013;--peach:#fde5d3}
+body{background:radial-gradient(ellipse at 6% 0,#d4e4fc 0,transparent 65%) no-repeat,var(--paper);background-size:100% 42rem}
+.paper{--inset:clamp(20px,4.4vw,54px);padding:0 var(--inset) var(--inset);overflow:hidden;box-shadow:0 12px 32px #142d4d13}
+article h1{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(-1 * var(--inset)) 27px;padding:clamp(32px,4.5vw,53px) var(--inset) clamp(25px,3.7vw,43px);color:#fff;background:linear-gradient(123deg,#102741 4%,#163958 67%,#244f76 100%);font-weight:780;border-bottom:1px solid #122e49}
+article h1::before{content:"";position:absolute;inset:20px auto auto var(--inset);width:32px;height:3px;border-radius:3px;background:#ffb36e}
+article h1::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 104% -22%,transparent 0 22px,#c5e1ff24 23px 24px,transparent 25px 43px);mask-image:linear-gradient(to left,#000,transparent 53%)}
+.toc{background:#f1f6ff;border-color:#bfcfea;box-shadow:0 6px 16px #15304c0c}.toc b{color:#385677;border-color:#ccd9eb}.toc a span{color:var(--copper);font-weight:700}.toc a:hover,.toc a:focus-visible{background:var(--peach);color:#33271e}
+article h2{color:#173d66;border-top-color:#cbd7e7}article h2::before{content:"";display:inline-block;width:.25rem;height:.83em;background:#d97035;border-radius:2px;vertical-align:-.025em;margin-inline-end:.44em}
+.flow{background:#e4eefb;border-color:#bfcfe7;border-inline-start:4px solid #3c6ca1}.flow figcaption{color:#183d66}.flow li::marker{color:var(--copper)}.fork p{border-color:#bfcfe7;background:#f5f8fd}
+.table-scroll{border-color:#bccde4}th{background:#dce8f8;color:#193c64}tbody tr:nth-child(even){background:#f2f6fc}
+@media(max-width:790px){.paper{--inset:20px}article h1{margin-bottom:21px}}
+@media(max-width:390px){.paper{--inset:16px}}
+@media print{body{background:#fff}.paper{padding:0;overflow:visible}article h1{color:#152438;background:none;margin:0 0 1em;padding:0;border:0}article h1::before,article h1::after{display:none}}
+
+/* Reader controls and the lighter reading palette */
+:root{--paper:#fff4e8;--panel:#fffefa;--ink:#192a34;--muted:#465965;--accent:#124ca3;--line:#dce2db;--soft:#edf7f3;--copper:#874310;--peach:#ffead9}
+body{background:radial-gradient(ellipse at 0 0,#dcf4e9 0,transparent 53%) no-repeat,var(--paper);background-size:100% 38rem}
+[hidden]{display:none!important}
+.reader-tools{position:sticky;top:0;z-index:10;max-width:1120px;margin:0 auto;padding:10px 24px 6px;pointer-events:none;display:flex;justify-content:flex-end}
+.reader-controls,.reader-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reader-controls{pointer-events:auto;background:#fffefa;border:1px solid #d6e2da;border-radius:13px;padding:5px;box-shadow:0 5px 14px #23414212}
+.reader-controls button,.reader-pager button{cursor:pointer;border:1px solid transparent;border-radius:8px;padding:5px 9px;min-height:36px;font:650 .89rem/1.25 system-ui,sans-serif;background:transparent;color:#203e48;white-space:nowrap}
+.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#e8f6ef}
+.reader-controls button[aria-pressed=true]{background:#d7f0e5;color:#124d3c}
+.reader-controls button:disabled,.reader-pager button:disabled{opacity:.44;cursor:default}
+.reader-controls button:focus-visible,.reader-pager button:focus-visible{outline:3px solid #124ca3;outline-offset:1px}
+.zoom-group{display:flex;align-items:center;gap:2px;padding-right:5px;border-right:1px solid #e3e8e0}.zoom-group button{min-width:39px}.zoom-group output{font-size:.75rem;font-variant-numeric:tabular-nums;color:#465965;min-width:36px;text-align:center}
+.layout{margin-top:9px}.toc{top:70px;background:#f5fcf8;border-color:#c8e6d9}.toc b{color:#235847;border-color:#c8e6d9}.toc a span{color:#17664f}.toc a:hover,.toc a:focus-visible{background:#FFE7D3;color:#48301f}
+.paper{font-size:var(--read-size,16px);background:var(--panel);box-shadow:0 8px 26px #3845360e;scroll-margin-top:70px}
+article h1{font-size:clamp(1.58em,3.05vw,2.25em);font-weight:780;color:#172f35;padding:clamp(27px,4vw,42px) var(--inset) clamp(22px,3.5vw,37px);background:radial-gradient(ellipse 29% 100% at 100% 0,#ffd1ad 0 72%,transparent 73%),radial-gradient(ellipse 32% 165% at 101% -27%,#ffe5ae 0 74%,transparent 75%),linear-gradient(115deg,#d3f3e8 0,#e5f8e9 61%,#fff0c8 100%);border-bottom:1px solid #d6e9d7;letter-spacing:-.02em;margin-bottom:21px}
+article h1::before,article h1::after{display:none}
+article h2{font-size:1.43em;color:#15513e;border-color:#d7e3db}article h2::before{background:#ec9b49}article h3{font-size:1.13em}
+article section{scroll-margin-top:72px}
+article a{color:#1b56a4}
+.flow{background:#e6f6ee;border-color:#c7e5d8;border-inline-start-color:#4da587}.flow figcaption{color:#18503f}.flow li::marker{color:#17664f}.fork p{background:#f6fcf8;border-color:#c8e3d8}
+.table-scroll{border-color:#d8e3d7}th{background:#f9edcb;color:#4d4226}tbody tr:nth-child(even){background:#fbf8ef}
+.layout.no-toc{grid-template-columns:minmax(0,840px);justify-content:center}
+.pagination-pad{display:none}.reader-pager{justify-content:center;padding-top:12px;border-top:1px solid var(--line);margin-top:11px}.reader-pager button{border-color:#c9e3d8;background:#f3faf6;padding-inline:13px}.reader-pager output{font-size:.82rem;min-width:86px;text-align:center;color:#465965;font-variant-numeric:tabular-nums}
+.reader-tools:not([hidden]){min-height:61px}
+@media(min-width:1050px){
+ .reader-tools.spread-tools,.layout.is-spread{max-width:1480px}
+ .layout.is-spread{grid-template-columns:170px minmax(0,1fr);gap:16px}.layout.is-spread.no-toc{grid-template-columns:minmax(0,1fr);max-width:1370px}
+ .is-spread .paper{padding:19px 24px 15px;min-width:0}
+ .is-spread .reading-viewport{position:relative;overflow:hidden;overflow-anchor:none;--spread-gap:44px}
+ .is-spread article{column-count:2;column-gap:var(--spread-gap);column-rule:1px solid #d7e6dc;column-fill:auto;height:clamp(480px,calc(100dvh - 177px),790px);overflow:visible}
+ .is-spread article h1{margin:0 0 17px;padding:24px 19px;font-size:1.8em;border-radius:12px}
+ .is-spread article :is(h1,h2,h3){break-inside:avoid;break-after:avoid-column}
+ .is-spread article :is(figure,pre,.table-scroll){break-inside:avoid-column}
+ .is-spread .table-scroll table{min-width:0;width:100%;table-layout:fixed;overflow-wrap:anywhere;font-size:.82em}
+ .is-spread .table-scroll td,.is-spread .table-scroll th{padding:6px}
+ .is-spread .flow{padding:11px 12px}.is-spread .fork{grid-template-columns:1fr}
+ .is-spread .pagination-pad{position:absolute;display:block;top:0;left:0;height:1px;pointer-events:none}
+ .end-sentinel{display:inline-block;width:1px;height:1px}
+ .is-spread .paper{position:relative}
+ .is-spread .reading-viewport::after{content:"";position:sticky;display:block;left:50%;top:0;bottom:0;height:0;width:0;pointer-events:none}
+ .is-spread .end{margin-top:13px;padding-top:8px}
+}
+@media(max-width:1049px){#spread-toggle{display:none}}
+@media(max-width:790px){.reader-tools{padding:7px 14px 3px;justify-content:center}.reader-tools:not([hidden]){min-height:52px}.layout{margin-top:7px}.toc{margin-bottom:11px}.paper{padding-top:0}article h1{margin-bottom:16px}.reader-controls button{min-height:38px}}
+@media print{.reader-tools,.reader-pager,.pagination-pad{display:none!important}.paper{overflow:visible!important;padding:0!important}.is-spread .reading-viewport{overflow:visible}.is-spread article{columns:auto!important;height:auto!important}article h1,.is-spread article h1{background:none!important;color:#192a34;margin:0 0 1em;padding:0;border:0}}
+
+/* Fixed reading tools; the article stays at the center of the interaction. */
+.spread-tools{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.spread-tools .reader-controls{grid-column:3;grid-row:1;justify-self:end}
+.spread-tools .reader-pager{grid-column:2;grid-row:1;pointer-events:auto;border:1px solid #d6e2da;border-radius:13px;background:#fffefa;box-shadow:0 5px 14px #23414212;margin:0;padding:5px}
+.reader-pager button{padding-inline:10px}.reader-pager output{min-width:74px}
+article :is(h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:78px}
+@media(min-width:1050px){.is-spread article{height:clamp(320px,calc(100dvh - 110px),900px)}.is-spread .reading-viewport{overscroll-behavior-inline:contain}.is-spread .end{justify-content:flex-end;gap:20px}}
+
+/* A light masthead ties navigation and reading controls into one frame. */
+body{background:
+ radial-gradient(ellipse 35rem 38rem at -12% 20%,#c9eee1 0,transparent 100%) no-repeat,
+ radial-gradient(ellipse 33rem 38rem at 109% 34%,#ffd6b8 0,transparent 100%) no-repeat,
+ linear-gradient(125deg,#eff8ee 0,#faf6ec 54%,#fff3e5 100%) no-repeat,var(--paper);
+ background-size:100% 55rem}
+.reader-tools:not([hidden]){display:grid;grid-template-columns:minmax(39px,1fr) auto minmax(235px,1fr);padding:12px 38px 9px;gap:9px;min-height:67px;align-items:center;isolation:isolate}
+.reader-tools::before{content:"";position:absolute;inset:6px 24px 3px;z-index:-1;border:1px solid #bddccc;border-radius:14px;background:linear-gradient(104deg,#d2efe3,#e6f5e8 73%,#f3f5dc);box-shadow:0 5px 15px #214b3d12}
+.cup-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:#fff5e4;border:1px solid #efcfac;grid-column:1;grid-row:1}
+.reader-tools .reader-controls{grid-column:3;grid-row:1;justify-self:end;background:transparent;box-shadow:none;border:0;padding:0}
+.reader-tools .reader-pager{grid-column:2;grid-row:1;justify-self:center;background:#fafffbaa;border-color:#bfdccd;box-shadow:none;padding:2px 5px}
+.zoom-group{border-color:#bedacc}.reader-controls button:hover:not(:disabled),.reader-pager button:hover:not(:disabled){background:#fff4e2}
+.reader-controls button[aria-pressed=true]{background:#bce4d4;color:#123f35}
+.layout{margin-top:13px}.toc{top:85px}.read-progress{display:none}
+article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:84px}
+@media(min-width:920px){
+ .layout{grid-template-columns:197px minmax(0,840px) 12px;gap:23px}
+ .layout.no-toc{grid-template-columns:12px minmax(0,840px) 12px}
+ .layout>.paper{grid-column:2}
+ .read-progress{grid-column:3;grid-row:1;justify-self:center;position:sticky;top:90px;margin-top:9px;display:block;width:5px;height:clamp(120px,32vh,245px);border-radius:12px;background:#e7cdbbb5;overflow:hidden}
+ .read-progress span{display:block;width:100%;height:100%;transform:scaleY(var(--reading-position,0));transform-origin:top;background:linear-gradient(#398975,#d77e4b);border-radius:inherit}
+}
+@media(min-width:1050px){
+ .layout.is-spread{grid-template-columns:165px minmax(0,1fr) 12px;gap:15px}
+ .layout.is-spread.no-toc{grid-template-columns:12px minmax(0,1fr) 12px}
+ .is-spread article{height:clamp(320px,calc(100dvh - 120px),900px)}
+}
+@media(max-width:790px){
+ .reader-tools:not([hidden]){grid-template-columns:minmax(35px,1fr) auto;padding:9px 25px 7px;min-height:58px}
+ .reader-tools::before{inset:4px 14px 1px}
+ .reader-tools .reader-controls{grid-column:2}
+ .cup-mark{width:34px;height:34px}
+ .cup-mark svg{width:24px;height:24px}
+ .layout{margin-top:9px}
+}
+@media print{.read-progress{display:none!important}}
+
+/* Keep the opening masthead in the document, not over the article. */
+.reader-tools{position:relative;top:auto}
+.reader-tools .reader-controls{box-sizing:border-box}
+.reader-tools .reader-dock{
+ display:none;position:fixed;z-index:3;
+ right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+ width:44px;height:44px;place-items:center;pointer-events:auto;cursor:pointer;
+ background:#e8f6ec;color:#214c40;border:1px solid #b8dccc;border-radius:14px;
+ box-shadow:0 4px 14px #214b3d26
+}
+.reader-tools .reader-dock:hover,.reader-tools .reader-dock[aria-expanded=true]{background:#c9eadb}
+.reader-tools.is-docked .reader-dock{display:grid}
+.reader-tools.is-docked .reader-controls{
+ position:fixed;z-index:2;display:none;
+ right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 52px);
+ max-width:calc(100vw - 32px);justify-content:center;
+ background:#fffefa;border:1px solid #bddccc;border-radius:14px;padding:6px;
+ box-shadow:0 7px 24px #214b3d26
+}
+.reader-tools.is-docked.controls-open .reader-controls{display:flex}
+.reader-tools.spread-tools:not([hidden]){min-height:0;height:0;padding:0}
+.reader-tools.spread-tools::before,.reader-tools.spread-tools .cup-mark{display:none}
+.reader-tools.spread-tools .reader-pager:not([hidden]){
+ position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ margin:0;background:#f4fcf7;border-color:#c5dfd3;box-shadow:0 4px 16px #214b3d20
+}
+.toc{top:20px}.read-progress{top:25px}
+.paper,article :is(section,h1,h2,h3,p,li,figure,pre,.table-scroll){scroll-margin-top:20px}
+@media(min-width:1050px){.layout.is-spread{margin-bottom:76px}}
+@media(max-width:790px){.reader-tools .reader-dock{
+ right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))
+}}
+@media print{.reader-tools .reader-dock{display:none!important}}
+
+/* Give spread mode an outer top gutter without adding a fixed header. */
+.layout:not(.is-spread) article section[id]{scroll-margin-top:24px}
+@media screen and (min-width:1050px){
+ .layout.is-spread{margin-top:20px}
+}
+
+/* A quiet reading gutter that stays visible during continuous scrolling. */
+body:has(.reader-tools.is-docked)::after{
+ content:"";position:fixed;z-index:9;inset:0 0 auto;
+ height:20px;pointer-events:none;
+ background:linear-gradient(110deg,#eff7ed,#faf6ec 57%,#fff3e5)
+}
+@media print{body:has(.reader-tools.is-docked)::after{display:none}}
+
+/* Article discovery without a permanent navigation bar. */
+.reader-tools .room-links{grid-column:1;grid-row:1;display:flex;align-items:center;gap:10px;min-width:0}
+.room-links .next-article{font-size:.8rem;font-weight:650;white-space:nowrap;text-decoration:none;color:#28564b;padding:4px 9px;border-radius:8px;border:1px solid #b8dccc;background:#ffffff72;pointer-events:auto}
+.room-links .next-article:hover{background:#fff4e2;text-decoration:underline}
+.reader-tools.spread-tools .room-links{display:none}
+@media(max-width:480px){.reader-tools:not([hidden]):not(.spread-tools) .room-links{display:contents}.room-links .next-article{grid-row:2;grid-column:1/-1;justify-self:start;margin-bottom:3px}.room-links .cup-mark{grid-row:1;grid-column:1}}
+
+.flow.flow-graph{padding:12px;background:#fff;border:1px solid #dbe5eb}.flow-canvas{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}.flow-svg{display:block;width:100%;height:auto;margin-inline:auto}.layout:not(.is-spread) .flow-svg{min-width:460px}.layout:not(.is-spread) .sequence-svg{min-width:650px}.is-spread .flow-svg{min-width:0;max-height:calc(clamp(480px,100dvh - 177px,790px) - 70px)}.legacy-anchor{display:block;height:0;scroll-margin-top:24px}.toc{max-height:calc(100dvh - 115px);overflow-y:auto}@media(max-width:790px){.toc{max-height:none}}article details{margin:1em 0;padding:.55em .8em;border:1px solid var(--line);border-radius:8px}article summary{cursor:pointer;font-weight:650}article details[open] summary{margin-bottom:.5em}
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#从业务现场到生产环境"><span>01</span>从业务现场到生产环境</a><a href="#需求从哪里来"><span>02</span>需求从哪里来</a><a href="#工程经验的延伸"><span>03</span>工程经验的延伸</a><a href="#面谈中的项目推演"><span>04</span>面谈中的项目推演</a><a href="#招聘样本与延伸资料"><span>05</span>招聘样本与延伸资料</a><a href="#把追问练一遍"><span>06</span>把追问练一遍</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="fde-岗位观察" class="level1">
+<h1>FDE 岗位观察</h1>
+<p>FDE（Forward Deployed Engineer，前线部署工程师或前沿部署工程师）在业务一线开发和交付 AI 应用。工程师和用户一起找出费时或容易出错的环节，把应用接进现有系统，再跟进上线后的使用效果。服务对象可以是外部客户，也可以是公司内部团队。 <a href="https://www.palantir.com/careers/students-and-early-talent/">Palantir 岗位说明</a> · <a href="https://openai.com/careers/forward-deployed-engineer-singapore-singapore/">OpenAI FDE 招聘原文</a></p>
+<p><strong>这份工作的核心能力，是把一句模糊的需求变成能上线、可验收的方案。</strong> 交付后要能说清谁在用它，原流程的耗时或差错率有没有改善。</p>
+<p><a href="#从业务现场到生产环境">岗位要求</a> · <a href="#需求从哪里来">市场与前景</a> · <a href="#工程经验的延伸">开发经验</a> · <a href="#面谈中的项目推演">面谈准备</a> · <a href="#招聘样本与延伸资料">国内招聘样本</a> · <a href="#把追问练一遍">27 道练习</a></p>
+<section id="从业务现场到生产环境" class="level2">
+<h2>从业务现场到生产环境</h2>
+<p>百度 DuMate 的招聘要求涉及办公和生产系统接入、私有化部署、场景评测和上线验收。在这样的项目里，应用要能在客户自己的数据、网络和权限条件下运行，效果也要用客户实际做的任务来检验。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a></p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>能力</th>
+<th>在项目里要做的事</th>
+<th>能留下的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>场景和需求</td>
+<td>和用户走一遍原流程，找出值得试点的环节，约定范围、目前的处理耗时或差错率，以及验收标准。</td>
+<td>一页试点说明和验收指标。</td>
+</tr>
+<tr class="even">
+<td>开发和集成</td>
+<td>接模型 API、数据库和既有系统，按任务设计提示词。需要查企业资料时，用 RAG 让模型先检索再回答。通过工具调用读取数据或执行获准的操作。</td>
+<td>可运行的流程，以及数据和接口的说明。</td>
+</tr>
+<tr class="odd">
+<td>评测和上线</td>
+<td>用正常、边界和失败样本测正确率、响应时间和成本。上线时处理权限、监控、回退和人工接管。</td>
+<td>评测集、失败记录和发布交接说明。</td>
+</tr>
+<tr class="even">
+<td>试用和复用</td>
+<td>和用户一起试用，比较上线前后的业务指标。把重复出现的需求做成连接器、模板或通用功能。</td>
+<td>试用数据、业务指标前后对照和可复用的组件。</td>
+</tr>
+</tbody>
+</table></div>
+<section id="国内团队的用人侧重" class="level3">
+<h3>国内团队的用人侧重</h3>
+<ul>
+<li><strong>工程基础。</strong> 百度 DuMate 要求本科及以上，熟悉 Python、Java、Go 等至少一门主流语言，以及 Linux、数据库、REST API 和容器化。飞书的 Agent 产品方案工程师要求熟练掌握 Python／Java，能在现场独立写生产代码，有 FastAPI 或 Spring 经验优先。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a> · <a href="https://www.nowcoder.com/jobs/detail/465151">字节飞书职位原文</a></li>
+<li><strong>完整的交付经历。</strong> 字节 TikTok 广告创意方向要求至少主导过一个面向真实用户或客户的项目，能说明个人贡献，并用数据或反馈验证效果。得物要求 3 年以上经验，独立交付过至少两个业务系统或 AI 场景，还要能梳理流程、算投入产出。 <a href="https://jobs.ultraai.site/jobs/bytedance/7709785214935845125">字节 TikTok 广告创意职位快照</a> · <a href="https://jobs.ultraai.site/jobs/dewu/7698583731828820233">得物职位快照</a></li>
+<li><strong>内部平台的开发和维护。</strong> 哔哩哔哩的 FDE 研发实习服务内部研发团队，后端用 Go 或 Node.js（TypeScript），前端用 React。日常还包括接入代码托管和知识库、做数据库迁移、维护持续集成、处理线上故障和发布回滚。 <a href="https://jobs.bilibili.com/campus/positions/31504?type=0">哔哩哔哩招聘</a> · <a href="https://jobs.ultraai.site/jobs/bilibili_campus/internship:31504">职位快照</a></li>
+<li><strong>业务场景带来的要求。</strong> 政企项目可能涉及私有化部署，工业项目可能要接入设备。蚂蚁健康的岗位重医院系统接入、监控和排障。火山引擎算法方向会看模型选型、微调和推理优化，百度出海岗位则明确要求能用英语讨论技术。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a> · <a href="https://jobs.ultraai.site/jobs/aliyun/100056720004">阿里云工业场景职位快照</a> · <a href="https://jobs.ultraai.site/jobs/ant/261116012915774">蚂蚁健康职位快照</a> · <a href="https://fdetimes.net/en/jobs/bytedance-7670430731151198517/">火山引擎算法方向职位快照</a> · <a href="https://talent.baidu.com/jobs/detail/SOCIAL/0e6533cc-e26d-4984-8d47-ab32541281e3">百度出海招聘原文</a></li>
+</ul>
+</section>
+</section>
+<section id="需求从哪里来" class="level2">
+<h2>需求从哪里来</h2>
+<p>国内招聘样本涵盖两类场景。云厂商和应用服务商帮客户接入办公、生产或专业系统，企业内部团队则用 AI 改造文档、审批、财务和研发流程。工信部鼓励应用服务商组建 FDE 团队，上海将相关人才培养纳入制造业转型计划，中国人工智能产业发展联盟已发布交付能力成熟度的技术规范。 <a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_6fbc038bf15c445ab53b2a94a3f9d4e4.html">工信部专项行动通知</a> · <a href="https://www.shanghai.gov.cn/nw12344/20260109/3c4f820bca7b46cd878efcb121337bdd.html?siteId=1">上海市先进制造业转型计划</a> · <a href="https://aihub.caict.ac.cn/docs/ePaTPe3Z4LB4">FDE 交付技术规范发布说明</a></p>
+<ul>
+<li><strong>招聘增量。</strong> 猎聘《2026 FDE人才供需趋势洞察报告》显示，2026 年 6 月相关职位发布量环比增长 <strong>237.21%</strong>，8 月单月新发职位量接近上半年总量，平台口径下的人才供需比约为 <strong>0.28</strong>，报告据此判断供给偏少。全国岗位总量和缺口仍缺少统一统计。 <a href="https://static.nfnews.com/content/202609/20/c12837330.html">南方+转引猎聘报告</a> · <a href="https://lw.xinhuanet.com/20261123/d36fcf00029c448d945071405cd0c47a/c.html">《瞭望》对统计口径的采访</a></li>
+<li><strong>行业和城市。</strong> 猎聘报告的近一年新发职位样本里，上海、北京、深圳、杭州合计占 <strong>68.33%</strong>，AI、互联网、IT 占 <strong>72.36%</strong>。医疗、金融、通信、汽车也已有岗位。技能关键词中，「交付」排在首位，其后包括智能体、解决方案、现场、RAG、API 和 Python。 <a href="https://static.nfnews.com/content/202609/20/c12837330.html">猎聘报告数据摘录</a></li>
+<li><strong>招聘薪酬。</strong> 2025 年 9 月至 2026 年 8 月，猎聘相关职位的招聘年薪中位数为 <strong>36.6 万元</strong>，均值为 <strong>40.8 万元</strong>。 <a href="https://static.nfnews.com/content/202609/20/c12837330.html">猎聘招聘薪酬数据</a></li>
+</ul>
+<p>从这些样本看，<strong>系统多、业务规则复杂、上线有明确约束的场景，更可能持续需要这类人才。</strong> 常见流程可以做成产品和模板。到了新客户现场，仍要判断哪一步值得改、现有系统怎么接、出了错由谁接管。做这类项目积累的系统集成、AI 评测和业务交付经验，也能用于 AI 应用研发、解决方案架构或技术交付管理。 <a href="https://aihub.caict.ac.cn/docs/kdbx3h7aM9Gp">中国信通院《智能原生研究报告》发布说明</a> · <a href="https://developer.aliyun.com/article/1761742">阿里云项目案例</a></p>
+</section>
+<section id="工程经验的延伸" class="level2">
+<h2>工程经验的延伸</h2>
+<p><strong>开发经验最容易用在接系统、上线和维护上。</strong> 前端经验能把 AI 接进用户熟悉的界面，后端和部署经验能用来做接口、权限、监控和回退。做过跨团队交付的人，还能用过去推动试用、处理线上问题的经历来说明自己怎样跟进实际使用。</p>
+<p>变化最大的是开工前和上线后。开工前，需求可能只有一句「让 AI 提效」，得先和用户找出具体问题，确认资料能不能用，约定用什么指标验收。上线后，遇到错答要查资料、检索、模型和接口哪一步出了问题。已有工程基础时，可以先练<strong>怎么定验收标准、怎么用真实任务做 AI 评测</strong>，沿用熟悉的开发语言和部署工具。 <a href="https://openai.com/careers/forward-deployed-engineer-singapore-singapore/">OpenAI FDE 招聘原文</a> · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></p>
+<p>这类工作能更早接触业务决策，也能直接看到软件对用户工作的影响。交付过程中需要留出时间和用户沟通、协调团队，并处理需求变化。对客岗位可能有高频出差或驻场，内部岗位也要推动多个团队试用和交接。看具体岗位时，值得问清日常编码的比例，以及上线后由谁继续维护。 <a href="https://jobs.ultraai.site/jobs/tencent/2120402668777287680">腾讯 WorkBuddy 岗位描述</a> · <a href="https://jobs.ultraai.site/jobs/kuaishou/33328">快手可灵岗位描述</a></p>
+<section id="一次小范围试点" class="level3">
+<h3>一次小范围试点</h3>
+<p>可以从现岗位里一个接触得到真实用户的流程开始。以售后工单助手为例，首版只做查资料、读订单和生成回复草稿，由客服确认后发送。</p>
+<ol type="1">
+<li><strong>先量现状。</strong> 选一类耗时较多的工单，和客服确认处理时间、常见差错、转人工的条件和试点目标。</li>
+<li><strong>接进原流程。</strong> 用获准使用的脱敏工单、售后规则和只读订单接口做一个可试用的版本。草稿带上依据，资料缺失或权限不足时交给客服。</li>
+<li><strong>先测试，再小范围试用。</strong> 用历史工单测试正常流程、资料过期、信息缺失和接口超时。试用时记录错答、可用草稿比例、人工修改时间和单次成本。</li>
+<li><strong>和用户一起看结果。</strong> 对比同类工单的处理时间和反馈，决定还要改什么。保留一页试点说明、一组评测样本和一份前后对照。</li>
+</ol>
+<p>做完一轮，可以判断自己是否愿意从定需求一直跟到上线效果。</p>
+</section>
+</section>
+<section id="面谈中的项目推演" class="level2">
+<h2>面谈中的项目推演</h2>
+<p>面经里反复出现的是<strong>你本人做了什么、遇到故障怎么查、效果怎么验收</strong>。字节的社招复盘提到客户本地模型排障、提示词和人工复核，也记录了文件词频题和 AI 辅助做网页。四维纵横的候选人经历过 Java 和项目追问、RAG 与微调选型，最后一轮被要求写两种 Java 单例。 <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招原帖</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横原帖</a></p>
+<p>已有的开发项目也能成为面试材料。一位 Java 开发者从权限、限流和日志讲到知识库隔离、模型调用成本和错答排查。吉利 AI 解决方案岗的候选人则被问到原型由谁完成、哪些步骤交给 AI，以及怎样让业务人员听懂方案。这些是候选人个人经历，吉利的案例来自相邻岗位。 <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗原帖</a></p>
+<p><strong>准备一段两分钟能讲清的项目经历。</strong> 说清用户、你负责的部分、一个关键取舍，以及怎样验收。带一张简洁的架构图、一个失败样本和一次改动前后的结果，标明数据来自试点、正式上线还是练习。可以把同一个项目分别讲给业务方和工程师听，练习用两种方式说明价值和实现。</p>
+<p>技术环节的形式看团队安排，面试前可以确认现场能否用 AI 工具。OpenAI 的通用指南列举了结对编程、带回家完成的任务和技术测试。Palantir 的面试建议提到，遇到开放问题时可以分步拆解，边做边说明理由。 <a href="https://openai.com/interview-guide/">OpenAI 面试指南</a> · <a href="https://blog.palantir.com/interviewing-at-palantir-advice-from-palantirians-88444a90e7c4">Palantir 面试建议</a></p>
+<p>也可以借面谈核对岗位的工作方式。</p>
+<ul>
+<li>日常主要对接谁，开发、沟通和驻场各占多少时间？</li>
+<li>谁参与验收，项目上线后由谁跟进？</li>
+<li>需要改产品或客户系统时，有哪些工程资源可以协调？</li>
+</ul>
+<p>想演练具体问题，可以直接跳到 <a href="#把追问练一遍">文末的 27 道练习</a>。</p>
+</section>
+<section id="招聘样本与延伸资料" class="level2">
+<h2>招聘样本与延伸资料</h2>
+<p>下表是 2026 年 11 月 30 日查阅的公开样本，包含社招和校招。投递状态以招聘官网为准。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>岗位</th>
+<th>地点</th>
+<th>工作与门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>百度智能云 DuMate</td>
+<td>北京、上海、深圳</td>
+<td>对接办公、生产等企业系统，做私有化部署、评测和上线验收。Python、Java、Go 至少掌握一种，接受高频现场工作及出差。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度招聘</a></td>
+</tr>
+<tr class="even">
+<td>腾讯 WorkBuddy</td>
+<td>北京、上海</td>
+<td>接企业知识库、办公系统和研发流程，跟踪客户使用效果。要求 3 年以上经验，接受出差驻场。 <a href="https://careers.tencent.com/zh-cn/jobdesc.html?postId=2120402668777287680">腾讯招聘</a> · <a href="https://jobs.ultraai.site/jobs/tencent/2120402668777287680">职位快照</a></td>
+</tr>
+<tr class="odd">
+<td>字节跳动火山引擎算法方向</td>
+<td>北京</td>
+<td>模型选型、微调和推理优化，推进客户应用上线。要求 5 年以上算法研发经验。 <a href="https://fdetimes.net/en/jobs/bytedance-7670430731151198517/">职位快照</a></td>
+</tr>
+<tr class="even">
+<td>阿里云工业场景</td>
+<td>杭州、广州</td>
+<td>工艺优化、设备预测性维护等应用，接入工业设备和软件。重视实时性和稳定性。 <a href="https://careers.aliyun.com/off-campus/position-detail?positionId=100056720004">阿里云招聘</a> · <a href="https://jobs.ultraai.site/jobs/aliyun/100056720004">职位快照</a></td>
+</tr>
+<tr class="odd">
+<td>快手可灵 AI 企业应用</td>
+<td>北京</td>
+<td>开发面向内部团队的文档、审批、财务等系统，强调 Java 或 Kotlin、MySQL 和系统稳定性。 <a href="https://jobs.ultraai.site/jobs/kuaishou/33328">职位快照</a></td>
+</tr>
+<tr class="even">
+<td>科兴 AI 应用校招</td>
+<td>北京</td>
+<td>面向 2027 届，做智能体、企业知识库和模型评测。要求本科及以上和 Python 等编程能力。 <a href="https://job.ncepu.edu.cn/docs/2026-11/2c13e2e53a474ea9a91349deb0c189ac.pdf">校招原文 PDF</a></td>
+</tr>
+<tr class="odd">
+<td>中兴新云 FDE 校招</td>
+<td>北京、上海等七城</td>
+<td>面向 2027 届，侧重业务调研、方案和交付。本科及以上，有项目制实习经验优先。官网列出的网申截止日为 2026 年 12 月 31 日。 <a href="https://www.ztccloud.com.cn/careers/campus-forward-deployed-engineer.html">中兴新云校招</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>可以用 <code>FDE</code>、<code>前线部署工程师</code>、<code>前沿部署工程师</code>、<code>前置交付工程师</code> 找同名岗位，也可以用 <code>大模型交付</code>、<code>AI 解决方案工程师</code> 扩大范围。看职位说明时，留意谁负责和一线用户定需求、写代码和接系统，以及谁跟到上线验收。 <a href="https://jobs.ultraai.site/topics/fde">国内 FDE 招聘专题</a></p>
+<ul>
+<li><strong>企业怎样组织交付。</strong> 中国信通院的报告从正文第 44 页介绍前线部署工程。 <a href="https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261022558735347833.pdf">《智能原生研究报告》PDF</a></li>
+<li><strong>项目怎样接入现有业务。</strong> 阿里云分享了医院和能源场景，涉及接口联调、灰度上线和行业适配。 <a href="https://developer.aliyun.com/article/1761742">《FDE，大模型落地的最后一公里》</a></li>
+<li><strong>怎样设计和评测智能体。</strong> OpenAI 的指南讲模型、工具、工作流和人工介入。Anthropic 的指南讲怎样把正常任务和失败样本做成可重复运行的评测。 <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI 智能体开发指南</a> · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></li>
+</ul>
+</section>
+<section id="把追问练一遍" class="level2">
+<h2>把追问练一遍</h2>
+<p>练习题根据前面四篇候选人复盘改写，合并了相近追问。可以先用自己的经历答一遍，再对照每题的考察点和思路复盘。</p>
+<p><a href="#项目与场景">项目与场景</a> · <a href="#检索与智能体">检索与智能体</a> · <a href="#验收与运行">验收与运行</a> · <a href="#现场动手">现场动手</a> · <a href="#沟通与工作边界">沟通与工作边界</a></p>
+<section id="项目与场景" class="level3">
+<h3>项目与场景</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>介绍一个交付项目，你主导了什么，最后产生了什么效果？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<ul>
+<li><strong>考察点</strong> 能否说清个人贡献、项目难点和收益怎么测。</li>
+<li><strong>回答思路</strong> 交代用户原来怎么做、团队怎么分工、你独立完成了哪一段。挑一个难点说清取舍，最后用按同一标准取得的前后数据或具体用户反馈说明结果。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>找一段重复流程，怎么独立拆成一个能试用的方案？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否从模糊诉求定位一个值得做、可以验证的环节。</li>
+<li><strong>回答思路</strong> 跟用户走一遍流程，确认耗时、返工和审批点。比如做智能体上架助手，首版先核对材料并标出缺项，发布由人确认，用提交耗时和误拦截率验收。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>客户有维修记录和设备手册，维修助手第一版怎么做？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否理解一线工作，判断哪些资料可以支撑答案。</li>
+<li><strong>回答思路</strong> 先按设备型号、故障类型和手册版本选一个场景。用历史工单验证助手能否找对手册并给出有出处的建议，由维修人员确认处置，比较查资料耗时和引用正确率。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>法务担心合同审核助手乱答，方案怎么收敛？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否给法务留下判断依据，同时控制漏报和误报。</li>
+<li><strong>回答思路</strong> 先和法务确定要核对的条款。首版提取条款、标记差异并带上原文位置，由法务复核标记和证据不足的条款。用人工标注的合同分别测漏报和误报。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>销售希望根据 CRM 记录生成跟进建议，怎么拆这项需求？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 业务目标、现有数据和实际使用入口能否对齐。</li>
+<li><strong>回答思路</strong> 确认目标是减少准备时间还是加快跟进，选一个销售阶段，用只读接口取得获准查看的记录。让销售确认后再执行跟进，观察建议采纳率与实际准备耗时。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>选配系统为什么首版只做辅助，微调能解决哪些卡点？</strong> <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横</a></label>
+<ul>
+<li><strong>考察点</strong> 能否讲清自动化边界、技术选择和交付约束。</li>
+<li><strong>回答思路</strong> 区分偏好理解和硬约束校验。可让模型理解需求并推荐候选，用确定的规则校验兼容性，再由人确认。微调收益用样本验证，首版范围还要看规则覆盖、工程成本、时间和选错的后果。</li>
+</ul></li>
+</ul>
+</section>
+<section id="检索与智能体" class="level3">
+<h3>检索与智能体</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>RAG 怎么走通，企业文档怎么切？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横</a></label>
+<ul>
+<li><strong>考察点</strong> 是否理解知识入库、检索和生成怎样衔接。</li>
+<li><strong>回答思路</strong> 按标题、条款或表格结构切分，保留文档版本和权限。在查询时找相关片段，把证据送给模型并附出处。选几条跨段落的问题验证切分后关键信息是否完整。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>向量检索召回不准，什么时候加重排？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否区分找不到正确内容与正确内容排名靠后。</li>
+<li><strong>回答思路</strong> 用有参考答案的问题检查库里有没有正确片段、是否进了候选集。没进候选集就查切分和索引，必要时结合关键词检索。进了候选但排得低，再比较重排能否改善排序、增加多少时延。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>知识库用哪类数据库，客户数据增长后怎么调整？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否把选型和访问方式、规模及运维约束联系起来。</li>
+<li><strong>回答思路</strong> 比较现有关系库的向量扩展、搜索引擎和独立向量库。用样本验证权限过滤、关键词与向量检索、更新延迟及查询时延，再根据数据增长测索引更新和容量。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>不同部门只能查自己的资料，怎么做权限过滤？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 权限校验的位置，以及缓存和引用是否沿用同样的规则。</li>
+<li><strong>回答思路</strong> 服务端从登录态拿用户和部门权限，检索时按文档的访问权限过滤，模型只接收允许访问的片段。缓存和引用按相同范围校验，用两个部门的同题请求验证结果。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>现场写一版提示词，怎么减少无依据的回答？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否约定输入、输出、依据和异常处理，并验证改动。</li>
+<li><strong>回答思路</strong> 定义任务、允许使用的证据、输出结构和证据不足时的处理。准备正常、缺资料和相互矛盾的样本，逐条核对检索结果和答案，看错误出在哪一步，再决定改哪一段。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>哪些步骤用固定工作流，哪些交给 Agent，Skill 和工具怎么拆？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 流程边界、工具接口与异常行为是否明确。</li>
+<li><strong>回答思路</strong> 规则固定的步骤由程序执行，需要根据中间结果选择下一步的地方交给模型。把可复用的操作指引放到 Skill，用工具访问业务系统，明确参数和权限，并处理超时与重复调用。有业务影响的写操作由人确认。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>上下文怎么分层，短期状态和长期记忆放在哪里？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<ul>
+<li><strong>考察点</strong> 能否解释每类信息从哪来、什么时候读、怎么更新。</li>
+<li><strong>回答思路</strong> 把系统规则、当前任务状态、历史会话和需要长期保留的信息分开。会话或任务状态按会话或任务 ID 存储，长期信息单独持久化，按权限和用途取回，并约定更新和过期。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>模型或 AI 工具怎么选，什么情况下值得微调？</strong> <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<ul>
+<li><strong>考察点</strong> 能否用实际任务比较工具，并有依据地选择技术方案。</li>
+<li><strong>回答思路</strong> 用同一批任务比较成功率、延迟、成本和部署条件。先判断问题出在可用信息、业务规则还是模型行为。需要模型稳定学习某种行为时，再用有标注的数据验证微调相对现有方案的收益。</li>
+</ul></li>
+</ul>
+</section>
+<section id="验收与运行" class="level3">
+<h3>验收与运行</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>智能体够不够用，怎么构造通过和失败样本？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 是否能用评测支持验收，并说明在哪些环节需要人工。</li>
+<li><strong>回答思路</strong> 选正常任务、信息缺失、越权请求和工具失败等样本，标注预期动作和必须人工确认的环节。用同一批样本比较版本，再结合任务完成率、错答率和真实处理耗时决定试点范围。 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>模型调用太贵，怎么兼顾质量、时延和成本？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否量化瓶颈并解释优化的代价。</li>
+<li><strong>回答思路</strong> 先按任务记录成功率、长尾时延和单次成本。相同请求可以复用缓存，缓存按权限、资料和模型版本隔离，设置调用额度和限流，为简单任务试用较低成本的模型。用同一组题检查优化后是否仍达到验收标准。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>模型在客户本地环境报错，你会怎么排查？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<ul>
+<li><strong>考察点</strong> 能否用现场可取得的信息缩小故障范围。</li>
+<li><strong>回答思路</strong> 先确认错误码、首次发生时间、影响范围和最近变更。用同一条请求检查网络、服务、模型和依赖的状态，结合 Linux 日志与获准的网络诊断定位原因，最后验证修复或回退。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>客户说回答变差了，怎么找到问题出在哪一段？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否沿一次真实请求复现问题，并验证故障原因。</li>
+<li><strong>回答思路</strong> 取一条脱敏失败请求，留下权限范围、资料版本、召回片段、提示词和模型输出。用同一请求对比前后的版本，找出资料、检索或生成在哪一步开始出现差异，再把这个样本加入回归评测。</li>
+</ul></li>
+</ul>
+</section>
+<section id="现场动手" class="level3">
+<h3>现场动手</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>怎样在文件里找出频次最高的 K 个字符串？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<ul>
+<li><strong>考察点</strong> 边界定义、算法复杂度和大文件下的内存取舍。</li>
+<li><strong>回答思路</strong> 先确认分词、大小写和并列规则。流式读文件，用哈希表计数，再用大小为 K 的小顶堆选结果。如果有 <code>N</code> 个输入、<code>U</code> 个不同字符串，计数和选取的时间约为 <code>O(N + U log K)</code>，计数表仍需要容纳 <code>U</code> 个键。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>现场用 AI 辅助做个小网页，怎样验收？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<ul>
+<li><strong>考察点</strong> 能否把需求做成可运行的页面，并判断生成代码质量。</li>
+<li><strong>回答思路</strong> 确认允许用的工具和核心交互，先做一个能演示的版本。自己跑通主流程，检查空输入、失败状态和边界，再说清哪些生成代码经过了手动检查或修改。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>如何写两种 Java 单例，同步锁可以怎么优化？</strong> <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横</a></label>
+<ul>
+<li><strong>考察点</strong> Java 初始化、并发下的可见性和锁范围。</li>
+<li><strong>回答思路</strong> 可以写饿汉式和双重检查的懒加载。说明饿汉式何时初始化，双重检查中的 <code>volatile</code> 如何保证实例安全发布，外层检查怎样减少加锁，以及拿到锁后为什么仍要再检查。</li>
+</ul></li>
+</ul>
+</section>
+<section id="沟通与工作边界" class="level3">
+<h3>沟通与工作边界</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>业务方说不清需求，或者不断改需求，你怎么判断接哪些？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否和用户确认目标、验收范围，以及变化带来的影响。</li>
+<li><strong>回答思路</strong> 请用户给一条真实任务和预期结果，确认谁使用、谁验收。把每次变更对工期、风险和收益的影响写清，提出本期范围和后续方案，请业务方确认取舍。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>研发、设计和营销对客户需求有分歧，你怎么推进？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<ul>
+<li><strong>考察点</strong> 能否理解各方目标、处理客户分歧并推动决定。</li>
+<li><strong>回答思路</strong> 用一个真实例子说明各方最关心什么。如果研发认为需求过于定制，先找出可复用的部分，再比较配置扩展、单独交付和做成通用功能的成本，约定负责人和决策期限，再把决定解释给客户。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>试点效果没达到预期，但客户下周就要汇报，怎么做？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 压力下能否如实沟通问题并提出可执行的下一步。</li>
+<li><strong>回答思路</strong> 把已验证的场景、失败样本和影响范围说清。汇报时展示已经验证的结果和失败情况，再给出缩小范围、加人工确认或延期验证的方案和时间。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>怎样用业务方能听懂的话解释一个技术概念？</strong> <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<ul>
+<li><strong>考察点</strong> 能否用实际工作和结果解释技术。</li>
+<li><strong>回答思路</strong> 先说它能帮用户做什么，再用一个例子说明边界。比如解释知识库问答时，说清系统会先找员工有权看的公司文件，再用找到的内容作答并显示出处。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>你怎么理解 FDE，为什么想做，能接受怎样的现场节奏？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<ul>
+<li><strong>考察点</strong> 对岗位的理解、求职动机和对客工作的匹配度。</li>
+<li><strong>回答思路</strong> 选一段自己与用户定需求、集成系统或跟进试用的经历，说明希望在哪一环承担更多责任。结合岗位说明谈客户类型，给出实际可接受的出差和驻场频率。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>怎样说明目前安排、期望和最早到岗时间？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<ul>
+<li><strong>考察点</strong> 期望是否匹配，时间承诺是否具体。</li>
+<li><strong>回答思路</strong> 社招按实际情况说明职级、绩效、薪酬期望和交接时间。校招说清毕业、课程、毕设和后续安排。给出能确认的到岗日期和需要提前核对的条件。</li>
+</ul></li>
+</ul>
+</section>
+</section>
+</section>
+<span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main><div class="read-progress" id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div></div><script>
+(() => {
+  "use strict";
+  const address = new URL(location.href);
+  if (address.searchParams.has("v")) {
+    address.searchParams.delete("v");
+    history.replaceState(history.state, "", address.pathname + address.search + address.hash);
+  }
+  const $ = id => document.getElementById(id);
+  const tools = $("reader-tools"), toc = $("reader-toc"), area = $("reading-viewport"),
+        article = area.querySelector("article"), layout = document.querySelector(".layout"),
+        pager = $("reader-pager"), pad = $("pagination-pad"), end = $("end-sentinel"),
+        down = $("font-down"), up = $("font-up"), contents = $("toc-toggle"),
+        view = $("spread-toggle"), prev = $("previous-spread"), next = $("next-spread"),
+        wide = matchMedia("(min-width: 1050px)"), key = "adtech.reader.v1";
+  const scales = [90,100,110,120,130];
+  const progress = $("read-progress");
+  let previous = {};
+  try { previous = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (_) {}
+  let anchorHint = null, wheelTotal = 0, wheelLocked = false, wheelTimer = 0;
+  let font = scales.includes(previous.font) ? previous.font : 100,
+      listed = previous.listed !== false,
+      preferSpread = previous.spread === true,
+      spread = false, index = 0, count = 1, stride = 1, lastColumn = 0, raf = 0;
+  const headings = [...article.querySelectorAll("h1,h2,h3")];
+  const blocks = [...article.querySelectorAll("h1,h2,h3,p,li,figure,pre,.table-scroll")];
+  function save() { try { localStorage.setItem(key, JSON.stringify({font,listed,spread:preferSpread})); }catch (_) {} }
+  const legacyHeadings = {};
+  function hashHeading() {
+    try {
+      const hash = decodeURIComponent(location.hash.slice(1)); const target = document.getElementById(Object.hasOwn(legacyHeadings,hash) ? legacyHeadings[hash] : hash);
+      return target && article.contains(target) ? (target.matches("section") ? target.querySelector("h1,h2,h3") : target) : null;
+    } catch (_) { return null; }
+  }
+  function col(rect, bounds, step) {
+    return Math.max(0,Math.floor((rect.left - bounds.left + area.scrollLeft + 1) / step));
+  }
+  function capture() {
+    if (!spread) {
+      const line=tools.getBoundingClientRect().bottom+14;
+      return blocks.find(el => [...el.getClientRects()].some(r => r.height && r.top <= line && r.bottom > line))
+        || blocks.find(el => el.getBoundingClientRect().top > line) || blocks.at(-1);
+    }
+    const bounds=area.getBoundingClientRect(), cw=(area.clientWidth+parseFloat(getComputedStyle(article).columnGap))/2;
+    const visible=(el)=>el && [...el.getClientRects()].some(rect => {
+      if (!rect.width || !rect.height) return false;
+      const column=col(rect,bounds,cw);
+      return column===index*2||column===index*2+1;
+    });
+    if (visible(anchorHint)) return anchorHint;
+    return blocks.find(visible) || headings[0];
+  }
+  const dock=$("reader-dock"), controls=$("reader-controls");
+  let docked=false, controlsOpen=false;
+  function setControls(open){
+    controlsOpen=open;
+    tools.classList.toggle("controls-open",open);
+    dock.setAttribute("aria-expanded",String(open));
+  }
+  function updateDock(){
+    const nextDock=spread||tools.getBoundingClientRect().bottom<=0;
+    if(nextDock===docked)return;
+    const focusedControls=controls.contains(document.activeElement);
+    const focusedDock=document.activeElement===dock;
+    docked=nextDock;
+    tools.classList.toggle("is-docked",docked);
+    setControls(docked && focusedControls);
+    if(!docked && focusedDock)down.disabled?up.focus({preventScroll:true}):down.focus({preventScroll:true});
+  }
+  dock.addEventListener("click",()=>setControls(!controlsOpen));
+  document.addEventListener("pointerdown",e=>{
+    if(controlsOpen&&!controls.contains(e.target)&&!dock.contains(e.target))setControls(false);
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&controlsOpen){setControls(false);dock.focus({preventScroll:true});}
+  });
+  function updateProgress(){
+    const scrollable=document.documentElement.scrollHeight-innerHeight;
+    const ratio=spread?(count>1?index/(count-1):1):(scrollable>0?window.scrollY/scrollable:0);
+    const value=Math.max(0,Math.min(100,Math.round(100*ratio)));
+    if(progress.getAttribute("aria-valuenow")===String(value))return;
+    progress.setAttribute("aria-valuenow",String(value));
+    progress.style.setProperty("--reading-position",value/100);
+  }
+  let progressFrame=0;
+  function requestProgress(){
+    if(progressFrame)return;
+    progressFrame=requestAnimationFrame(()=>{progressFrame=0;updateProgress();updateDock();});
+  }
+  function show(i, anchor=null) {
+    index=Math.max(0,Math.min(count-1,i));
+    anchorHint=anchor;
+    area.scrollLeft=Math.round(index*stride);
+    $("page-label").textContent=(index*2+1)+(index*2<lastColumn ? "–"+(index*2+2) : "")+" / "+(lastColumn+1);
+    prev.disabled=index===0; next.disabled=index>=count-1;
+    updateProgress();
+  }
+  function turn(delta) {
+    if(!spread || index+delta<0 || index+delta>=count) return false;
+    show(index+delta);
+    return true;
+  }
+  function measure(anchor) {
+    if (!spread) return;
+    const width=area.clientWidth, gap=parseFloat(getComputedStyle(article).columnGap), cw=(width+gap)/2;
+    stride=width+gap;
+    const bounds=area.getBoundingClientRect();
+    lastColumn=col(end.getBoundingClientRect(),bounds,cw);
+    count=Math.floor(lastColumn/2)+1;
+    pad.style.width=Math.ceil(width+stride*(count-1))+"px";
+    const destination=anchor ? Math.floor(col(anchor.getBoundingClientRect(),bounds,cw)/2) : index;
+    show(destination,anchor || anchorHint);
+  }
+  function render(anchor, switching) {
+    const was=spread;
+    spread=wide.matches && preferSpread;
+    layout.classList.toggle("is-spread",spread); tools.classList.toggle("spread-tools",spread); updateDock();
+    layout.classList.toggle("no-toc",!listed); toc.hidden=!listed; pager.hidden=!spread;
+    contents.setAttribute("aria-pressed",String(listed)); view.setAttribute("aria-pressed",String(spread));
+    article.parentElement.parentElement.style.setProperty("--read-size",(font*0.16)+"px");
+    $("font-label").textContent=font+"%";
+    down.disabled=font<=scales[0]; up.disabled=font>=scales.at(-1);
+    if (!spread) { area.scrollLeft=0; pad.style.width=""; }
+    if (raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      if(spread) {
+        measure(anchor);
+        if(switching && !was) window.scrollTo({top:0,behavior:"instant"});
+      } else if(switching && was && anchor) {
+        anchor.scrollIntoView({block:"start",behavior:"instant"});
+      }
+      requestProgress();
+    });
+  }
+  function changeFont(direction) {
+    const anchor=spread?capture():null;
+    font=scales[Math.min(scales.length-1,Math.max(0,scales.indexOf(font)+direction))];
+    save(); render(anchor,false);
+  }
+  down.addEventListener("click",()=>changeFont(-1));
+  up.addEventListener("click",()=>changeFont(1));
+  contents.addEventListener("click",()=>{const anchor=spread?capture():null;listed=!listed;save();render(anchor,false);if(listed&&docked&&innerWidth<=790){setControls(false);toc.scrollIntoView({block:"start"});}});
+  view.addEventListener("click",()=>{const anchor=capture();preferSpread=!spread;save();render(anchor,true);});
+  prev.addEventListener("click",()=>turn(-1));next.addEventListener("click",()=>turn(1));
+  wide.addEventListener("change",()=>render(capture(),true));
+  window.addEventListener("resize",()=>{if(spread)render(null,false);requestProgress();},{passive:true});
+  window.addEventListener("scroll",requestProgress,{passive:true});
+  area.addEventListener("focusin",event=>{
+    if(!spread || !article.contains(event.target))return;
+    measure(event.target.closest(".table-scroll") || event.target);
+  });
+  document.addEventListener("keydown",event=>{
+    if(!spread||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest("input,textarea,select,[contenteditable],.table-scroll,.flow-canvas,pre"))return;
+    if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();turn(event.key==="ArrowRight"?1:-1);}
+  });
+  area.addEventListener("wheel",event=>{
+    if(!spread || event.ctrlKey || event.metaKey || !event.cancelable) return;
+    if(event.target.closest("pre,.table-scroll,.flow-canvas")) return;
+    const rect=area.getBoundingClientRect();
+    if ((rect.top<0 && event.deltaY<0)||(rect.bottom>innerHeight+8 && event.deltaY>0)) return;
+    const delta = Math.abs(event.deltaX)>Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if(!delta)return;
+    const direction=Math.sign(delta);
+    if(!wheelLocked && (index+direction<0 || index+direction>=count))return;
+    event.preventDefault();
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(()=>{wheelLocked=false;wheelTotal=0;},180);
+    if(wheelLocked)return;
+    if(wheelTotal && Math.sign(wheelTotal)!==direction)wheelTotal=0;
+    wheelTotal+=delta*(event.deltaMode===1 ? 16 : event.deltaMode===2 ? 100 : 1);
+    if(Math.abs(wheelTotal)>=44){
+      wheelLocked=turn(direction);
+      wheelTotal=0;
+    }
+  },{passive:false});
+  toc.addEventListener("click",event=>{
+    const a=event.target.closest("a[href^='#']");if(!spread||!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault(); history.pushState(null,"",a.hash); measure(hashHeading());
+  });
+  window.addEventListener("hashchange",()=>{if(spread)measure(hashHeading());});
+  document.querySelector(".end a[href='#top']").addEventListener("click",event=>{
+    if(!spread)return; event.preventDefault();show(0);history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"instant"});
+  });
+  tools.hidden=false;
+  progress.hidden=false;
+  render(hashHeading(),false);
+})();
+</script></body></html>
