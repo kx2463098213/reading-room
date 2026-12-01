@@ -179,19 +179,28 @@ body:has(.reader-tools.is-docked)::after{
 @media(min-width:920px){.read-progress{--progress-track-height:clamp(120px,32vh,245px);height:var(--progress-track-height);top:calc((100vh - var(--progress-track-height))/2);margin-top:0;width:8px}}
 </style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#1-功能实现"><span>01</span>功能实现</a><a href="#2-系统架构"><span>02</span>系统架构</a><a href="#3-管理后台"><span>03</span>管理后台</a><a href="#4-qa-新增入口与分支差异"><span>04</span>QA 新增入口与分支差异</a><a href="#5-模型与第三方-api-计费"><span>05</span>模型与第三方 API 计费</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="ai-视频生成与剪辑的实现原理" class="level1"><span id="从素材到成片ai-视频工作流" class="legacy-anchor" aria-hidden="true"></span>
 <h1>AI 视频生成与剪辑的实现原理</h1>
-<p>功能以 <code>main</code> 分支为准。文中的写词和剪辑型号是初始化规则里的示例，实际可用的入口和模型随部署与客户配置变化。</p>
+<p>功能流程以 <code>main</code> 分支为准。提取分镜、用参考素材约束生成、按时间线合成，是同类系统常见的做法。各入口能选的模型和规格随部署、供应商账号和客户规则变化。</p>
 <p><a href="#1-功能实现">功能实现</a> · <a href="#2-系统架构">系统架构</a> · <a href="#3-管理后台">管理后台</a> · <a href="#4-qa-新增入口与分支差异">QA 分支差异</a> · <a href="#5-模型与第三方-api-计费">模型与第三方 API 计费</a></p>
 <section id="1-功能实现" class="level2">
 <h2>1. 功能实现</h2>
+<ul>
+<li><a href="#112-脚本拆解">脚本拆解</a>把样片整理成带时间码的分镜脚本。<a href="#111-ai-创作">AI 创作</a>把自主提供或自动写好的提示词与参考素材交给视频模型。</li>
+<li><a href="#113-长片复刻">长片复刻</a>局部换段，<a href="#114-爆款复刻">爆款复刻</a>逐镜重拍，<a href="#115-爆款复刻-20">爆款复刻 2.0</a>按构图或动作重做整段。三种方式的素材和合成差异见<a href="#1157-长片复刻爆款复刻与-20-对照">复刻功能对照</a>。</li>
+<li><a href="#123-ai-剪辑">AI 剪辑</a>从已有素材选镜，由模型编排，再按源时间码裁切和渲染。</li>
+</ul>
+<details>
+<summary>
+完整功能目录
+</summary>
 <ul>
 <li><strong><a href="#11-视频生成">视频生成</a></strong>　<a href="#111-ai-创作">AI 创作</a>、<a href="#112-脚本拆解">脚本拆解</a>、<a href="#113-长片复刻">长片复刻</a>、<a href="#114-爆款复刻">爆款复刻</a>、<a href="#115-爆款复刻-20">爆款复刻 2.0</a>、<a href="#116-ai-生图">AI 生图</a>、<a href="#117-去字幕--加字幕">去字幕 / 加字幕</a>、<a href="#118-资产库">资产库</a>。</li>
 <li><strong><a href="#12-视频剪辑">视频剪辑</a></strong>　<a href="#121-商品素材">商品素材</a>、<a href="#122-通用素材">通用素材</a>、<a href="#123-ai-剪辑">AI 剪辑</a>、<a href="#124-快速剪辑">快速剪辑</a>、<a href="#125-素材净化">素材净化</a>。</li>
 <li><strong><a href="#13-数据采集">数据采集</a>与<a href="#14-素材管理">素材管理</a></strong>　<a href="#131-账号授权">账号授权</a>、<a href="#132-爆款发现">爆款发现</a>、<a href="#141-我的素材">我的素材</a>。</li>
 <li><strong><a href="#15-我的-agentcli--mcp">我的 Agent（CLI / MCP）</a></strong>　通过命令行或外部助手查素材、选模型和创建视频任务。</li>
 </ul>
+</details>
 <section id="11-视频生成" class="level3"><span id="视频生成" class="legacy-anchor" aria-hidden="true"></span>
 <h3>1.1 视频生成</h3>
-<p><a href="#1157-长片复刻爆款复刻与-20-对照">长片复刻、爆款复刻与 2.0 对照</a> · <a href="#114-爆款复刻">爆款复刻 1.0 的三种模式</a></p>
 <section id="111-ai-创作" class="level4"><span id="自动提示词怎样组装" class="legacy-anchor" aria-hidden="true"></span><span id="一ai-视频创作从用户要求到生成请求" class="legacy-anchor" aria-hidden="true"></span><span id="场景规则怎样和用户要求合在一起" class="legacy-anchor" aria-hidden="true"></span><span id="ai-创作" class="legacy-anchor" aria-hidden="true"></span>
 <h4>1.1.1 AI 创作</h4>
 <p>AI 创作可直接用提示词生成视频，也可以附上图片、视频或音频作为参考。手动和自动模式的区别在提示词从哪里来。</p>
@@ -351,8 +360,7 @@ body:has(.reader-tools.is-docked)::after{
 </div></figure>
 <section id="1111-自动写词的模型模板与素材" class="level5">
 <h5>1.1.1.1 自动写词的模型、模板与素材</h5>
-<p>自动写词使用后台「AI 生成规则」中的「通用模型」。初始化示例为豆包 Seed 2.0 Pro（<code>doubao-seed-2-0-pro-260215</code>）。视频生成模型在同一条规则里另外配置，可以用 Seed 2.0 Pro 写词，再用 Seedance 出片。旧规则未绑定通用模型时，程序从可调用的启用模型里优先选同一开发者的型号。</p>
-<p>后台「提示词管理」维护写词模板。系统优先取本次选定的模板，未指定时按场景取已启用的默认模板。模板有两部分。</p>
+<p>自动写词把写词规则、这次的创作要求和附带的参考素材一起交给理解模型。后台「提示词管理」里的模板有两部分。</p>
 <ul>
 <li><strong>「System 提示词」</strong>是写词规则。程序将它与通用要求合并，例如先观察主体、构图和运镜，输出可直接提交的中文提示词。写实人物规则也会附上，指导模型根据光线和景别选择肤质细节。</li>
 <li><strong>「场景提示词」</strong>写本次任务。程序填入实际画幅和生成时长，再追加用户补充的要求及素材信息，例如图片尺寸和样片时长。</li>
@@ -360,7 +368,13 @@ body:has(.reader-tools.is-docked)::after{
 <p>普通参考图以临时授权链接附在写词请求中。「参考图成片」让模型读图理解主体和场景，「样片复刻」还会附上视频来分析动作和拍法。理解与写词在同一次多模态调用里完成。独立人物参考走单独的素材处理流程。 <a href="https://docs.volcengine.com/docs/ark/chat-api?lang=en">火山方舟 Chat API</a></p>
 <p>普通参考图还会随出片请求发给视频模型，用来约束外观、颜色和结构。手动模式直接用用户提供的提示词组装这次请求。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟 Seedance 视频生成 API</a></p>
 <p>开启「提示词确认」时，系统在出片前停下来，等待确认或改稿。关闭时，自动写出的提示词直接用于出片。</p>
+<details>
+<summary>
+后台模板选择、模型绑定与补充规则
+</summary>
+<p>系统优先取本次选定的模板，未指定时按场景取已启用的默认模板。自动写词使用「AI 生成规则」中的「通用模型」，初始化示例为豆包 Seed 2.0 Pro（<code>doubao-seed-2-0-pro-260215</code>）。视频生成模型在同一条规则里另外配置，可以用 Seed 2.0 Pro 写词，再用 Seedance 出片。旧规则未绑定通用模型时，程序从可调用的启用模型里优先选同一开发者的型号。</p>
 <p>手动提交和两代爆款复刻还可在出片请求里补充写实人物规则。用户明确指定的风格、肤质和妆容优先。补充规则随请求提交，编辑器显示用户原稿。</p>
+</details>
 </section>
 <section id="1112-提示词工程在流程中的用法" class="level5">
 <h5>1.1.1.2 提示词工程在流程中的用法</h5>
@@ -417,7 +431,7 @@ Seedance 请求字段和素材角色
 </section>
 <section id="1114-模型声音参考音频与原声回填" class="level5">
 <h5>1.1.1.4 模型声音、参考音频与原声回填</h5>
-<p>有声出片时，视频模型可以在生成画面的同时生成对白、环境声、动作音效和配乐。即使只传文字和图片，模型也可按提示词生成声音。描述台词时可写清谁说、何时说，以及是出镜开口还是画外音。方舟 Seedance 使用 <code>generate_audio</code> 控制音频输出，原生万相 3.0 使用 <code>audio</code>。项目里的 MiniMax H3 接入沿用渠道的音频默认行为。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟视频生成 API</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a> · <a href="https://platform.minimax.cn/docs/api-reference/video-generation-v2-create">MiniMax 视频 API</a></p>
+<p>支持有声出片的视频模型可以随画面生成对白、环境声、动作音效和配乐，即使输入只有文字和图片。提示词可以写清谁说、何时说，以及是出镜开口还是画外音。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -442,18 +456,27 @@ Seedance 请求字段和素材角色
 <td>成片采用原来那条录音</td>
 <td>在支持的复刻入口选「保留原声」，或在快速剪辑用「替换音轨」。合入的是实际录音，混在原轨里的音乐、底噪和旧台词也会一起保留</td>
 </tr>
-<tr class="even">
-<td>让人物按已经确认的台词录音张嘴</td>
-<td>使用<a href="#42-数字人口播">数字人口播</a>的「上传音频」，录音作为口型驱动输入</td>
-</tr>
 </tbody>
 </table></div>
-<p>在手动全能参考里，可添加经授权的 MP3 或 WAV。音频作为 <code>reference_audio</code> 随出片请求传入，可以用提示词指定用途，例如「动作按音频 1 的节拍切换」。方舟 Seedance 2.0 还要求至少一张参考图或一段参考视频。2.5 支持把音频作为唯一媒体附件，项目是否开放该组合取决于模型配置。对数量、时长和大小也按所选接入校验。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟视频生成 API</a> · <a href="https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh">Seedance 2.5 提示词指南</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a></p>
-<p><a href="#1133-片段生成与声音来源">长片复刻</a>按新画面的时长从原片取声，<a href="#1155-成片生成与声音">爆款复刻 2.0</a>把选区音轨对齐到新画面，<a href="#442-保留原声与时长对齐">QA 动作与对象复刻</a>则把新画面调回原分镜时长。</p>
+<p>手动全能参考可添加经授权的音频，随出片请求传入。提示词可以指定用途，例如「动作按音频 1 的节拍切换」。</p>
+<p><a href="#1133-片段生成与声音来源">长片复刻</a>按新画面的时长从原片取声，<a href="#1155-成片生成与声音">爆款复刻 2.0</a>把选区音轨对齐到新画面。QA 分支还有用录音驱动口型的<a href="#42-数字人口播">数字人口播</a>，以及把画面调回原分镜时长的<a href="#442-保留原声与时长对齐">动作与对象复刻</a>。</p>
 <p>还可以考虑让同一段录音先给模型参考节拍和发声时点，出片后再合入成片。两步要沿用同一选区和时间基准。总时长对齐后，仍要核对画面里的开口和停顿。</p>
+<details>
+<summary>
+音频输入格式和供应商开关
+</summary>
+<p>手动全能参考支持 MP3 或 WAV。Seedance 用 <code>reference_audio</code> 标记参考音频。方舟 Seedance 2.0 还要求至少一张参考图或一段参考视频。2.5 支持把音频作为唯一媒体附件，项目是否开放该组合取决于模型配置。数量、时长和大小按所选接入校验。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟视频生成 API</a> · <a href="https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh">Seedance 2.5 提示词指南</a></p>
+<p>方舟 Seedance 使用 <code>generate_audio</code> 控制音频输出，原生万相 3.0 使用 <code>audio</code>。项目的 MiniMax H3 接入沿用渠道的音频默认行为。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟视频生成 API</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a> · <a href="https://platform.minimax.cn/docs/api-reference/video-generation-v2-create">MiniMax 视频 API</a></p>
+</details>
 </section>
 <section id="1115-生成时长计价与画质" class="level5">
 <h5>1.1.1.5 生成时长、计价与画质</h5>
+<p>参考视频长度与成片时长是两个参数，部分模型还限制两者的合计时长。换模型时，应用按所选规格重新校验当前素材。带参考视频可能影响计费用量和适用费率，按秒与按 Token 的例子见<a href="#521-视频生成秒价">视频生成秒价</a>。</p>
+<p><strong>直出</strong>把所选分辨率作为视频模型的 <code>resolution</code>，生成后直接保存。<strong>增强输出</strong>先生成 480p，再单独调用 AI MediaKit 增强到所选成片分辨率。 <a href="https://docs.volcengine.com/docs/intelligent-processing/enhance-video?lang=zh">AI MediaKit 画质增强 API</a></p>
+<details>
+<summary>
+供应商时长、费率选档和媒体校验
+</summary>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -475,8 +498,8 @@ Seedance 请求字段和素材角色
 </tr>
 <tr class="even">
 <td>Seedance 2.5 系列</td>
-<td>参考视频合计最多 30 秒。编辑任务的待编辑视频至少 4 秒</td>
-<td>通常 4–30 秒，实际受型号、渠道和分辨率限制。指定对象编辑时按接口要求使用 <code>duration=-1</code></td>
+<td>参考视频合计最多 30 秒</td>
+<td>通常 4–30 秒，实际受型号、渠道和分辨率限制</td>
 </tr>
 <tr class="odd">
 <td>万相 3.0 / Prime</td>
@@ -490,13 +513,8 @@ Seedance 请求字段和素材角色
 </tr>
 </tbody>
 </table></div>
-<p>不同复刻入口还可能额外限制单镜长度。换模型时，应用对当前素材组合和输出规格重新校验。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟 Seedance 视频生成 API</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a> · <a href="https://platform.minimax.cn/docs/api-reference/video-generation-v2-create">MiniMax 视频 API</a></p>
+<p>各复刻入口还可能额外限制单镜长度。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟 Seedance 视频生成 API</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a> · <a href="https://platform.minimax.cn/docs/api-reference/video-generation-v2-create">MiniMax 视频 API</a></p>
 <p>后台可根据请求是否带参考视频选择「视频生」或「图文生」单价。方舟 Seedance 2.0 在 720p 的公开费率示例为无视频输入 46 元／百万 Token、含视频输入 28 元／百万 Token。参考视频也会影响 Token 用量，所以含视频的一条任务总价仍可能更高。万相按输出分辨率取秒价，参考视频和生成视频的秒数相加。实际结算按任务采用的费率与供应商返回的用量记录。 <a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh&amp;redirect=1">火山方舟模型价格</a> · <a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格</a></p>
-<p><code>resolution</code> 是视频模型生成时的分辨率。<strong>直出</strong>按所选分辨率生成并保存。<strong>增强输出</strong>先生成 480p，再单独调用 AI MediaKit 增强到所选成片分辨率。 <a href="https://docs.volcengine.com/docs/intelligent-processing/enhance-video?lang=zh">AI MediaKit 画质增强 API</a></p>
-<details>
-<summary>
-万相的时长校验例子和音频毫秒边界
-</summary>
 <p>例如万相 3.0 的两段 8 秒参考视频合计 16 秒，会超过 15 秒的参考预算。改成一段 12 秒的参考时，生成目标最多设 18 秒。</p>
 <p>音频还容易在整秒边界出错。界面看起来正好 15 秒的 MP3，媒体探针可能读出 15 秒多一点。对配置里的整秒音频限值，程序按毫秒比较，并留 200 毫秒的编码余量。供应商仍有自己的素材限制。</p>
 </details>
@@ -661,237 +679,237 @@ Seedance 请求字段和素材角色
 </tbody>
 </table></div>
 <figure class="flow flow-graph"><div class="flow-canvas" tabindex="0" aria-label="可横向滚动的图表"><svg
- viewBox="0.00 0.00 598.04 983.04" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ viewBox="0.00 0.00 619.54 983.04" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g class="graph" transform="scale(1 1) rotate(0) translate(11.52 971.52)">
 <!-- A -->
 <g class="node">
 <title>A</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M200,-960C200,-960 140,-960 140,-960 134,-960 128,-954 128,-948 128,-948 128,-936 128,-936 128,-930 134,-924 140,-924 140,-924 200,-924 200,-924 206,-924 212,-930 212,-936 212,-936 212,-948 212,-948 212,-954 206,-960 200,-960"/>
-<text text-anchor="middle" x="170" y="-938.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">整条原片</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M221.5,-960C221.5,-960 161.5,-960 161.5,-960 155.5,-960 149.5,-954 149.5,-948 149.5,-948 149.5,-936 149.5,-936 149.5,-930 155.5,-924 161.5,-924 161.5,-924 221.5,-924 221.5,-924 227.5,-924 233.5,-930 233.5,-936 233.5,-936 233.5,-948 233.5,-948 233.5,-954 227.5,-960 221.5,-960"/>
+<text text-anchor="middle" x="191.5" y="-938.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">整条原片</text>
 </g>
 <!-- B -->
 <g class="node">
 <title>B</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M412.5,-879C412.5,-879 253.5,-879 253.5,-879 247.5,-879 241.5,-873 241.5,-867 241.5,-867 241.5,-855 241.5,-855 241.5,-849 247.5,-843 253.5,-843 253.5,-843 412.5,-843 412.5,-843 418.5,-843 424.5,-849 424.5,-855 424.5,-855 424.5,-867 424.5,-867 424.5,-873 418.5,-879 412.5,-879"/>
-<text text-anchor="middle" x="333" y="-857.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">读取画面，返回候选区间</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M434,-879C434,-879 275,-879 275,-879 269,-879 263,-873 263,-867 263,-867 263,-855 263,-855 263,-849 269,-843 275,-843 275,-843 434,-843 434,-843 440,-843 446,-849 446,-855 446,-855 446,-867 446,-867 446,-873 440,-879 434,-879"/>
+<text text-anchor="middle" x="354.5" y="-857.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">读取画面，返回候选区间</text>
 </g>
 <!-- A&#45;&gt;B -->
 <g class="edge">
 <title>A&#45;&gt;B</title>
-<path fill="none" stroke="#548274" d="M205.37,-923.86C230.57,-911.64 264.55,-895.17 291.12,-882.3"/>
-<polygon fill="#548274" stroke="#548274" points="292.32,-884.52 297.7,-879.11 290.12,-879.98 292.32,-884.52"/>
-<text text-anchor="middle" x="286.5" y="-898.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">AI 预圈选</text>
+<path fill="none" stroke="#548274" d="M226.87,-923.86C252.07,-911.64 286.05,-895.17 312.62,-882.3"/>
+<polygon fill="#548274" stroke="#548274" points="313.82,-884.52 319.2,-879.11 311.62,-879.98 313.82,-884.52"/>
+<text text-anchor="middle" x="308" y="-898.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">AI 预圈选</text>
 </g>
 <!-- C -->
 <g class="node">
 <title>C</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M377,-810C377,-810 289,-810 289,-810 283,-810 277,-804 277,-798 277,-798 277,-786 277,-786 277,-780 283,-774 289,-774 289,-774 377,-774 377,-774 383,-774 389,-780 389,-786 389,-786 389,-798 389,-798 389,-804 383,-810 377,-810"/>
-<text text-anchor="middle" x="333" y="-788.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">确认替换区间</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M398.5,-810C398.5,-810 310.5,-810 310.5,-810 304.5,-810 298.5,-804 298.5,-798 298.5,-798 298.5,-786 298.5,-786 298.5,-780 304.5,-774 310.5,-774 310.5,-774 398.5,-774 398.5,-774 404.5,-774 410.5,-780 410.5,-786 410.5,-786 410.5,-798 410.5,-798 410.5,-804 404.5,-810 398.5,-810"/>
+<text text-anchor="middle" x="354.5" y="-788.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">确认替换区间</text>
 </g>
 <!-- A&#45;&gt;C -->
 <g class="edge">
 <title>A&#45;&gt;C</title>
-<path fill="none" stroke="#548274" d="M166.99,-923.64C164.32,-902.2 163.31,-865.8 182,-843 203.31,-817 238.5,-804.42 269.55,-798.37"/>
-<polygon fill="#548274" stroke="#548274" points="270.29,-800.8 276.93,-797.04 269.39,-795.84 270.29,-800.8"/>
-<text text-anchor="middle" x="206.5" y="-857.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">手工标注</text>
+<path fill="none" stroke="#548274" d="M188.49,-923.64C185.82,-902.2 184.81,-865.8 203.5,-843 224.81,-817 260,-804.42 291.05,-798.37"/>
+<polygon fill="#548274" stroke="#548274" points="291.79,-800.8 298.43,-797.04 290.89,-795.84 291.79,-800.8"/>
+<text text-anchor="middle" x="228" y="-857.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">手工标注</text>
 </g>
 <!-- P -->
 <g class="node">
 <title>P</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M214,-255C214,-255 12,-255 12,-255 6,-255 0,-249 0,-243 0,-243 0,-231 0,-231 0,-225 6,-219 12,-219 12,-219 214,-219 214,-219 220,-219 226,-225 226,-231 226,-231 226,-243 226,-243 226,-249 220,-255 214,-255"/>
-<text text-anchor="middle" x="113" y="-233.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">准备保留区间和换入区间的音画</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M257,-255C257,-255 12,-255 12,-255 6,-255 0,-249 0,-243 0,-243 0,-231 0,-231 0,-225 6,-219 12,-219 12,-219 257,-219 257,-219 263,-219 269,-225 269,-231 269,-231 269,-243 269,-243 269,-249 263,-255 257,-255"/>
+<text text-anchor="middle" x="134.5" y="-233.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">准备保留段和替换段的音画，统一规格</text>
 </g>
 <!-- A&#45;&gt;P -->
 <g class="edge">
 <title>A&#45;&gt;P</title>
-<path fill="none" stroke="#548274" d="M147.8,-923.75C131.79,-909.22 113,-886.86 113,-862 113,-862 113,-862 113,-317 113,-298.73 113,-278.09 113,-262.48"/>
-<polygon fill="#548274" stroke="#548274" points="115.52,-262.46 113,-255.26 110.48,-262.46 115.52,-262.46"/>
-<text text-anchor="middle" x="179.5" y="-598.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">提供保留区间和所需原声</text>
+<path fill="none" stroke="#548274" d="M169.3,-923.75C153.29,-909.22 134.5,-886.86 134.5,-862 134.5,-862 134.5,-862 134.5,-317 134.5,-298.73 134.5,-278.09 134.5,-262.48"/>
+<polygon fill="#548274" stroke="#548274" points="137.02,-262.46 134.5,-255.26 131.98,-262.46 137.02,-262.46"/>
+<text text-anchor="middle" x="201" y="-598.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">提供保留区间和所需原声</text>
 </g>
 <!-- B&#45;&gt;C -->
 <g class="edge">
 <title>B&#45;&gt;C</title>
-<path fill="none" stroke="#548274" d="M333,-842.75C333,-835.15 333,-826.08 333,-817.77"/>
-<polygon fill="#548274" stroke="#548274" points="335.52,-817.63 333,-810.43 330.48,-817.63 335.52,-817.63"/>
+<path fill="none" stroke="#548274" d="M354.5,-842.75C354.5,-835.15 354.5,-826.08 354.5,-817.77"/>
+<polygon fill="#548274" stroke="#548274" points="357.02,-817.63 354.5,-810.43 351.98,-817.63 357.02,-817.63"/>
 </g>
 <!-- D -->
 <g class="node">
 <title>D</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M401.5,-741C401.5,-741 270.5,-741 270.5,-741 264.5,-741 258.5,-735 258.5,-729 258.5,-729 258.5,-717 258.5,-717 258.5,-711 264.5,-705 270.5,-705 270.5,-705 401.5,-705 401.5,-705 407.5,-705 413.5,-711 413.5,-717 413.5,-717 413.5,-729 413.5,-729 413.5,-735 407.5,-741 401.5,-741"/>
-<text text-anchor="middle" x="336" y="-719.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">按确认区间裁出片段</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M423,-741C423,-741 292,-741 292,-741 286,-741 280,-735 280,-729 280,-729 280,-717 280,-717 280,-711 286,-705 292,-705 292,-705 423,-705 423,-705 429,-705 435,-711 435,-717 435,-717 435,-729 435,-729 435,-735 429,-741 423,-741"/>
+<text text-anchor="middle" x="357.5" y="-719.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">按确认区间裁出片段</text>
 </g>
 <!-- C&#45;&gt;D -->
 <g class="edge">
 <title>C&#45;&gt;D</title>
-<path fill="none" stroke="#548274" d="M333.77,-773.75C334.11,-766.15 334.52,-757.08 334.89,-748.77"/>
-<polygon fill="#548274" stroke="#548274" points="337.41,-748.73 335.22,-741.43 332.38,-748.51 337.41,-748.73"/>
+<path fill="none" stroke="#548274" d="M355.27,-773.75C355.61,-766.15 356.02,-757.08 356.39,-748.77"/>
+<polygon fill="#548274" stroke="#548274" points="358.91,-748.73 356.72,-741.43 353.88,-748.51 358.91,-748.73"/>
 </g>
 <!-- E -->
 <g class="node">
 <title>E</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M521,-660C521,-660 419,-660 419,-660 413,-660 407,-654 407,-648 407,-648 407,-636 407,-636 407,-630 413,-624 419,-624 419,-624 521,-624 521,-624 527,-624 533,-630 533,-636 533,-636 533,-648 533,-648 533,-654 527,-660 521,-660"/>
-<text text-anchor="middle" x="470" y="-638.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">提取音轨并转写</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M542.5,-660C542.5,-660 440.5,-660 440.5,-660 434.5,-660 428.5,-654 428.5,-648 428.5,-648 428.5,-636 428.5,-636 428.5,-630 434.5,-624 440.5,-624 440.5,-624 542.5,-624 542.5,-624 548.5,-624 554.5,-630 554.5,-636 554.5,-636 554.5,-648 554.5,-648 554.5,-654 548.5,-660 542.5,-660"/>
+<text text-anchor="middle" x="491.5" y="-638.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">提取音轨并转写</text>
 </g>
 <!-- D&#45;&gt;E -->
 <g class="edge">
 <title>D&#45;&gt;E</title>
-<path fill="none" stroke="#548274" d="M365.08,-704.86C385.53,-692.8 413.02,-676.59 434.73,-663.79"/>
-<polygon fill="#548274" stroke="#548274" points="436.06,-665.94 440.98,-660.11 433.5,-661.59 436.06,-665.94"/>
-<text text-anchor="middle" x="429.5" y="-679.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">有音轨</text>
+<path fill="none" stroke="#548274" d="M386.58,-704.86C407.03,-692.8 434.52,-676.59 456.23,-663.79"/>
+<polygon fill="#548274" stroke="#548274" points="457.56,-665.94 462.48,-660.11 455,-661.59 457.56,-665.94"/>
+<text text-anchor="middle" x="451" y="-679.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">有音轨</text>
 </g>
 <!-- F -->
 <g class="node">
 <title>F</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M381,-579C381,-579 293,-579 293,-579 287,-579 281,-573 281,-567 281,-567 281,-555 281,-555 281,-549 287,-543 293,-543 293,-543 381,-543 381,-543 387,-543 393,-549 393,-555 393,-555 393,-567 393,-567 393,-573 387,-579 381,-579"/>
-<text text-anchor="middle" x="337" y="-557.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">逐段画面分析</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M402.5,-579C402.5,-579 314.5,-579 314.5,-579 308.5,-579 302.5,-573 302.5,-567 302.5,-567 302.5,-555 302.5,-555 302.5,-549 308.5,-543 314.5,-543 314.5,-543 402.5,-543 402.5,-543 408.5,-543 414.5,-549 414.5,-555 414.5,-555 414.5,-567 414.5,-567 414.5,-573 408.5,-579 402.5,-579"/>
+<text text-anchor="middle" x="358.5" y="-557.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">逐段画面分析</text>
 </g>
 <!-- D&#45;&gt;F -->
 <g class="edge">
 <title>D&#45;&gt;F</title>
-<path fill="none" stroke="#548274" d="M336.11,-704.88C336.28,-676.52 336.64,-619.68 336.84,-586.88"/>
-<polygon fill="#548274" stroke="#548274" points="339.37,-586.7 336.89,-579.48 334.33,-586.67 339.37,-586.7"/>
-<text text-anchor="middle" x="360.5" y="-638.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">片段画面</text>
+<path fill="none" stroke="#548274" d="M357.61,-704.88C357.78,-676.52 358.14,-619.68 358.34,-586.88"/>
+<polygon fill="#548274" stroke="#548274" points="360.87,-586.7 358.39,-579.48 355.83,-586.67 360.87,-586.7"/>
+<text text-anchor="middle" x="382" y="-638.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">片段画面</text>
 </g>
 <!-- E&#45;&gt;F -->
 <g class="edge">
 <title>E&#45;&gt;F</title>
-<path fill="none" stroke="#548274" d="M436.57,-623.88C427.23,-618.92 417.14,-613.38 408,-608 394.85,-600.26 380.68,-591.23 368.48,-583.22"/>
-<polygon fill="#548274" stroke="#548274" points="369.7,-581.01 362.3,-579.14 366.92,-585.21 369.7,-581.01"/>
-<text text-anchor="middle" x="432.5" y="-598.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">转写文本</text>
+<path fill="none" stroke="#548274" d="M458.07,-623.88C448.73,-618.92 438.64,-613.38 429.5,-608 416.35,-600.26 402.18,-591.23 389.98,-583.22"/>
+<polygon fill="#548274" stroke="#548274" points="391.2,-581.01 383.8,-579.14 388.42,-585.21 391.2,-581.01"/>
+<text text-anchor="middle" x="454" y="-598.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">转写文本</text>
 </g>
 <!-- K -->
 <g class="node">
 <title>K</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M563,-498C563,-498 361,-498 361,-498 355,-498 349,-492 349,-486 349,-486 349,-474 349,-474 349,-468 355,-462 361,-462 361,-462 563,-462 563,-462 569,-462 575,-468 575,-474 575,-474 575,-486 575,-486 575,-492 569,-498 563,-498"/>
-<text text-anchor="middle" x="462" y="-476.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">换写脚本，再整理成生成提示词</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M584.5,-498C584.5,-498 382.5,-498 382.5,-498 376.5,-498 370.5,-492 370.5,-486 370.5,-486 370.5,-474 370.5,-474 370.5,-468 376.5,-462 382.5,-462 382.5,-462 584.5,-462 584.5,-462 590.5,-462 596.5,-468 596.5,-474 596.5,-474 596.5,-486 596.5,-486 596.5,-492 590.5,-498 584.5,-498"/>
+<text text-anchor="middle" x="483.5" y="-476.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">换写脚本，再整理成生成提示词</text>
 </g>
 <!-- E&#45;&gt;K -->
 <g class="edge">
 <title>E&#45;&gt;K</title>
-<path fill="none" stroke="#548274" d="M469.14,-623.88C467.73,-595.52 464.88,-538.68 463.24,-505.88"/>
-<polygon fill="#548274" stroke="#548274" points="465.75,-505.55 462.87,-498.48 460.72,-505.8 465.75,-505.55"/>
-<text text-anchor="middle" x="490.5" y="-557.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">转写文本</text>
+<path fill="none" stroke="#548274" d="M490.64,-623.88C489.23,-595.52 486.38,-538.68 484.74,-505.88"/>
+<polygon fill="#548274" stroke="#548274" points="487.25,-505.55 484.37,-498.48 482.22,-505.8 487.25,-505.55"/>
+<text text-anchor="middle" x="512" y="-557.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">转写文本</text>
 </g>
 <!-- F&#45;&gt;K -->
 <g class="edge">
 <title>F&#45;&gt;K</title>
-<path fill="none" stroke="#548274" d="M331.73,-542.62C330,-533.24 329.85,-521.97 336,-514 340,-508.81 348.66,-504.28 359.65,-500.38"/>
-<polygon fill="#548274" stroke="#548274" points="360.72,-502.67 366.77,-498.02 359.14,-497.89 360.72,-502.67"/>
-<text text-anchor="middle" x="396.5" y="-517.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">镜头、动作和声音记录</text>
+<path fill="none" stroke="#548274" d="M353.23,-542.62C351.5,-533.24 351.35,-521.97 357.5,-514 361.5,-508.81 370.16,-504.28 381.15,-500.38"/>
+<polygon fill="#548274" stroke="#548274" points="382.22,-502.67 388.27,-498.02 380.64,-497.89 382.22,-502.67"/>
+<text text-anchor="middle" x="418" y="-517.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">镜头、动作和声音记录</text>
 </g>
 <!-- H -->
 <g class="node">
 <title>H</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M308,-417C308,-417 220,-417 220,-417 214,-417 208,-411 208,-405 208,-405 208,-393 208,-393 208,-387 214,-381 220,-381 220,-381 308,-381 308,-381 314,-381 320,-387 320,-393 320,-393 320,-405 320,-405 320,-411 314,-417 308,-417"/>
-<text text-anchor="middle" x="264" y="-395.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">逐段图生视频</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M329.5,-417C329.5,-417 241.5,-417 241.5,-417 235.5,-417 229.5,-411 229.5,-405 229.5,-405 229.5,-393 229.5,-393 229.5,-387 235.5,-381 241.5,-381 241.5,-381 329.5,-381 329.5,-381 335.5,-381 341.5,-387 341.5,-393 341.5,-393 341.5,-405 341.5,-405 341.5,-411 335.5,-417 329.5,-417"/>
+<text text-anchor="middle" x="285.5" y="-395.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">逐段图生视频</text>
 </g>
 <!-- K&#45;&gt;H -->
 <g class="edge">
 <title>K&#45;&gt;H</title>
-<path fill="none" stroke="#548274" d="M419.04,-461.86C388.03,-449.49 346.09,-432.75 313.65,-419.81"/>
-<polygon fill="#548274" stroke="#548274" points="314.5,-417.44 306.88,-417.11 312.63,-422.12 314.5,-417.44"/>
-<text text-anchor="middle" x="428.5" y="-436.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">可先人工确认提示词</text>
+<path fill="none" stroke="#548274" d="M440.54,-461.86C409.53,-449.49 367.59,-432.75 335.15,-419.81"/>
+<polygon fill="#548274" stroke="#548274" points="336,-417.44 328.38,-417.11 334.13,-422.12 336,-417.44"/>
+<text text-anchor="middle" x="450" y="-436.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">可先人工确认提示词</text>
 </g>
 <!-- G -->
 <g class="node">
 <title>G</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M247,-579C247,-579 159,-579 159,-579 153,-579 147,-573 147,-567 147,-567 147,-555 147,-555 147,-549 153,-543 159,-543 159,-543 247,-543 247,-543 253,-543 259,-549 259,-555 259,-555 259,-567 259,-567 259,-573 253,-579 247,-579"/>
-<text text-anchor="middle" x="203" y="-557.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">新商品参考图</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M268.5,-579C268.5,-579 180.5,-579 180.5,-579 174.5,-579 168.5,-573 168.5,-567 168.5,-567 168.5,-555 168.5,-555 168.5,-549 174.5,-543 180.5,-543 180.5,-543 268.5,-543 268.5,-543 274.5,-543 280.5,-549 280.5,-555 280.5,-555 280.5,-567 280.5,-567 280.5,-573 274.5,-579 268.5,-579"/>
+<text text-anchor="middle" x="224.5" y="-557.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">新商品参考图</text>
 </g>
 <!-- G&#45;&gt;K -->
 <g class="edge">
 <title>G&#45;&gt;K</title>
-<path fill="none" stroke="#548274" d="M244.7,-542.99C268.31,-533.71 298.54,-522.43 326,-514 342.46,-508.94 360.23,-504.16 377.33,-499.88"/>
-<polygon fill="#548274" stroke="#548274" points="378.22,-502.26 384.6,-498.08 377.01,-497.36 378.22,-502.26"/>
+<path fill="none" stroke="#548274" d="M266.2,-542.99C289.81,-533.71 320.04,-522.43 347.5,-514 363.96,-508.94 381.73,-504.16 398.83,-499.88"/>
+<polygon fill="#548274" stroke="#548274" points="399.72,-502.26 406.1,-498.08 398.51,-497.36 399.72,-502.26"/>
 </g>
 <!-- G&#45;&gt;H -->
 <g class="edge">
 <title>G&#45;&gt;H</title>
-<path fill="none" stroke="#548274" d="M195.27,-542.84C187.33,-522.57 177.73,-488.28 190,-462 197.75,-445.39 212.39,-431.65 226.61,-421.37"/>
-<polygon fill="#548274" stroke="#548274" points="228.18,-423.35 232.66,-417.18 225.31,-419.21 228.18,-423.35"/>
+<path fill="none" stroke="#548274" d="M216.77,-542.84C208.83,-522.57 199.23,-488.28 211.5,-462 219.25,-445.39 233.89,-431.65 248.11,-421.37"/>
+<polygon fill="#548274" stroke="#548274" points="249.68,-423.35 254.16,-417.18 246.81,-419.21 249.68,-423.35"/>
 </g>
 <!-- I -->
 <g class="node">
 <title>I</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M365,-336C365,-336 163,-336 163,-336 157,-336 151,-330 151,-324 151,-324 151,-312 151,-312 151,-306 157,-300 163,-300 163,-300 365,-300 365,-300 371,-300 377,-306 377,-312 377,-312 377,-324 377,-324 377,-330 371,-336 365,-336"/>
-<text text-anchor="middle" x="264" y="-314.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">选定版本，保存本次合成时间线</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M386.5,-336C386.5,-336 184.5,-336 184.5,-336 178.5,-336 172.5,-330 172.5,-324 172.5,-324 172.5,-312 172.5,-312 172.5,-306 178.5,-300 184.5,-300 184.5,-300 386.5,-300 386.5,-300 392.5,-300 398.5,-306 398.5,-312 398.5,-312 398.5,-324 398.5,-324 398.5,-330 392.5,-336 386.5,-336"/>
+<text text-anchor="middle" x="285.5" y="-314.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">选定版本，保存本次合成时间线</text>
 </g>
 <!-- H&#45;&gt;I -->
 <g class="edge">
 <title>H&#45;&gt;I</title>
-<path fill="none" stroke="#548274" d="M264,-380.86C264,-369.88 264,-355.48 264,-343.33"/>
-<polygon fill="#548274" stroke="#548274" points="266.52,-343.31 264,-336.11 261.48,-343.31 266.52,-343.31"/>
-<text text-anchor="middle" x="324.5" y="-355.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">可先人工确认生成版本</text>
+<path fill="none" stroke="#548274" d="M285.5,-380.86C285.5,-369.88 285.5,-355.48 285.5,-343.33"/>
+<polygon fill="#548274" stroke="#548274" points="288.02,-343.31 285.5,-336.11 282.98,-343.31 288.02,-343.31"/>
+<text text-anchor="middle" x="346" y="-355.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">可先人工确认生成版本</text>
 </g>
 <!-- L -->
 <g class="node">
 <title>L</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M315,-498C315,-498 213,-498 213,-498 207,-498 201,-492 201,-486 201,-486 201,-474 201,-474 201,-468 207,-462 213,-462 213,-462 315,-462 315,-462 321,-462 327,-468 327,-474 327,-474 327,-486 327,-486 327,-492 321,-498 315,-498"/>
-<text text-anchor="middle" x="264" y="-476.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">可选人物参考图</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M336.5,-498C336.5,-498 234.5,-498 234.5,-498 228.5,-498 222.5,-492 222.5,-486 222.5,-486 222.5,-474 222.5,-474 222.5,-468 228.5,-462 234.5,-462 234.5,-462 336.5,-462 336.5,-462 342.5,-462 348.5,-468 348.5,-474 348.5,-474 348.5,-486 348.5,-486 348.5,-492 342.5,-498 336.5,-498"/>
+<text text-anchor="middle" x="285.5" y="-476.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">可选人物参考图</text>
 </g>
 <!-- L&#45;&gt;H -->
 <g class="edge">
 <title>L&#45;&gt;H</title>
-<path fill="none" stroke="#548274" d="M264,-461.86C264,-450.88 264,-436.48 264,-424.33"/>
-<polygon fill="#548274" stroke="#548274" points="266.52,-424.31 264,-417.11 261.48,-424.31 266.52,-424.31"/>
+<path fill="none" stroke="#548274" d="M285.5,-461.86C285.5,-450.88 285.5,-436.48 285.5,-424.33"/>
+<polygon fill="#548274" stroke="#548274" points="288.02,-424.31 285.5,-417.11 282.98,-424.31 288.02,-424.31"/>
 </g>
 <!-- I&#45;&gt;P -->
 <g class="edge">
 <title>I&#45;&gt;P</title>
-<path fill="none" stroke="#548274" d="M203.38,-299.94C191.31,-295.5 178.97,-290.19 168,-284 156.51,-277.51 145.1,-268.51 135.68,-260.19"/>
-<polygon fill="#548274" stroke="#548274" points="137.12,-258.09 130.09,-255.13 133.74,-261.83 137.12,-258.09"/>
-<text text-anchor="middle" x="210.5" y="-274.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">按原时间线回填</text>
+<path fill="none" stroke="#548274" d="M244.76,-299.87C233.83,-295 222.11,-289.51 211.5,-284 196.89,-276.41 181.22,-267.25 167.85,-259.1"/>
+<polygon fill="#548274" stroke="#548274" points="168.95,-256.82 161.49,-255.2 166.31,-261.11 168.95,-256.82"/>
+<text text-anchor="middle" x="254" y="-274.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">按原时间线回填</text>
 </g>
 <!-- S -->
 <g class="node">
 <title>S</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M242,-186C242,-186 140,-186 140,-186 134,-186 128,-180 128,-174 128,-174 128,-162 128,-162 128,-156 134,-150 140,-150 140,-150 242,-150 242,-150 248,-150 254,-156 254,-162 254,-162 254,-174 254,-174 254,-180 248,-186 242,-186"/>
-<text text-anchor="middle" x="191" y="-164.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">按成片规格拼接</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M260.5,-186C260.5,-186 186.5,-186 186.5,-186 180.5,-186 174.5,-180 174.5,-174 174.5,-174 174.5,-162 174.5,-162 174.5,-156 180.5,-150 186.5,-150 186.5,-150 260.5,-150 260.5,-150 266.5,-150 272.5,-156 272.5,-162 272.5,-162 272.5,-174 272.5,-174 272.5,-180 266.5,-186 260.5,-186"/>
+<text text-anchor="middle" x="223.5" y="-164.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">按顺序拼接</text>
 </g>
 <!-- I&#45;&gt;S -->
 <g class="edge">
 <title>I&#45;&gt;S</title>
-<path fill="none" stroke="#548274" d="M261.99,-299.65C259.01,-279.2 252.07,-244.74 237,-219 231.28,-209.24 223.4,-199.78 215.77,-191.76"/>
-<polygon fill="#548274" stroke="#548274" points="217.4,-189.83 210.56,-186.45 213.8,-193.36 217.4,-189.83"/>
-<text text-anchor="middle" x="276.5" y="-233.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">直接拼接</text>
+<path fill="none" stroke="#548274" d="M293.02,-299.84C294.86,-294.83 296.57,-289.28 297.5,-284 302.68,-254.59 296.95,-243.92 280.5,-219 273.53,-208.45 263.77,-198.77 254.29,-190.8"/>
+<polygon fill="#548274" stroke="#548274" points="255.63,-188.65 248.45,-186.07 252.46,-192.56 255.63,-188.65"/>
+<text text-anchor="middle" x="322" y="-233.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">直接拼接</text>
 </g>
 <!-- P&#45;&gt;S -->
 <g class="edge">
 <title>P&#45;&gt;S</title>
-<path fill="none" stroke="#548274" d="M133.09,-218.75C142.91,-210.31 154.85,-200.05 165.33,-191.05"/>
-<polygon fill="#548274" stroke="#548274" points="167.16,-192.8 170.98,-186.2 163.88,-188.98 167.16,-192.8"/>
+<path fill="none" stroke="#548274" d="M157.42,-218.75C168.84,-210.15 182.76,-199.67 194.87,-190.55"/>
+<polygon fill="#548274" stroke="#548274" points="196.42,-192.54 200.66,-186.2 193.39,-188.51 196.42,-192.54"/>
 </g>
 <!-- M -->
 <g class="node">
 <title>M</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M191.5,-105C191.5,-105 74.5,-105 74.5,-105 68.5,-105 62.5,-99 62.5,-93 62.5,-93 62.5,-81 62.5,-81 62.5,-75 68.5,-69 74.5,-69 74.5,-69 191.5,-69 191.5,-69 197.5,-69 203.5,-75 203.5,-81 203.5,-81 203.5,-93 203.5,-93 203.5,-99 197.5,-105 191.5,-105"/>
-<text text-anchor="middle" x="133" y="-83.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">增强已拼接的长片</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M224,-105C224,-105 107,-105 107,-105 101,-105 95,-99 95,-93 95,-93 95,-81 95,-81 95,-75 101,-69 107,-69 107,-69 224,-69 224,-69 230,-69 236,-75 236,-81 236,-81 236,-93 236,-93 236,-99 230,-105 224,-105"/>
+<text text-anchor="middle" x="165.5" y="-83.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">增强已拼接的长片</text>
 </g>
 <!-- S&#45;&gt;M -->
 <g class="edge">
 <title>S&#45;&gt;M</title>
-<path fill="none" stroke="#548274" d="M171.84,-149.71C167.03,-144.88 162.07,-139.45 158,-134 152.92,-127.2 148.22,-119.24 144.29,-111.87"/>
-<polygon fill="#548274" stroke="#548274" points="146.46,-110.56 140.92,-105.31 141.98,-112.87 146.46,-110.56"/>
-<text text-anchor="middle" x="194.5" y="-124.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">启用整片增强</text>
+<path fill="none" stroke="#548274" d="M204.34,-149.71C199.53,-144.88 194.57,-139.45 190.5,-134 185.42,-127.2 180.72,-119.24 176.79,-111.87"/>
+<polygon fill="#548274" stroke="#548274" points="178.96,-110.56 173.42,-105.31 174.48,-112.87 178.96,-110.56"/>
+<text text-anchor="middle" x="227" y="-124.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">启用整片增强</text>
 </g>
 <!-- N -->
 <g class="node">
 <title>N</title>
-<path fill="#eef8f2" stroke="#6d9a89" d="M220,-36C220,-36 160,-36 160,-36 154,-36 148,-30 148,-24 148,-24 148,-12 148,-12 148,-6 154,0 160,0 160,0 220,0 220,0 226,0 232,-6 232,-12 232,-12 232,-24 232,-24 232,-30 226,-36 220,-36"/>
-<text text-anchor="middle" x="190" y="-14.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">保存成片</text>
+<path fill="#eef8f2" stroke="#6d9a89" d="M252.5,-36C252.5,-36 192.5,-36 192.5,-36 186.5,-36 180.5,-30 180.5,-24 180.5,-24 180.5,-12 180.5,-12 180.5,-6 186.5,0 192.5,0 192.5,0 252.5,0 252.5,0 258.5,0 264.5,-6 264.5,-12 264.5,-12 264.5,-24 264.5,-24 264.5,-30 258.5,-36 252.5,-36"/>
+<text text-anchor="middle" x="222.5" y="-14.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">保存成片</text>
 </g>
 <!-- S&#45;&gt;N -->
 <g class="edge">
 <title>S&#45;&gt;N</title>
-<path fill="none" stroke="#548274" d="M219.28,-149.93C224.42,-145.43 229.08,-140.1 232,-134 234.5,-128.79 232.91,-126.71 232,-121 227.51,-92.79 213.99,-62.83 203.5,-42.74"/>
-<polygon fill="#548274" stroke="#548274" points="205.68,-41.48 200.07,-36.32 201.24,-43.85 205.68,-41.48"/>
-<text text-anchor="middle" x="252.5" y="-83.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">直接输出</text>
+<path fill="none" stroke="#548274" d="M251.78,-149.93C256.92,-145.43 261.58,-140.1 264.5,-134 267,-128.79 265.41,-126.71 264.5,-121 260.01,-92.79 246.49,-62.83 236,-42.74"/>
+<polygon fill="#548274" stroke="#548274" points="238.18,-41.48 232.57,-36.32 233.74,-43.85 238.18,-41.48"/>
+<text text-anchor="middle" x="285" y="-83.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">直接输出</text>
 </g>
 <!-- M&#45;&gt;N -->
 <g class="edge">
 <title>M&#45;&gt;N</title>
-<path fill="none" stroke="#548274" d="M147.68,-68.75C154.54,-60.68 162.81,-50.96 170.21,-42.26"/>
-<polygon fill="#548274" stroke="#548274" points="172.43,-43.55 175.17,-36.43 168.59,-40.28 172.43,-43.55"/>
+<path fill="none" stroke="#548274" d="M180.18,-68.75C187.04,-60.68 195.31,-50.96 202.71,-42.26"/>
+<polygon fill="#548274" stroke="#548274" points="204.93,-43.55 207.67,-36.43 201.09,-40.28 204.93,-43.55"/>
 </g>
 </g>
 </svg>
@@ -899,12 +917,13 @@ Seedance 请求字段和素材角色
 <section id="1131-选段范围与-ai-预圈选" class="level5">
 <h5>1.1.3.1 选段范围与 AI 预圈选</h5>
 <p>预圈选根据整条原片的画面找候选区间。提示词让模型优先找商品持续可见的画面，例如手持、陈列、特写或操作演示。拿起、展示和使用连成一组动作时，候选区间尽量保留整个过程。模型在 <code>segments</code> 里返回各段的 <code>start_time</code> 和 <code>end_time</code>，时间单位为秒。</p>
-<p>预圈选和逐段画面分析<strong>各有自己的模型配置</strong>，可以指向同一个支持视频的模型。初始化规则示例分别用豆包 Seed 2.0 Pro（<code>doubao-seed-2-0-pro-260215</code>）和豆包 Seed 2.1 Pro（<code>doubao-seed-2-1-pro-260628</code>）。任务按创建时保存的配置运行。后台可以分别设置预圈选的系统提示词与任务模板，模板可接收原片时长、段数上限和每段的时长范围。方舟原生接入下，预圈选走 Chat 接口，逐段分析走 Responses API。 <a href="https://docs.volcengine.com/docs/ark/chat-api?lang=en">火山方舟 Chat API</a> · <a href="https://docs.volcengine.com/docs/ark/create-model-responses-api?lang=zh">火山方舟 Responses API</a></p>
-<p>原片最长 5 分钟，单个选区通常为 2–20 秒。所选模型配置支持至少 30 秒生成时，圈选上限放到 30 秒。可选段数由规则决定，手工圈选也要遵守这些限制。</p>
+<p>预圈选只给出候选区间，确认后的逐段分析负责写清该段的镜头和动作。两步各自配置模型，也可用同一个支持视频输入的型号。</p>
 <details>
 <summary>
-候选区间怎样校正，20 秒上限的例子
+后台模型与提示词、选段范围和校验
 </summary>
+<p>初始化规则示例分别用豆包 Seed 2.0 Pro（<code>doubao-seed-2-0-pro-260215</code>）和豆包 Seed 2.1 Pro（<code>doubao-seed-2-1-pro-260628</code>）。后台可配置预圈选的系统提示词与任务模板，模板可接收原片时长、段数上限和每段的时长范围。任务按创建时保存的配置运行。方舟原生接入下，预圈选走 Chat 接口，逐段分析走 Responses API。 <a href="https://docs.volcengine.com/docs/ark/chat-api?lang=en">火山方舟 Chat API</a> · <a href="https://docs.volcengine.com/docs/ark/create-model-responses-api?lang=zh">火山方舟 Responses API</a></p>
+<p>项目对原片设 5 分钟上限，单个选区通常为 2–20 秒。所选模型配置支持至少 30 秒生成时，圈选上限放到 30 秒。可选段数由规则决定，手工圈选也遵守这些限制。</p>
 <p>后端按起点排序，将秒数换算成整数毫秒，并限制在原片范围内。与已选结果重叠的区间会跳过，过长的从起点截短，过短的优先向后补，遇片尾再尝试向前补。比如单段上限为 20 秒，模型建议选 12.4–35.7 秒，圈选草稿会写成 12,400–32,400 毫秒。草稿可编辑，再进入裁切。</p>
 </details>
 </section>
@@ -923,19 +942,48 @@ Seedance 请求字段和素材角色
 <li><strong>「使用生成片段自带声音」</strong>是默认选项。视频模型按换写后的台词、说话人和起止时间随画面生成声音。录音用于分析，实际提交给视频模型的素材是参考图。</li>
 <li><strong>「保留原视频同区间声音」</strong>在接入支持音频开关时关闭模型配音。合成时由 AI MediaKit 从原区间起点裁取原音轨，再把音轨合进新画面。 <a href="https://docs.volcengine.com/docs/intelligent-processing/mux-audio-video?lang=zh">AI MediaKit 音视频合成 API</a></li>
 </ul>
-<p>回填长度按新画面的实测时长计算。例如选中原片第 12–20 秒，新画面长 7 秒，就取原音轨第 12–19 秒，保持原声速度。如果新画面更长，可能取到原区间之外紧接的声音。取音最多到原片音轨末尾，再由合成接口按画面时长对齐。</p>
+<p>取音从原选区起点开始，按新画面的实测时长往后取。例如选中原片第 12–20 秒，新画面长 7 秒，就取原音轨第 12–19 秒，舍弃原区间最后一秒。新画面比选区长时，只要原片还有音轨，就会继续取选区之后的声音。这样通常可以保留原声的播放速度。</p>
+<p>取音最多到可用原声的实际结尾。如果取到的音频短于新画面，项目请求 AI MediaKit 以视频为基准对音频做变速对齐，参数为 <code>sync_mode=video</code> 和 <code>sync_method=speed</code>。 <a href="https://docs.volcengine.com/docs/intelligent-processing/mux-audio-video-guide?lang=zh">AI MediaKit 音视频合成指南</a></p>
 <p>原轨也会带回旧商品名、价格或操作说明。成片需要说新文案时，可选择生成声音。</p>
 </section>
 <section id="1134-时间线回填与合成" class="level5">
 <h5>1.1.3.4 时间线回填与合成</h5>
 <p>每个区间有自己的脚本和生成版本。单段需要重做时，其他已确认的片段可以继续使用。</p>
-<p>按原时间线回填时，系统记录源区间和各段在成片中的位置。原片第 12–20 秒换成 9 秒视频后，原片第 20 秒的画面和声音会从成片第 21 秒接上。系统裁出要保留的原片音画，把它们与新片段统一到成片规格后拼接。符合后台条件的任务也可直接顺序拼接选中的生成片段，只取这些片段的已有音画。 <a href="https://docs.volcengine.com/docs/intelligent-processing/transcode-video?lang=zh">AI MediaKit 转码 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/concat-video?lang=zh">AI MediaKit 视频拼接 API</a></p>
+<p>按原时间线回填时，系统分别记录源区间和成片落点。替换段用新画面的实际长度，接下来的保留段从原选区终点裁取音画。假设只把原片第 12–20 秒换成 9 秒画面，选择「保留原视频同区间声音」，且原片画面和音轨都至少有 22 秒。按源码推演，成片会这样接。</p>
+<div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr class="header">
+<th>成片时间</th>
+<th>画面来源</th>
+<th>声音来源</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–12 秒</td>
+<td>原片第 0–12 秒</td>
+<td>原轨第 0–12 秒</td>
+</tr>
+<tr class="even">
+<td>12–21 秒</td>
+<td>新生成的 9 秒画面</td>
+<td>原轨第 12–21 秒</td>
+</tr>
+<tr class="odd">
+<td>从第 21 秒起</td>
+<td>从原片第 20 秒接上</td>
+<td>从原轨第 20 秒接上</td>
+</tr>
+</tbody>
+</table></div>
+<p>拼接按顺序接入准备好的各段音画。因此原轨第 20–21 秒可能在成片第 20–21 秒和第 21–22 秒各播一次。接缝是否听得出重复，取决于那一秒里实际有什么声音。</p>
+<p>按原时间线回填时，保留段和新片段统一转码后再拼接。符合后台条件的任务也可直接顺序拼接选中的生成片段，使用这些片段的已有音画。 <a href="https://docs.volcengine.com/docs/intelligent-processing/transcode-video?lang=zh">AI MediaKit 转码 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/concat-video?lang=zh">AI MediaKit 视频拼接 API</a></p>
 <p>启用整片画质增强时，拼接完成后再调用 AI MediaKit，按整片设置的目标分辨率处理。 <a href="https://docs.volcengine.com/docs/intelligent-processing/enhance-video?lang=zh">AI MediaKit 画质增强 API</a></p>
 </section>
 </section>
 <section id="114-爆款复刻" class="level4"><span id="五短片逐镜复刻每个镜头独立换写和生成" class="legacy-anchor" aria-hidden="true"></span><span id="分镜换写和生成" class="legacy-anchor" aria-hidden="true"></span><span id="爆款复刻" class="legacy-anchor" aria-hidden="true"></span>
 <h4>1.1.4 爆款复刻</h4>
-<p>爆款复刻（1.0）把整条样片拆成分镜，逐镜生成、选版本，再顺序拼接。<code>main</code> 提供提示词复刻和原片参考复刻。<code>qa</code> 增加按镜头绑定替换对象的模式。</p>
+<p>爆款复刻（1.0）把整条样片拆成分镜，逐镜生成、选版本，再顺序拼接。<code>main</code> 提供提示词复刻和原片参考复刻。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -951,19 +999,14 @@ Seedance 请求字段和素材角色
 </thead>
 <tbody>
 <tr class="odd">
-<td>提示词复刻（<code>main</code>）</td>
+<td>提示词复刻</td>
 <td>单镜提示词、选用的商品图或人物图</td>
 <td>想沿用脚本和拍法，由模型按文字重拍。动作细节靠写词还原</td>
 </tr>
 <tr class="even">
-<td>原片参考复刻（<code>main</code>）</td>
+<td>原片参考复刻</td>
 <td>单镜提示词、替换图、裁出的静音样片片段</td>
 <td>需要参考原机位、动作轨迹、节奏或运镜。替换图负责新主体的外观</td>
-</tr>
-<tr class="odd">
-<td><a href="#44-动作与对象复刻">动作与对象复刻（QA）</a></td>
-<td>单镜提示词、当前镜头对应的对象替换图、裁出的静音样片片段</td>
-<td>想点名只换一个对象，或把原动作迁移到新人物和场景。支持<a href="#442-保留原声与时长对齐">保留原声</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -1127,7 +1170,12 @@ Seedance 请求字段和素材角色
 <p>两种模式都可用原声转写来定位发声动作和对白时点。台词、说话人和发声方式随换写后的提示词交给视频模型，由模型随画面生成声音。</p>
 <section id="1141-原片视频参考与生成时长" class="level5">
 <h5>1.1.4.1 原片、视频参考与生成时长</h5>
-<p>整条原片最多 90 秒、512 MB，还要满足理解模型的输入上限。原片参考复刻的原片至少 4 秒，每次生成只提交当前镜对应的片段。提示词复刻的出片时长按模型的生成范围限制。</p>
+<p>拉片读整条原片，视频参考按镜提交。分镜起止点决定原片取材范围，单镜生成时长另行指定。项目根据复刻模式、出片模型与画质给出可选规格。</p>
+<details>
+<summary>
+项目输入限制、模型时长与分镜余量
+</summary>
+<p>项目允许的整条原片最多 90 秒、512 MB，还要满足理解模型的输入上限。原片参考复刻要求原片至少 4 秒。提示词复刻的出片时长按模型的生成范围限制。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -1150,7 +1198,7 @@ Seedance 请求字段和素材角色
 <tr class="even">
 <td>Seedance 2.5 系列</td>
 <td>模型和项目配置均开放时，视频参考模式单段可到 30 秒</td>
-<td>4–30 秒，按模型配置。QA 指定对象编辑见<a href="#44-动作与对象复刻">动作与对象复刻</a></td>
+<td>4–30 秒，按模型配置</td>
 </tr>
 <tr class="odd">
 <td>万相 3.0，使用原片参考复刻</td>
@@ -1159,11 +1207,7 @@ Seedance 请求字段和素材角色
 </tr>
 </tbody>
 </table></div>
-<p>分镜起止点决定原片取材范围，生成时长单独指定。万相在提示词复刻模式下按视频模型配置取生成上限。项目根据所选模式、分镜模型及画质配置给出可选规格。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟 Seedance 视频生成 API</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a></p>
-<details>
-<summary>
-分镜时长的余量与对白时间换算
-</summary>
+<p>万相在提示词复刻模式下按视频模型配置取生成上限。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟 Seedance 视频生成 API</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a></p>
 <p>裁剪和编码按整帧取舍，上传后又按实际毫秒时长校验，刚好卡在边界的分镜可能多出或少掉一帧。能连续切完原片时，拉片规划会尽量在最短边界多留 0.5 秒、在最长边界少留 1 秒。拆不完时再按模型允许的范围规划。</p>
 <p>原片第 4 秒的对白落在从第 3 秒开始的分镜里，先换成该镜第 1 秒。若这段原片长 5 秒、选定生成 10 秒，写词要求再按比例把对白时点放到约第 2 秒，并按自然语速安排起止。</p>
 </details>
@@ -1171,6 +1215,7 @@ Seedance 请求字段和素材角色
 <section id="1142-分镜版本与成片拼接" class="level5">
 <h5>1.1.4.2 分镜版本与成片拼接</h5>
 <p>镜头可以单独重做。各镜共用参考图和主体描述，尽量保持外观一致。最后用 FFmpeg 按分镜顺序拼接选中的版本，整片可以长于单次生成的上限。编码规格兼容时直接复制码流，规格不同时统一尺寸、帧率和音轨再拼接。 <a href="https://ffmpeg.org/ffmpeg.html">FFmpeg 文档</a></p>
+<p>QA 的第三种模式见<a href="#44-动作与对象复刻">动作与对象复刻</a>。</p>
 </section>
 </section>
 <section id="115-爆款复刻-20" class="level4"><span id="整段提示词与实际参考" class="legacy-anchor" aria-hidden="true"></span><span id="从样片选帧并改图" class="legacy-anchor" aria-hidden="true"></span><span id="六短片整段复刻用画面和动作约束生成" class="legacy-anchor" aria-hidden="true"></span><span id="三种复刻的区别" class="legacy-anchor" aria-hidden="true"></span><span id="成片生成" class="legacy-anchor" aria-hidden="true"></span><span id="镜头编辑" class="legacy-anchor" aria-hidden="true"></span><span id="爆款复刻-2.0" class="legacy-anchor" aria-hidden="true"></span>
@@ -1434,11 +1479,11 @@ Seedance 请求字段和素材角色
 <tbody>
 <tr class="odd">
 <td>原片与片段范围</td>
-<td>原片最长 90 秒，还受理解模型限制，单文件上限 200 MB，已知帧率须在 24–60 FPS 范围内。起止点决定整条原片里要分析的区间、抽取哪些宫格帧、裁哪段做动作参考，以及成片目标时长</td>
+<td>起止点决定分析哪一段、从哪些范围抽宫格帧、裁哪段做动作参考，以及成片目标时长</td>
 </tr>
 <tr class="even">
 <td>替换图片</td>
-<td>至少一张，单张上限 10 MB。镜头编辑从中选一到三张给改图模型，张数还受改图模型能力限制。成片阶段使用全部已添加的替换图作为独立参考</td>
+<td>镜头编辑选其中一部分给改图模型，成片阶段使用全部已添加的替换图作为独立参考</td>
 </tr>
 <tr class="odd">
 <td>复刻方式和动作方式</td>
@@ -1446,7 +1491,7 @@ Seedance 请求字段和素材角色
 </tr>
 <tr class="even">
 <td>视频模型、画幅和输出分辨率</td>
-<td>画幅可选 9:16、16:9 或 1:1。模型和分辨率决定可选时长，启用动作复刻时还要校验能否提交该长度的参考视频</td>
+<td>模型和分辨率决定可选时长，启用动作复刻时还要校验能否提交该长度的参考视频</td>
 </tr>
 <tr class="odd">
 <td>保留原声与补充想法</td>
@@ -1454,7 +1499,13 @@ Seedance 请求字段和素材角色
 </tr>
 </tbody>
 </table></div>
+<details>
+<summary>
+项目输入规格与后台模型绑定
+</summary>
+<p>原片最长 90 秒、单文件最多 200 MB，还受理解模型能力限制。已知帧率须在 24–60 FPS 范围内。替换图片至少一张，单张最多 10 MB。镜头编辑选一到三张给改图模型，还受该模型张数上限约束。画幅可选 9:16、16:9 或 1:1。</p>
 <p>后台规则把模型分四处配置。「视频理解模型」负责时间码和原片事实，「提示词转写模型」把拉片和确认后的素材写成整段提示词，「镜头复刻生图模型」按格修改画面，视频模型读取确认后的参考出片。镜头编辑开启时可选图生图主模型和生图兜底模型。选到哪些型号取决于规则绑定的开发者账号与素材能力。</p>
+</details>
 </section>
 <section id="1152-拉片与抽帧" class="level5">
 <h5>1.1.5.2 拉片与抽帧</h5>
@@ -1635,7 +1686,13 @@ Seedance 请求字段和素材角色
 </table></div>
 <p>写词按出片请求的顺序给素材编号。宫格占 <code>@图片 1</code>，动作参考占 <code>@视频 1</code>。关闭镜头编辑后，<code>@图片 1</code> 就会指向第一张独立参考图。因此改过素材后，提示词中的编号也要更新。</p>
 <p>每次最多提交 9 张图和 1 段动作参考，宫格占其中 1 张图。宫格或动作视频里的轮廓与独立参考图有出入时，提示词要求按独立参考图确定商品的形状、比例和材质。</p>
-<p>生成时长按选区长度计算。例如选择 6.2 秒，模型时长校验按 7 秒，拉片和采样仍使用选区的毫秒时间码。开启动作复刻后，还要核验动作视频实际有多长。以万相 3.0 为例，单用镜头编辑时，账号配置可开放最长 30 秒的生成。开启动作复刻时，参考视频最多 15 秒，参考与生成合计还须在 30 秒内。重做以整个选区为单位。 <a href="https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh">火山方舟 Seedance 视频生成 API</a> · <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a></p>
+<p>生成时长按选区长度计算。例如选择 6.2 秒，模型时长校验按 7 秒，拉片和采样仍使用选区的毫秒时间码。开启动作复刻后，还要按所选模型核验动作参考的实际时长。需要重做时，以整个选区为单位。</p>
+<details>
+<summary>
+动作参考怎样影响万相 3.0 的时长
+</summary>
+<p>单用镜头编辑时，账号配置可开放最长 30 秒的生成。开启动作复刻时，参考视频最多 15 秒，参考与生成合计还须在 30 秒内。其他型号按各自的<a href="#1115-生成时长计价与画质">时长规格</a>校验。 <a href="https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide">万相 3.0 视频生成文档</a></p>
+</details>
 <p>直出按选定分辨率生成。增强输出先出 480p 视频，再调用 AI MediaKit 增强到目标分辨率。有可用生成稿时，增强失败只需重做增强。 <a href="https://docs.volcengine.com/docs/intelligent-processing/enhance-video?lang=zh">AI MediaKit 画质增强 API</a></p>
 <p><strong>模型声音</strong>是默认选项。视频模型按照提示词里的台词和发声时点随画面生成声音，服务端直接保存生成的音画。样片声音先用于转写和写词，出片时的参考素材仍是图片和选用的动作视频。</p>
 <p>启用<strong>保留原声</strong>时，支持音频开关的接入会关闭生成声音。样片有音轨时，桌面端用 FFmpeg 裁出选区的原音轨并合回成片，以生成画面的实际时长为准。比如选区是 6.2 秒、画面出片 7 秒，原声后补约 0.8 秒静音，画面仍是 7 秒。音频超出成片就截短，画面编码兼容时直接复制视频流。样片无音轨时走静音输出，历史静音配置也会剥除模型结果中意外带上的音轨。时长对齐后，具体开口时点仍取决于生成画面。 <a href="https://ffmpeg.org/ffmpeg-filters.html">FFmpeg 滤镜文档</a></p>
@@ -1677,7 +1734,7 @@ Seedance 请求字段和素材角色
 <td><a href="#114-爆款复刻">爆款复刻</a></td>
 <td>把整条样片拆成分镜，逐镜重做、选版本</td>
 <td>一个分镜</td>
-<td>原片可用来写词，也可按镜提供视频参考。<code>qa</code> 的指定对象替换还可把该镜作为待编辑片段。各镜选版本再拼接</td>
+<td>原片可用来写词，也可按镜提供视频参考。各镜选版本再拼接</td>
 </tr>
 <tr class="odd">
 <td><a href="#115-爆款复刻-20">爆款复刻 2.0</a></td>
@@ -2216,44 +2273,44 @@ Seedance 请求字段和素材角色
 </div></figure>
 <section id="1231-分镜与编排模型" class="level5">
 <h5>1.2.3.1 分镜与编排模型</h5>
-<p>后台「AI 剪辑规则」分别配置语音识别（ASR）、分镜和编排。分镜按有无可用口播走两条路径，两类分镜记录都可进入编排。</p>
+<p>分镜按有无可用口播走两条路径，结果都可以进入编排。这里的 ASR 指自动语音识别。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
+<col style="width: 50%" />
+<col style="width: 50%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th>阶段</th>
 <th>给模型什么，取回什么</th>
-<th>初始化规则示例</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>录音文件识别</td>
 <td>输入音频，得到句子及起止时间</td>
-<td>腾讯云录音文件识别，未指定时用通用版 <code>16k_zh</code></td>
 </tr>
 <tr class="even">
 <td>ASR 语义分镜</td>
 <td>输入带编号的转写，输出能独立成段的句子区间</td>
-<td>DeepSeek V4 Flash（<code>deepseek-v4-flash</code>）</td>
 </tr>
 <tr class="odd">
 <td>无声画面分析</td>
 <td>输入裁出的无口播区间，输出动作边界、片段时间和内容描述</td>
-<td>豆包 Seed 2.0 Pro（<code>doubao-seed-2-0-pro-260215</code>）</td>
 </tr>
 <tr class="even">
 <td>成片组合分析</td>
 <td>输入候选编号、描述、时长及成片要求，输出选片和排列方案</td>
-<td>DeepSeek V4 Flash（<code>deepseek-v4-flash</code>）</td>
 </tr>
 </tbody>
 </table></div>
-<p>语义分镜和成片组合在初始化示例中用同一个文本模型，各有自己的提示词和输出格式。启用「AI 分镜生成」时，还会单独调用视频模型，把新片段补进候选。</p>
+<p>语义分镜和成片组合各有自己的提示词和输出格式。启用「AI 分镜生成」时，还会单独调用视频模型，把新片段补进候选。</p>
+<details>
+<summary>
+后台配置与初始化模型
+</summary>
+<p>「AI 剪辑规则」分别配置语音识别、分镜和编排。录音文件识别用腾讯云，未指定引擎时取通用版 <code>16k_zh</code>。初始化示例用 DeepSeek V4 Flash（<code>deepseek-v4-flash</code>）做语义分镜和成片组合，用豆包 Seed 2.0 Pro（<code>doubao-seed-2-0-pro-260215</code>）做无声画面分析。</p>
+</details>
 </section>
 <section id="1232-口播与画面的切点" class="level5">
 <h5>1.2.3.2 口播与画面的切点</h5>
@@ -2300,7 +2357,7 @@ Seedance 请求字段和素材角色
 <summary>
 候选过多时怎样筛选，以及方案的校验和补写
 </summary>
-<p><strong>缩小候选集。</strong> 候选太多时，编排会按模型的 <a href="#24-供应商并发qpsrpm-和-tpm">TPM 上限</a>缩小候选集，仍保留可用的原片分镜和最低可编排时长。可用候选不足时会给出对应的失败原因。</p>
+<p>编排会估算完整提示词与预留回复要用的 Token。估算超过<a href="#24-供应商并发qpsrpm-和-tpm">渠道整分钟的 TPM 配额</a>时，程序会减少候选。缩减后仍须有原片分镜，候选总时长也须达到成片下限，否则本次编排失败。当前窗口余量暂时不足则延后提交。</p>
 <p><strong>校验方案。</strong> 两种确认模式下，模型都读取整理好的候选，返回结构化的编号、播放顺序、转场、画面裁剪和音量。程序按编号查回原片和素材的原始起止时间，检查引用是否有效、套内有无重复，以及不同方案的内容与顺序是否有区别。通过的方案可先保留，需修正的部分再交给模型补写。</p>
 </details>
 </section>
@@ -2749,7 +2806,7 @@ Seedance 请求字段和素材角色
 </section>
 <section id="24-供应商并发qpsrpm-和-tpm" class="level3">
 <h3>2.4 供应商并发、QPS、RPM 和 TPM</h3>
-<p>开发者模型配置可设额度共享范围。同一个开发者可以让整个 API Key 下的模型共享预算，也可以按该账号下的供应商模型及接口拆分。不同客户规则复用同一渠道时共享这份额度。新任务保存创建时选中的渠道和频控配置。</p>
+<p><strong>TPM 限制每分钟处理的 Token 总数。</strong> 本项目用最近 60 秒的滑动窗口计算渠道余量，额度暂时不足可以等旧预留记录过期再试。<strong>一条请求能装多少内容由模型规格决定。</strong> 超过模型的输入、输出或上下文限制时，要调整请求长度或换用支持相应长度的型号。 <a href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">火山方舟限流说明</a> · <a href="https://docs.volcengine.com/docs/ark/context-management?lang=zh">火山方舟上下文管理</a></p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -2781,14 +2838,21 @@ Seedance 请求字段和素材角色
 </tr>
 <tr class="even">
 <td>TPM</td>
-<td>最近 60 秒的 Token 预算</td>
-<td>按预估的输入和输出 Token 预留，长视频和大批候选会占更多预算</td>
+<td>最近 60 秒内整个渠道的 Token 总量</td>
+<td>提交前按预估的输入和输出 Token 预留</td>
 </tr>
 </tbody>
 </table></div>
-<p>Redis 用滑动窗口和原子写入统一检查多个进程的请求。所有适用窗口都有余量时，才为本次请求占额。</p>
-<p>写词和理解根据提示词长度、图片或视频项、视频时长和预留输出量估算 Token。AI 剪辑编排预估超出单次可用 TPM 时，先缩小候选范围，再检查剩余素材能否成片。计费使用调用返回的实际用量。</p>
-<p>普通视频任务在<strong>向供应商提交前</strong>预留渠道额度，已受理的任务按轮询间隔查。腾讯 ASR 对创建和查询各有 QPS 设置，AI MediaKit 裁切的创建和查询也走渠道限流。额度用完时，异步任务更新下次可执行时间并延后入队，实时写词可以返回频控状态。排查等待时间时，可按阶段查看任务是否已经拿到上游任务号。 <a href="https://cloud.tencent.com/document/product/1093/37823">腾讯云录音文件识别 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/query-task?lang=zh">AI MediaKit 异步任务查询 API</a></p>
+<p>配置了渠道 TPM 时，AI 剪辑准备编排请求会先把<strong>本次预估用量</strong>和<strong>整分钟的配额</strong>比较。连空窗口也容不下时，程序先减候选，再检查剩下的候选能否成片。实际提交前由 Redis 核对当前窗口的余量，余量不足时按限流器返回的等待时间安排重试。</p>
+<p>例如渠道每分钟配置 10 万 Token。请求预估需要 2 万，窗口只剩 1 万，就延后再试。请求预估需要 12 万，空窗口也只有 10 万，编排会先缩减候选。</p>
+<details>
+<summary>
+后台配额、用量估算和不同接口的限流
+</summary>
+<p>开发者模型配置决定应用侧的额度共享范围。可让同一个开发者账号下的模型共享预算，也可按该账号下的供应商模型和接入端点统计用量。复用同一渠道的客户共用额度。新任务保存所选渠道和频控配置。Redis 用滑动窗口和原子写入统一检查多个进程的请求，所有适用窗口都放行后才占额。提交后的请求还受供应商自己的限流规则约束。 <a href="https://docs.volcengine.com/docs/ark/traffic-burst-handling-best-practices?lang=zh">火山方舟限流说明</a></p>
+<p>写词和理解根据文本长度、媒体项、视频时长和预留输出估算 Token。长视频和大批候选会占更多预算，实际计费用调用返回的用量。</p>
+<p>普通视频任务向供应商提交前预留额度，已经受理的任务按轮询间隔查询。腾讯 ASR 对创建和查询各有 QPS 设置，AI MediaKit 裁切的创建和查询均走渠道限流。额度不足时，异步任务更新执行时间并延后入队，实时写词可以返回频控状态。排查等待时间时，可以先看该阶段是否已取得上游任务号。 <a href="https://cloud.tencent.com/document/product/1093/37823">腾讯云录音文件识别 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/query-task?lang=zh">AI MediaKit 异步任务查询 API</a></p>
+</details>
 </section>
 <section id="25-本机步骤心跳与租约" class="level3">
 <h3>2.5 本机步骤、心跳与租约</h3>

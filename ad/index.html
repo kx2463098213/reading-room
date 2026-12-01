@@ -176,7 +176,7 @@ body:has(.reader-tools.is-docked)::after{
 .toc a > span{flex:0 0 2ch;min-inline-size:2ch;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
 
 @media(min-width:920px){.read-progress{--progress-track-height:clamp(120px,32vh,245px);height:var(--progress-track-height);top:calc((100vh - var(--progress-track-height))/2);margin-top:0;width:8px}}
-</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#上章-从刷到广告到两笔订单"><span>01</span>上章 从刷到广告到两笔订单</a><a href="#我快滑到底时谁在替-app-找广告"><span>02</span>我快滑到底时，谁在替 App 找广告？</a><a href="#dsp-怎么挑中杯子又算出-35-元"><span>03</span>DSP 怎么挑中杯子，又算出 35 元？</a><a href="#出-45-元的买家为什么输了"><span>04</span>出 45 元的买家为什么输了？</a><a href="#小周付的广告费最后分给了谁"><span>05</span>小周付的广告费，最后分给了谁？</a><a href="#从点击到付款怎么知道这笔订单来自哪条广告"><span>06</span>从点击到付款，怎么知道这笔订单来自哪条广告？</a><a href="#阿宁加了企业微信几天后的团购怎么对回广告"><span>07</span>阿宁加了企业微信，几天后的团购怎么对回广告？</a><a href="#两笔订单怎么影响下一次投放"><span>08</span>两笔订单怎么影响下一次投放？</a><a href="#下章-广告链路的工程实现"><span>09</span>下章 广告链路的工程实现</a><a href="#版位规则和-openrtb"><span>10</span>版位规则和 OpenRTB</a><a href="#dsp-的排序和预算"><span>11</span>DSP 的排序和预算</a><a href="#收价和展示计费"><span>12</span>收价和展示计费</a><a href="#追踪参数和订单回传"><span>13</span>追踪参数和订单回传</a><a href="#企微回调和-crm"><span>14</span>企微回调和 CRM</a><a href="#人群更新和模型训练"><span>15</span>人群更新和模型训练</a><a href="#用两条链路做联调"><span>16</span>用两条链路做联调</a><a href="#其他接入方式和交易规则"><span>17</span>其他接入方式和交易规则</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="广告系统是怎么运转的从-100-毫秒竞价到一笔订单" class="level1">
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#上章-从刷到广告到两笔订单"><span>01</span>上章 从刷到广告到两笔订单</a><a href="#我快滑到底时谁在替-app-找广告"><span>02</span>我快滑到底时，谁在替 App 找广告？</a><a href="#dsp-怎么挑中杯子又算出-35-元"><span>03</span>DSP 怎么挑中杯子，又算出 35 元？</a><a href="#出-45-元的买家为什么输了"><span>04</span>出 45 元的买家为什么输了？</a><a href="#小周付的广告费最后分给了谁"><span>05</span>小周付的广告费，最后分给了谁？</a><a href="#从点击到付款怎么知道这笔订单来自哪条广告"><span>06</span>从点击到付款，怎么知道这笔订单来自哪条广告？</a><a href="#阿宁加了企业微信几天后的团购怎么对回广告"><span>07</span>阿宁加了企业微信，几天后的团购怎么对回广告？</a><a href="#两笔订单怎么影响下一次投放"><span>08</span>两笔订单怎么影响下一次投放？</a><a href="#下章-广告链路的工程实现"><span>09</span>下章 广告链路的工程实现</a><a href="#用两条链路做联调"><span>10</span>用两条链路做联调</a><a href="#版位规则和-openrtb"><span>11</span>版位规则和 OpenRTB</a><a href="#dsp-的排序和预算"><span>12</span>DSP 的排序和预算</a><a href="#收价和展示计费"><span>13</span>收价和展示计费</a><a href="#追踪参数和订单回传"><span>14</span>追踪参数和订单回传</a><a href="#企微回调和-crm"><span>15</span>企微回调和 CRM</a><a href="#人群更新和模型训练"><span>16</span>人群更新和模型训练</a><a href="#分模块做联调"><span>17</span>分模块做联调</a><a href="#其他接入方式和交易规则"><span>18</span>其他接入方式和交易规则</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="广告系统是怎么运转的从-100-毫秒竞价到一笔订单" class="level1">
 <h1>广告系统是怎么运转的？从 100 毫秒竞价到一笔订单</h1>
 <p>周一早上，我在地铁上看一篇徒步攻略。刚读到「记得带够水」，我又往下滑了一截。文章底部留了一块广告位，App 正在找这次该放的广告。</p>
 <p>小周开了家保温杯店。他定预算，店里的投手设置投放目标，准备图片和文案。这些用户看得到的内容叫<strong>广告素材</strong>。杯子若出现在我屏幕上，小周的广告账可能会多一笔展示费。假如我买了，他还想知道这笔订单能不能算到那次点击上。</p>
@@ -390,13 +390,13 @@ body:has(.reader-tools.is-docked)::after{
 <section id="钱付了为什么广告报表还是-0-单" class="level4"><span id="钱付了后台怎么还是-0-单" class="legacy-anchor" aria-hidden="true"></span>
 <h4>钱付了，为什么广告报表还是 0 单？</h4>
 <p>周二下午，小周打开投放报表，购买数还没动。工程师先确认电商侧的 <code>o5821</code> 确实已付款，<code>t52</code> 和 <code>c817</code> 的关联也还在。再往下看，商家往投放平台发送购买事件时，连接超时了。对方可能还没收到，也可能已经收到了，只是回执没有送回来。</p>
-<p>工程师用同一个事件 ID 和原来的付款时间重试。平台按约定的键去重，即使第一次已经收到了，同一笔购买也只记一次。</p>
+<p>周三，工程师查到平台周二没收到购买事件，就用同一个事件 ID 和原来的付款时间补发。这次上报成功了。用同一个事件 ID 重试，平台可以按约定识别重复的购买事件。</p>
 </section>
 <section id="平台收到付款记录后这笔订单算给谁" class="level4"><span id="认回了点击功劳给谁" class="legacy-anchor" aria-hidden="true"></span>
 <h4>平台收到付款记录后，这笔订单算给谁？</h4>
 <p>平台根据 <code>c817</code> 找到点击记录。用共同的编号把两条记录连起来，叫<strong>确定性匹配</strong>。接下来，平台按规则决定这笔购买能不能算到这条广告上，这一步叫<strong>归因</strong>。</p>
-<p>平台会检查回传权限、点击是否有效，还有付款有没有发生在<strong>归因窗口</strong>内。归因窗口是一次广告互动之后，仍可以把转化算给这次互动的时间范围。</p>
-<p>本例采用<strong>点击归因（Click-Through）</strong>，窗口是点击后七天。从周一 08:12 的点击到周二 12:20 的付款，实际间隔 28 小时 8 分钟，仍在窗口内，<code>o5821</code> 最终记给周一的杯子计划。平台另外约定的上报时限也要单独满足。 （<a href="https://tencentads.com/Faqlist/Detail/654">腾讯广告转化归因指引</a>）</p>
+<p>平台会检查数据来源有没有获得授权、点击是否有效，还有付款有没有发生在<strong>归因窗口</strong>内。归因窗口是一次广告互动之后，仍可以把转化算给这次互动的时间范围。 （<a href="https://tencentads.com/Faqlist/Detail/654">腾讯广告转化归因指引</a>）</p>
+<p>本例采用<strong>点击归因（Click-Through）</strong>，窗口是点击后七天。从周一 08:12 的点击到周二 12:20 的付款，间隔 28 小时 8 分钟，仍在窗口内。周三的上报也符合这次接入约定的时限，所以 <code>o5821</code> 最终算到杯子的零售计划。</p>
 <figure class="flow flow-graph"><div class="flow-canvas" tabindex="0" aria-label="可横向滚动的图表"><svg
  viewBox="0.00 0.00 795.04 742.04" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g class="graph" transform="scale(1 1) rotate(0) translate(11.52 730.52)">
@@ -561,8 +561,8 @@ body:has(.reader-tools.is-docked)::after{
 </g>
 </svg>
 </div></figure>
-<p>这笔购买后来回传成功，报表只记了一笔。查「已付款、没进报表」时，可以依次检查<strong>平台有没有接收、有没有归因、报表按哪一天统计</strong>。同一个订单，按广告互动日查可能显示在周一，按付款日查则在周二。</p>
-<p>投手对比成本时也要用相同口径。比如这条计划有一批展示花了 400 元，等这批流量的归因窗口结束后，认回 10 笔购买，实际买量 CPA 就是 <code>400 ÷ 10 = 40 元/笔</code>。这才可以跟前面同样按买量费用计算的目标 CPA 比。 （<a href="https://tencentads.com/Faqlist/Detail/687">腾讯广告报表时间口径</a>）</p>
+<p>店铺按付款时间查，这笔收款在<strong>周二</strong>。广告报表还要看它按哪一天汇总。以腾讯广告的报表指引为例，按<strong>广告请求</strong>口径，这笔转化计在请求广告的<strong>周一</strong>。按<strong>转化回传</strong>口径，则计在成功上报的<strong>周三</strong>。 （<a href="https://tencentads.com/Faqlist/Detail/687">腾讯广告报表指标口径切换使用指引</a>）</p>
+<p>投手复盘时，把同一批流量的支出和它带来的购买放在一起算。假设这批展示花了 400 元，等归因窗口结束、数据收齐后，共归因了 10 笔购买，实际买量 CPA 就是 <code>400 ÷ 10 = 40 元/笔</code>。前面的目标 CPA 也是按买量支出定的，两者可以直接比较。</p>
 <p><a href="#追踪参数和订单回传">查看入口接法、小程序参数和订单回传</a></p>
 </section>
 <section id="为什么国内电商前几年常说cid-投放" class="level4">
@@ -609,6 +609,30 @@ body:has(.reader-tools.is-docked)::after{
 </section>
 <section id="下章-广告链路的工程实现" class="level2">
 <h2>下章 广告链路的工程实现</h2>
+<section id="用两条链路做联调" class="level3"><span id="开发时用这两笔单怎么验收" class="legacy-anchor" aria-hidden="true"></span>
+<h3>用两条链路做联调</h3>
+<p>第一次读下章，可以先做这两道题。想继续查字段和实现，跟着题后的链接读就行。</p>
+<section id="赢标却没曝光" class="level4">
+<h4>赢标却没曝光</h4>
+<p>复测时，<code>r104</code> 里的杯子报价 <code>b35</code> 在交易平台赢了，却找不到对应的曝光记录。你会查哪三处记录？</p>
+<ol type="1">
+<li><strong>查媒体最后放了什么。</strong> 把 <code>r104</code> 和 <code>b35</code> 对回同一次 App 请求，查媒体最后选中并下发的素材。杯子赢了交易平台这一轮，媒体这次仍可能选另一条需要交付的广告。</li>
+<li><strong>查手机端有没有显示。</strong> 如果媒体下发了杯子，接着查素材有没有加载成功、版位有没有真的显示。比如素材已经加载，用户却在它出现前划走，这次就没有曝光。</li>
+<li><strong>查曝光有没有记下来。</strong> 如果手机端有展示记录，沿着同一个曝光事件编号查上报和接收，再确认这条曝光是否计入报表。</li>
+</ol>
+<p><a href="#怎么把询价-r104-和报价-b35-对上">查看如何对上询价和报价</a> · <a href="#收价和展示计费">查看展示记录和计费通知</a></p>
+</section>
+<section id="已付款却没归因" class="level4">
+<h4>已付款却没归因</h4>
+<p>另一次复测中，<code>o5821</code> 已付款，平台也确认接收了购买事件，联调结果仍是未归因。应该从哪里往下查？</p>
+<ol type="1">
+<li><strong>先查上报的是哪次点击。</strong> 从订单 <code>o5821</code> 查到追踪码 <code>t52</code>，再查到点击 <code>c817</code>。核对回传里的点击标识、购买事件和原付款时间。</li>
+<li><strong>再查归因条件。</strong> 确认平台能找到有效点击，广告账户有权使用该数据源，以及付款在归因窗口内、上报也在约定时限内。接收回执只能证明事件已经送达。</li>
+<li><strong>确认归因后再查报表。</strong> 按所选口径查日期。上章的腾讯例子里，按广告请求看周一，按转化回传看周三。</li>
+</ol>
+<p><a href="#追踪参数和订单回传">查看入口追踪和订单回传</a></p>
+</section>
+</section>
 <section id="版位规则和-openrtb" class="level3">
 <h3>版位规则和 OpenRTB</h3>
 <p>SSP 先读出文章底部版位的格式、渠道和当时生效的底价，交易平台再据此向 DSP 发出 <code>r104</code>。</p>
@@ -743,7 +767,7 @@ body:has(.reader-tools.is-docked)::after{
 <h4>o5821 回传超时后怎么补发</h4>
 <p>小周的服务通过订单接口确认 <code>o5821</code> 已付款后，在自己的数据库里用同一个事务更新订单状态、写入一条待发送的购买事件。后台任务再把这条事件发给平台。这样服务重启后也能找到待发送的记录。这叫<strong>事务发件箱（Transactional Outbox）</strong>。</p>
 <p>回传带上点击标识、事件类型、原付款时间、金额和币种，还要给这笔购买一个稳定的事件 ID。本例按「商户＋购买事件类型＋订单号」给 <code>o5821</code> 生成事件 ID。同一次点击可能对应两笔订单，两次购买各有自己的事件 ID。</p>
-<p>同一笔购买重试时，则沿用原 ID 和原付款时间。接收方按协议约定的去重键识别重复回传。本地已经记录付款、还没送到的可以补发，送到过的购买也能只记一次。发送端保存平台的接收回执，再用平台提供的查询或联调能力核对归因结果。报表里找不到订单时，就可以逐步分清是还没发、接收失败、发送后仍待确认，还是接收后未归因。 （<a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS 事务发件箱</a>、<a href="https://tencentads.com/Faqlist/Detail/662">腾讯广告转化数据联调</a>）</p>
+<p>同一笔购买重试时，沿用原事件 ID 和原付款时间。接收方按协议约定的键去重。发送端把待发送、明确失败、送达状态待确认和已接收分开记录。拿到平台的接收回执后，再做一次核对，查平台有没有把购买归到对应的广告。 （<a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS 事务发件箱</a>、<a href="https://tencentads.com/Faqlist/Detail/662">腾讯广告转化数据联调</a>）</p>
 </section>
 <section id="点过多条广告或丢了点击编号时怎么归因" class="level4">
 <h4>点过多条广告或丢了点击编号时怎么归因</h4>
@@ -766,13 +790,11 @@ body:has(.reader-tools.is-docked)::after{
 <h3>人群更新和模型训练</h3>
 <p>人群服务可以为每个受众保存最近一次浏览和付款的发生时间。晚到的付款事件按原发生时间处理，较旧的记录不会覆盖更新的付款。用最近付款时间判断是否还在三十天内，生成带版本的名单发给竞价节点。</p>
 <p>有购买结果的样本少。精排又要给待展示的候选广告估计购买概率。如果训练时只看被点击过的广告，模型学习和实际使用时面对的样本不同，就容易出现<strong>样本选择偏差</strong>。ESMM 论文提供了一种做法，在全部展示样本上联合学习点击和「点击后又购买」这两个结果。 （<a href="https://arxiv.org/abs/1804.07931">ESMM 转化率预测论文</a>）</p>
-<p>付款还可能晚到。周一只有点击，周二才知道我买了。训练可以等观察期结束再定标签，或者显式建模转化延迟。做样本时，输入只取竞价当时已经能看到的信息，之后的购买用来标记结果。</p>
+<p>购买结果还可能晚到。周二我已经付款，广告平台到周三才收到上报。这之前，训练侧看到的还是一条没有购买结果的点击。训练可以等观察期结束再定标签，或者用模型估计转化延迟。做样本时，输入只取竞价当时已经能看到的信息，之后的购买用来标记结果。</p>
 <p>上线后还可以检查<strong>概率校准</strong>。例如模型对一组实际展示预测约 2% 的点击率，观察成熟样本的点击率是不是也接近 2%。如果长期只有 1%，而点击后购买率和目标 CPA 都没变，按同一公式算出的估值是 20 元 CPM。前面的 40 元就估高了。 （<a href="https://arxiv.org/abs/2012.03245">延迟转化预测论文</a>、<a href="https://developers.google.com/machine-learning/guides/rules-of-ml#training-serving_skew">Google 训练与线上预测一致性指南</a>、<a href="https://scikit-learn.org/stable/modules/calibration.html">概率校准说明</a>）</p>
 </section>
-<section id="用两条链路做联调" class="level3"><span id="开发时用这两笔单怎么验收" class="legacy-anchor" aria-hidden="true"></span>
-<h3>用两条链路做联调</h3>
-<p>广告没出现，先沿着 <strong>App 请求 → 询价 <code>r104</code> 的机会 <code>1</code> → 报价 <code>b35</code> → 选放 → 展示</strong> 找到断点。比如有赢标记录、也下发了素材，接下来就查手机加载和展示。</p>
-<p>订单没进广告报表，沿着 <strong>订单 <code>o5821</code> → 商家追踪码 <code>t52</code> → 点击 <code>c817</code> → 回传和归因状态</strong> 查。如果平台已收，先找没归因的原因，或者报表是不是把订单记在另一天。</p>
+<section id="分模块做联调" class="level3">
+<h3>分模块做联调</h3>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />

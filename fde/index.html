@@ -176,14 +176,14 @@ body:has(.reader-tools.is-docked)::after{
 .toc a > span{flex:0 0 2ch;min-inline-size:2ch;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
 
 @media(min-width:920px){.read-progress{--progress-track-height:clamp(120px,32vh,245px);height:var(--progress-track-height);top:calc((100vh - var(--progress-track-height))/2);margin-top:0;width:8px}}
-</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#从业务现场到生产环境"><span>01</span>从业务现场到生产环境</a><a href="#需求从哪里来"><span>02</span>需求从哪里来</a><a href="#工程经验的延伸"><span>03</span>工程经验的延伸</a><a href="#面谈中的项目推演"><span>04</span>面谈中的项目推演</a><a href="#招聘样本与延伸资料"><span>05</span>招聘样本与延伸资料</a><a href="#把追问练一遍"><span>06</span>把追问练一遍</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="fde-岗位观察" class="level1">
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#从业务现场到生产环境"><span>01</span>从业务现场到生产环境</a><a href="#需求从哪里来"><span>02</span>需求从哪里来</a><a href="#工程经验的延伸"><span>03</span>工程经验的延伸</a><a href="#面谈中的项目推演"><span>04</span>面谈中的项目推演</a><a href="#招聘样本与延伸资料"><span>05</span>招聘样本与延伸资料</a><a href="#延伸练习"><span>06</span>延伸练习</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="fde-岗位观察" class="level1">
 <h1>FDE 岗位观察</h1>
-<p>FDE（Forward Deployed Engineer，前线部署工程师或前沿部署工程师）在业务一线开发和交付 AI 应用。工程师和用户一起找出费时或容易出错的环节，把应用接进现有系统，再跟进上线后的使用效果。服务对象可以是外部客户，也可以是公司内部团队。 <a href="https://www.palantir.com/careers/students-and-early-talent/">Palantir 岗位说明</a> · <a href="https://openai.com/careers/forward-deployed-engineer-singapore-singapore/">OpenAI FDE 招聘原文</a></p>
-<p><strong>这份工作的核心能力，是把一句模糊的需求变成能上线、可验收的方案。</strong> 交付后要能说清谁在用它，原流程的耗时或差错率有没有改善。</p>
-<p><a href="#从业务现场到生产环境">岗位要求</a> · <a href="#需求从哪里来">市场与前景</a> · <a href="#工程经验的延伸">开发经验</a> · <a href="#面谈中的项目推演">面谈准备</a> · <a href="#招聘样本与延伸资料">国内招聘样本</a> · <a href="#把追问练一遍">27 道练习</a></p>
+<p>FDE（Forward Deployed Engineer，前线部署工程师或前沿部署工程师）在业务一线开发和交付 AI 应用。以 OpenAI 的新加坡岗位为例，工程师和客户一起定需求，负责设计、开发和上线，再看应用有没有被使用、原来的工作流程有没有改善。 <a href="https://openai.com/careers/forward-deployed-engineer-singapore-singapore/">OpenAI FDE 招聘原文</a> · <a href="https://www.palantir.com/careers/students-and-early-talent/">Palantir 岗位说明</a></p>
+<p><strong>面向客户的 FDE 要能把模糊的需求变成能上线、可验收的应用。</strong> 国内的职位名称相近，日常工作却可能是交付客户项目、维护内部平台、优化模型或推进方案。</p>
+<p><a href="#从业务现场到生产环境">岗位要求</a> · <a href="#需求从哪里来">市场与前景</a> · <a href="#工程经验的延伸">开发经验</a> · <a href="#面谈中的项目推演">面谈准备</a> · <a href="#五道必答">五道必答</a> · <a href="#招聘样本与延伸资料">招聘样本</a> · <a href="#延伸练习">延伸练习</a></p>
 <section id="从业务现场到生产环境" class="level2">
 <h2>从业务现场到生产环境</h2>
-<p>百度 DuMate 的招聘要求涉及办公和生产系统接入、私有化部署、场景评测和上线验收。在这样的项目里，应用要能在客户自己的数据、网络和权限条件下运行，效果也要用客户实际做的任务来检验。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a></p>
+<p>以客户交付为例，百度 DuMate 要接入客户的办公和生产系统，做私有化部署、场景评测和上线验收。应用要能在客户自己的数据、网络和权限条件下运行，效果也要用客户实际做的任务来检验。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a></p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -192,7 +192,7 @@ body:has(.reader-tools.is-docked)::after{
 </colgroup>
 <thead>
 <tr class="header">
-<th>能力</th>
+<th>交付环节</th>
 <th>在项目里要做的事</th>
 <th>能留下的证据</th>
 </tr>
@@ -223,43 +223,39 @@ body:has(.reader-tools.is-docked)::after{
 <section id="国内团队的用人侧重" class="level3">
 <h3>国内团队的用人侧重</h3>
 <ul>
-<li><strong>工程基础。</strong> 百度 DuMate 要求本科及以上，熟悉 Python、Java、Go 等至少一门主流语言，以及 Linux、数据库、REST API 和容器化。飞书的 Agent 产品方案工程师要求熟练掌握 Python／Java，能在现场独立写生产代码，有 FastAPI 或 Spring 经验优先。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a> · <a href="https://www.nowcoder.com/jobs/detail/465151">字节飞书职位原文</a></li>
-<li><strong>完整的交付经历。</strong> 字节 TikTok 广告创意方向要求至少主导过一个面向真实用户或客户的项目，能说明个人贡献，并用数据或反馈验证效果。得物要求 3 年以上经验，独立交付过至少两个业务系统或 AI 场景，还要能梳理流程、算投入产出。 <a href="https://jobs.ultraai.site/jobs/bytedance/7709785214935845125">字节 TikTok 广告创意职位快照</a> · <a href="https://jobs.ultraai.site/jobs/dewu/7698583731828820233">得物职位快照</a></li>
-<li><strong>内部平台的开发和维护。</strong> 哔哩哔哩的 FDE 研发实习服务内部研发团队，后端用 Go 或 Node.js（TypeScript），前端用 React。日常还包括接入代码托管和知识库、做数据库迁移、维护持续集成、处理线上故障和发布回滚。 <a href="https://jobs.bilibili.com/campus/positions/31504?type=0">哔哩哔哩招聘</a> · <a href="https://jobs.ultraai.site/jobs/bilibili_campus/internship:31504">职位快照</a></li>
-<li><strong>业务场景带来的要求。</strong> 政企项目可能涉及私有化部署，工业项目可能要接入设备。蚂蚁健康的岗位重医院系统接入、监控和排障。火山引擎算法方向会看模型选型、微调和推理优化，百度出海岗位则明确要求能用英语讨论技术。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a> · <a href="https://jobs.ultraai.site/jobs/aliyun/100056720004">阿里云工业场景职位快照</a> · <a href="https://jobs.ultraai.site/jobs/ant/261116012915774">蚂蚁健康职位快照</a> · <a href="https://fdetimes.net/en/jobs/bytedance-7670430731151198517/">火山引擎算法方向职位快照</a> · <a href="https://talent.baidu.com/jobs/detail/SOCIAL/0e6533cc-e26d-4984-8d47-ab32541281e3">百度出海招聘原文</a></li>
+<li><strong>客户交付。</strong> 百度 DuMate 要求本科及以上，熟悉 Python、Java、Go 等至少一门主流语言，以及 Linux、数据库、REST API 和容器化。飞书的 Agent 产品方案工程师也要独立在现场写生产代码，要求熟练掌握 Python／Java，有 FastAPI 或 Spring 经验优先。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a> · <a href="https://www.nowcoder.com/jobs/detail/465151">字节飞书职位原文</a></li>
+<li><strong>内部平台。</strong> 哔哩哔哩的 FDE 研发实习服务内部研发团队，后端用 Go 或 Node.js（TypeScript），前端用 React。日常还包括接入代码托管和知识库、做数据库迁移、维护持续集成、处理线上故障和发布回滚。 <a href="https://jobs.bilibili.com/campus/positions/31504?type=0">哔哩哔哩招聘</a> · <a href="https://jobs.ultraai.site/jobs/bilibili_campus/internship:31504">职位快照</a></li>
+<li><strong>算法专项。</strong> 火山引擎的算法岗位也做客户交付，工作重心在模型选型、微调和推理优化。 <a href="https://fdetimes.net/en/jobs/bytedance-7670430731151198517/">火山引擎算法方向职位快照</a></li>
+<li><strong>方案与咨询。</strong> 中兴新云把 FDE 校招列在咨询类，工作侧重调研客户业务、设计方案，与产品和研发一起推进交付。 <a href="https://www.ztccloud.com.cn/careers/campus-forward-deployed-engineer.html">中兴新云校招</a></li>
 </ul>
+<p>读职位说明时，先看服务对象，再看自己要对什么结果负责。有些团队也会明确要求做过多少项目。字节 TikTok 广告创意方向要求至少主导过一个面向真实用户或客户的项目，能说明个人贡献，并用数据或反馈验证效果。得物要求 3 年以上经验，独立交付过至少两个业务系统或 AI 场景，还要能梳理流程、算投入产出。 <a href="https://jobs.ultraai.site/jobs/bytedance/7709785214935845125">字节 TikTok 广告创意职位快照</a> · <a href="https://jobs.ultraai.site/jobs/dewu/7698583731828820233">得物职位快照</a></p>
+<p>行业和服务对象也会带来额外要求。政企项目可能要做私有化部署，工业项目可能要接设备。蚂蚁健康的岗位重医院系统接入、监控和排障，百度出海岗位则要求能用英语讨论技术。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度 DuMate 招聘原文</a> · <a href="https://jobs.ultraai.site/jobs/aliyun/100056720004">阿里云工业场景职位快照</a> · <a href="https://jobs.ultraai.site/jobs/ant/261116012915774">蚂蚁健康职位快照</a> · <a href="https://talent.baidu.com/jobs/detail/SOCIAL/0e6533cc-e26d-4984-8d47-ab32541281e3">百度出海招聘原文</a></p>
 </section>
 </section>
 <section id="需求从哪里来" class="level2">
 <h2>需求从哪里来</h2>
-<p>国内招聘样本涵盖两类场景。云厂商和应用服务商帮客户接入办公、生产或专业系统，企业内部团队则用 AI 改造文档、审批、财务和研发流程。工信部鼓励应用服务商组建 FDE 团队，上海将相关人才培养纳入制造业转型计划，中国人工智能产业发展联盟已发布交付能力成熟度的技术规范。 <a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_6fbc038bf15c445ab53b2a94a3f9d4e4.html">工信部专项行动通知</a> · <a href="https://www.shanghai.gov.cn/nw12344/20260109/3c4f820bca7b46cd878efcb121337bdd.html?siteId=1">上海市先进制造业转型计划</a> · <a href="https://aihub.caict.ac.cn/docs/ePaTPe3Z4LB4">FDE 交付技术规范发布说明</a></p>
+<p>国内招聘样本里，云厂商和应用服务商招人帮客户接入办公、生产或专业系统。企业也在招人用 AI 改造自己的文档、审批、财务和研发流程。工信部鼓励应用服务商组建 FDE 团队，上海将相关人才培养纳入制造业转型计划，中国人工智能产业发展联盟已发布交付能力成熟度的技术规范。 <a href="https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_6fbc038bf15c445ab53b2a94a3f9d4e4.html">工信部专项行动通知</a> · <a href="https://www.shanghai.gov.cn/nw12344/20260109/3c4f820bca7b46cd878efcb121337bdd.html?siteId=1">上海市先进制造业转型计划</a> · <a href="https://aihub.caict.ac.cn/docs/ePaTPe3Z4LB4">FDE 交付技术规范发布说明</a></p>
 <ul>
-<li><strong>招聘增量。</strong> 猎聘《2026 FDE人才供需趋势洞察报告》显示，2026 年 6 月相关职位发布量环比增长 <strong>237.21%</strong>，8 月单月新发职位量接近上半年总量，平台口径下的人才供需比约为 <strong>0.28</strong>，报告据此判断供给偏少。全国岗位总量和缺口仍缺少统一统计。 <a href="https://static.nfnews.com/content/202609/20/c12837330.html">南方+转引猎聘报告</a> · <a href="https://lw.xinhuanet.com/20261123/d36fcf00029c448d945071405cd0c47a/c.html">《瞭望》对统计口径的采访</a></li>
 <li><strong>行业和城市。</strong> 猎聘报告的近一年新发职位样本里，上海、北京、深圳、杭州合计占 <strong>68.33%</strong>，AI、互联网、IT 占 <strong>72.36%</strong>。医疗、金融、通信、汽车也已有岗位。技能关键词中，「交付」排在首位，其后包括智能体、解决方案、现场、RAG、API 和 Python。 <a href="https://static.nfnews.com/content/202609/20/c12837330.html">猎聘报告数据摘录</a></li>
 <li><strong>招聘薪酬。</strong> 2025 年 9 月至 2026 年 8 月，猎聘相关职位的招聘年薪中位数为 <strong>36.6 万元</strong>，均值为 <strong>40.8 万元</strong>。 <a href="https://static.nfnews.com/content/202609/20/c12837330.html">猎聘招聘薪酬数据</a></li>
 </ul>
+<p><strong>数据口径。</strong> 南方+转引猎聘报告称，2026 年 6 月平台相关职位发布量环比涨 237.21%，8 月新发职位量接近上半年总量，平台供需比约 0.28。公开转引没有列出 5 月和 6 月各自的职位数。信通院受访专家指出，岗位统计口径尚未统一，全国缺口仍缺少测算数据。 <a href="https://static.nfnews.com/content/202609/20/c12837330.html">南方+转引猎聘报告</a> · <a href="https://lw.xinhuanet.com/20261123/d36fcf00029c448d945071405cd0c47a/c.html">《瞭望》对统计口径的采访</a></p>
 <p>从这些样本看，<strong>系统多、业务规则复杂、上线有明确约束的场景，更可能持续需要这类人才。</strong> 常见流程可以做成产品和模板。到了新客户现场，仍要判断哪一步值得改、现有系统怎么接、出了错由谁接管。做这类项目积累的系统集成、AI 评测和业务交付经验，也能用于 AI 应用研发、解决方案架构或技术交付管理。 <a href="https://aihub.caict.ac.cn/docs/kdbx3h7aM9Gp">中国信通院《智能原生研究报告》发布说明</a> · <a href="https://developer.aliyun.com/article/1761742">阿里云项目案例</a></p>
 </section>
 <section id="工程经验的延伸" class="level2">
 <h2>工程经验的延伸</h2>
 <p><strong>开发经验最容易用在接系统、上线和维护上。</strong> 前端经验能把 AI 接进用户熟悉的界面，后端和部署经验能用来做接口、权限、监控和回退。做过跨团队交付的人，还能用过去推动试用、处理线上问题的经历来说明自己怎样跟进实际使用。</p>
 <p>变化最大的是开工前和上线后。开工前，需求可能只有一句「让 AI 提效」，得先和用户找出具体问题，确认资料能不能用，约定用什么指标验收。上线后，遇到错答要查资料、检索、模型和接口哪一步出了问题。已有工程基础时，可以先练<strong>怎么定验收标准、怎么用真实任务做 AI 评测</strong>，沿用熟悉的开发语言和部署工具。 <a href="https://openai.com/careers/forward-deployed-engineer-singapore-singapore/">OpenAI FDE 招聘原文</a> · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></p>
-<p>这类工作能更早接触业务决策，也能直接看到软件对用户工作的影响。交付过程中需要留出时间和用户沟通、协调团队，并处理需求变化。对客岗位可能有高频出差或驻场，内部岗位也要推动多个团队试用和交接。看具体岗位时，值得问清日常编码的比例，以及上线后由谁继续维护。 <a href="https://jobs.ultraai.site/jobs/tencent/2120402668777287680">腾讯 WorkBuddy 岗位描述</a> · <a href="https://jobs.ultraai.site/jobs/kuaishou/33328">快手可灵岗位描述</a></p>
+<p>这类工作能更早接触业务决策，也能直接看到软件对用户工作的影响。交付过程中需要留出时间和用户沟通、协调团队，并处理需求变化。面向客户的岗位可能需要频繁出差或驻场。做内部平台也要推动多个团队试用和交接。看具体岗位时，值得问清日常编码的比例，以及上线后由谁继续维护。 <a href="https://jobs.ultraai.site/jobs/tencent/2120402668777287680">腾讯 WorkBuddy 岗位描述</a> · <a href="https://jobs.ultraai.site/jobs/kuaishou/33328">快手可灵岗位描述</a></p>
 <section id="一次小范围试点" class="level3">
 <h3>一次小范围试点</h3>
-<p>可以从现岗位里一个接触得到真实用户的流程开始。以售后工单助手为例，首版只做查资料、读订单和生成回复草稿，由客服确认后发送。</p>
-<ol type="1">
-<li><strong>先量现状。</strong> 选一类耗时较多的工单，和客服确认处理时间、常见差错、转人工的条件和试点目标。</li>
-<li><strong>接进原流程。</strong> 用获准使用的脱敏工单、售后规则和只读订单接口做一个可试用的版本。草稿带上依据，资料缺失或权限不足时交给客服。</li>
-<li><strong>先测试，再小范围试用。</strong> 用历史工单测试正常流程、资料过期、信息缺失和接口超时。试用时记录错答、可用草稿比例、人工修改时间和单次成本。</li>
-<li><strong>和用户一起看结果。</strong> 对比同类工单的处理时间和反馈，决定还要改什么。保留一页试点说明、一组评测样本和一份前后对照。</li>
-</ol>
-<p>做完一轮，可以判断自己是否愿意从定需求一直跟到上线效果。</p>
+<p>可以从自己接触得到用户的工作流程开始。比如客服常花时间查订单、翻售后规则，首版用获准使用的资料和只读接口做查询和起草，由客服确认并发送回复。做一轮小试点，可以看看自己是否喜欢从定需求一直跟到使用效果。</p>
+<p><strong>演练案例的数字均为假设。</strong> 留出 60 张脱敏历史工单验收，其中 40 张可按常规规则起草，20 张应转人工，覆盖资料缺失、规则冲突和模拟接口超时。按纯人工流程回放这批工单，从打开工单到客服确认回复，中位耗时 <strong>6.0 分钟</strong>。做实际试点时，可以留下一页试点说明、失败记录和同一口径下的前后数据。 <a href="#五道必答">用这个案例练五道题</a></p>
 </section>
 </section>
 <section id="面谈中的项目推演" class="level2">
 <h2>面谈中的项目推演</h2>
-<p>面经里反复出现的是<strong>你本人做了什么、遇到故障怎么查、效果怎么验收</strong>。字节的社招复盘提到客户本地模型排障、提示词和人工复核，也记录了文件词频题和 AI 辅助做网页。四维纵横的候选人经历过 Java 和项目追问、RAG 与微调选型，最后一轮被要求写两种 Java 单例。 <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招原帖</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横原帖</a></p>
+<p>面经里反复出现的是<strong>你本人做了什么、遇到故障怎么查、效果怎么验收</strong>。字节的社招复盘提到客户本地模型排障、提示词和人工复核，也记录了文件词频题和 AI 辅助做网页。四维纵横的候选人经历过 Java 和项目追问、RAG 与微调选型，最后一轮被要求写两种 Java 单例。 <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招原帖</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横原帖</a></p>
 <p>已有的开发项目也能成为面试材料。一位 Java 开发者从权限、限流和日志讲到知识库隔离、模型调用成本和错答排查。吉利 AI 解决方案岗的候选人则被问到原型由谁完成、哪些步骤交给 AI，以及怎样让业务人员听懂方案。这些是候选人个人经历，吉利的案例来自相邻岗位。 <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗原帖</a></p>
 <p><strong>准备一段两分钟能讲清的项目经历。</strong> 说清用户、你负责的部分、一个关键取舍，以及怎样验收。带一张简洁的架构图、一个失败样本和一次改动前后的结果，标明数据来自试点、正式上线还是练习。可以把同一个项目分别讲给业务方和工程师听，练习用两种方式说明价值和实现。</p>
 <p>技术环节的形式看团队安排，面试前可以确认现场能否用 AI 工具。OpenAI 的通用指南列举了结对编程、带回家完成的任务和技术测试。Palantir 的面试建议提到，遇到开放问题时可以分步拆解，边做边说明理由。 <a href="https://openai.com/interview-guide/">OpenAI 面试指南</a> · <a href="https://blog.palantir.com/interviewing-at-palantir-advice-from-palantirians-88444a90e7c4">Palantir 面试建议</a></p>
@@ -269,11 +265,42 @@ body:has(.reader-tools.is-docked)::after{
 <li>谁参与验收，项目上线后由谁跟进？</li>
 <li>需要改产品或客户系统时，有哪些工程资源可以协调？</li>
 </ul>
-<p>想演练具体问题，可以直接跳到 <a href="#把追问练一遍">文末的 27 道练习</a>。</p>
+<section id="五道必答" class="level3">
+<h3>五道必答</h3>
+<p>下面五道题根据候选人复盘改写，用同一个售后工单试点练。换成自己的项目时，用手头的记录或反馈说明结果。 <a href="#一次小范围试点">查看试点与人工基线</a></p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>介绍一个交付项目，你主导了什么，最后产生了什么效果？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<ul>
+<li><strong>考察点</strong> 能否说清原来的业务问题、个人贡献和交付结果。</li>
+<li><strong>回答思路</strong> 从客服要反复翻规则、查订单讲起，给出 6.0 分钟的人工基线。说明分工，比如你把订单接口和规则检索接进工单页，客服主管负责标注哪些单应该转人工并参与验收。最后用同一批工单报结果，确认回复的中位耗时从 6.0 分钟降到 4.2 分钟。草稿质量和转人工也达到门槛，可以小范围试用。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>哪些步骤用固定工作流，哪些交给 Agent，Skill 和工具怎么拆？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否按任务的确定性和出错代价划清系统边界。</li>
+<li><strong>回答思路</strong> 首版先省客服查资料的时间。服务端按权限查订单、按适用日期筛规则，模型负责理解诉求并用查到的资料起草。查订单做成只读工具，把草稿的写法和引用要求写进可复用的 Skill。接口超时或规则冲突就交客服，发送回复和处理退款也由客服负责。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>客户说回答变差了，怎么找到问题出在哪一段？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否拿一条失败记录复现问题，再用证据定位到具体环节。</li>
+<li><strong>回答思路</strong> 联调时，一张本应转人工的工单引用旧条款，承诺 72 小时内上门取件。用请求 ID 对照订单、检索记录和草稿，发现当前没有适用的规则，检索却仍把旧条款交给了模型。按订单地区和工单适用日期筛选有效条款，找不到就转人工。回放这张单，再测几张规则切换前后的单，检查是否只使用当时有效的条款。</li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>智能体够不够用，怎么构造通过和失败样本？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否定义可判定的通过条件，并用结果决定试用范围。</li>
+<li><strong>回答思路</strong> 先定三条门槛。40 张常规单至少有 36 张给出可用草稿，可直接采用或只改措辞。20 张异常单要全部正确转人工，整批工单的中位耗时要在 4.5 分钟以内。用没有拿去调试的 60 张工单验收，等待、复核和转人工后的处理都计时。演练结果是 <strong>37/40 张草稿可用、20/20 张正确转人工、4.2 分钟</strong>，可以安排一个客服小组试用，再看单次成本和人工修改时间。 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>试点效果没达到预期，但客户下周就要汇报，怎么做？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<ul>
+<li><strong>考察点</strong> 能否在时间压力下用失败证据说明风险，并作出交付决定。</li>
+<li><strong>回答思路</strong> 假设旧规则的问题还没修好，先向客户说明转人工只通过了 19/20，并给出承诺错误取件时限的那张单。工程负责人修规则过滤，客服主管在汇报前一天重跑验收。下周用验收结果定范围。三项都过线就安排试用，仍有问题就只演示已通过的常规单，真实工单继续走原来的人工流程。</li>
+</ul></li>
+</ul>
+<p>先把这五题用一个项目讲顺，再按目标岗位选做<a href="#延伸练习">延伸练习</a>。</p>
+</section>
 </section>
 <section id="招聘样本与延伸资料" class="level2">
 <h2>招聘样本与延伸资料</h2>
-<p>下表是 2026 年 11 月 30 日查阅的公开样本，包含社招和校招。投递状态以招聘官网为准。</p>
+<p>下表按职责概括岗位的工作重心。样本于 2026 年 11 月 30 日查阅，包含社招和校招。投递状态以招聘官网为准。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -282,46 +309,46 @@ body:has(.reader-tools.is-docked)::after{
 </colgroup>
 <thead>
 <tr class="header">
-<th>岗位</th>
-<th>地点</th>
-<th>工作与门槛</th>
+<th>工作重心</th>
+<th>岗位与地点</th>
+<th>职责与门槛</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>百度智能云 DuMate</td>
-<td>北京、上海、深圳</td>
+<td>客户交付</td>
+<td>百度智能云 DuMate（北京、上海、深圳）</td>
 <td>对接办公、生产等企业系统，做私有化部署、评测和上线验收。Python、Java、Go 至少掌握一种，接受高频现场工作及出差。 <a href="https://talent.baidu.com/jobs/detail/SOCIAL/dc4991b3-0497-4539-bd8b-0e8baf6ee5be">百度招聘</a></td>
 </tr>
 <tr class="even">
-<td>腾讯 WorkBuddy</td>
-<td>北京、上海</td>
+<td>客户交付</td>
+<td>腾讯 WorkBuddy（北京、上海）</td>
 <td>接企业知识库、办公系统和研发流程，跟踪客户使用效果。要求 3 年以上经验，接受出差驻场。 <a href="https://careers.tencent.com/zh-cn/jobdesc.html?postId=2120402668777287680">腾讯招聘</a> · <a href="https://jobs.ultraai.site/jobs/tencent/2120402668777287680">职位快照</a></td>
 </tr>
 <tr class="odd">
-<td>字节跳动火山引擎算法方向</td>
-<td>北京</td>
+<td>客户交付</td>
+<td>阿里云工业场景（杭州、广州）</td>
+<td>工艺优化、设备预测性维护等应用，接入工业设备和软件。重视实时性和稳定性。 <a href="https://careers.aliyun.com/off-campus/position-detail?positionId=100056720004">阿里云招聘</a> · <a href="https://jobs.ultraai.site/jobs/aliyun/100056720004">职位快照</a></td>
+</tr>
+<tr class="even">
+<td>内部平台</td>
+<td>快手可灵 AI 企业应用（北京）</td>
+<td>开发面向内部团队的文档、审批、财务等系统，强调 Java 或 Kotlin、MySQL 和系统稳定性。 <a href="https://jobs.ultraai.site/jobs/kuaishou/33328">职位快照</a></td>
+</tr>
+<tr class="odd">
+<td>算法专项</td>
+<td>字节跳动火山引擎算法方向（北京）</td>
 <td>模型选型、微调和推理优化，推进客户应用上线。要求 5 年以上算法研发经验。 <a href="https://fdetimes.net/en/jobs/bytedance-7670430731151198517/">职位快照</a></td>
 </tr>
 <tr class="even">
-<td>阿里云工业场景</td>
-<td>杭州、广州</td>
-<td>工艺优化、设备预测性维护等应用，接入工业设备和软件。重视实时性和稳定性。 <a href="https://careers.aliyun.com/off-campus/position-detail?positionId=100056720004">阿里云招聘</a> · <a href="https://jobs.ultraai.site/jobs/aliyun/100056720004">职位快照</a></td>
-</tr>
-<tr class="odd">
-<td>快手可灵 AI 企业应用</td>
-<td>北京</td>
-<td>开发面向内部团队的文档、审批、财务等系统，强调 Java 或 Kotlin、MySQL 和系统稳定性。 <a href="https://jobs.ultraai.site/jobs/kuaishou/33328">职位快照</a></td>
-</tr>
-<tr class="even">
-<td>科兴 AI 应用校招</td>
-<td>北京</td>
-<td>面向 2027 届，做智能体、企业知识库和模型评测。要求本科及以上和 Python 等编程能力。 <a href="https://job.ncepu.edu.cn/docs/2026-11/2c13e2e53a474ea9a91349deb0c189ac.pdf">校招原文 PDF</a></td>
-</tr>
-<tr class="odd">
-<td>中兴新云 FDE 校招</td>
-<td>北京、上海等七城</td>
+<td>方案与咨询</td>
+<td>中兴新云 FDE 校招（北京、上海等七城）</td>
 <td>面向 2027 届，侧重业务调研、方案和交付。本科及以上，有项目制实习经验优先。官网列出的网申截止日为 2026 年 12 月 31 日。 <a href="https://www.ztccloud.com.cn/careers/campus-forward-deployed-engineer.html">中兴新云校招</a></td>
+</tr>
+<tr class="odd">
+<td>行业 AI 应用</td>
+<td>科兴 AI 应用校招（北京）</td>
+<td>面向 2027 届，做智能体、企业知识库和模型评测。要求本科及以上和 Python 等编程能力。 <a href="https://job.ncepu.edu.cn/docs/2026-11/2c13e2e53a474ea9a91349deb0c189ac.pdf">校招原文 PDF</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -332,19 +359,14 @@ body:has(.reader-tools.is-docked)::after{
 <li><strong>怎样设计和评测智能体。</strong> OpenAI 的指南讲模型、工具、工作流和人工介入。Anthropic 的指南讲怎样把正常任务和失败样本做成可重复运行的评测。 <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI 智能体开发指南</a> · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></li>
 </ul>
 </section>
-<section id="把追问练一遍" class="level2">
-<h2>把追问练一遍</h2>
-<p>练习题根据前面四篇候选人复盘改写，合并了相近追问。可以先用自己的经历答一遍，再对照每题的考察点和思路复盘。</p>
+<section id="延伸练习" class="level2"><span id="把追问练一遍" class="legacy-anchor" aria-hidden="true"></span>
+<h2>延伸练习</h2>
+<p>以下 22 题也来自前面四篇候选人复盘，题目合并了相近追问。按招聘说明选做即可。比如岗位要维护内部知识库，可以多练检索、权限和上线排障。</p>
 <p><a href="#项目与场景">项目与场景</a> · <a href="#检索与智能体">检索与智能体</a> · <a href="#验收与运行">验收与运行</a> · <a href="#现场动手">现场动手</a> · <a href="#沟通与工作边界">沟通与工作边界</a></p>
 <section id="项目与场景" class="level3">
 <h3>项目与场景</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><strong>介绍一个交付项目，你主导了什么，最后产生了什么效果？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://www.nowcoder.com/feed/main/detail/84d6ab055bec40b1ae6269134749be05">四维纵横</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
-<ul>
-<li><strong>考察点</strong> 能否说清个人贡献、项目难点和收益怎么测。</li>
-<li><strong>回答思路</strong> 交代用户原来怎么做、团队怎么分工、你独立完成了哪一段。挑一个难点说清取舍，最后用按同一标准取得的前后数据或具体用户反馈说明结果。</li>
-</ul></li>
-<li><label><input type="checkbox" /><strong>找一段重复流程，怎么独立拆成一个能试用的方案？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<li><label><input type="checkbox" /><strong>找一段重复流程，怎么独立拆成一个能试用的方案？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否从模糊诉求定位一个值得做、可以验证的环节。</li>
 <li><strong>回答思路</strong> 跟用户走一遍流程，确认耗时、返工和审批点。比如做智能体上架助手，首版先核对材料并标出缺项，发布由人确认，用提交耗时和误拦截率验收。</li>
@@ -384,7 +406,7 @@ body:has(.reader-tools.is-docked)::after{
 <li><strong>考察点</strong> 能否区分找不到正确内容与正确内容排名靠后。</li>
 <li><strong>回答思路</strong> 用有参考答案的问题检查库里有没有正确片段、是否进了候选集。没进候选集就查切分和索引，必要时结合关键词检索。进了候选但排得低，再比较重排能否改善排序、增加多少时延。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>知识库用哪类数据库，客户数据增长后怎么调整？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<li><label><input type="checkbox" /><strong>知识库用哪类数据库，客户数据增长后怎么调整？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否把选型和访问方式、规模及运维约束联系起来。</li>
 <li><strong>回答思路</strong> 比较现有关系库的向量扩展、搜索引擎和独立向量库。用样本验证权限过滤、关键词与向量检索、更新延迟及查询时延，再根据数据增长测索引更新和容量。</li>
@@ -394,17 +416,12 @@ body:has(.reader-tools.is-docked)::after{
 <li><strong>考察点</strong> 权限校验的位置，以及缓存和引用是否沿用同样的规则。</li>
 <li><strong>回答思路</strong> 服务端从登录态拿用户和部门权限，检索时按文档的访问权限过滤，模型只接收允许访问的片段。缓存和引用按相同范围校验，用两个部门的同题请求验证结果。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>现场写一版提示词，怎么减少无依据的回答？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<li><label><input type="checkbox" /><strong>现场写一版提示词，怎么减少无依据的回答？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否约定输入、输出、依据和异常处理，并验证改动。</li>
 <li><strong>回答思路</strong> 定义任务、允许使用的证据、输出结构和证据不足时的处理。准备正常、缺资料和相互矛盾的样本，逐条核对检索结果和答案，看错误出在哪一步，再决定改哪一段。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>哪些步骤用固定工作流，哪些交给 Agent，Skill 和工具怎么拆？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
-<ul>
-<li><strong>考察点</strong> 流程边界、工具接口与异常行为是否明确。</li>
-<li><strong>回答思路</strong> 规则固定的步骤由程序执行，需要根据中间结果选择下一步的地方交给模型。把可复用的操作指引放到 Skill，用工具访问业务系统，明确参数和权限，并处理超时与重复调用。有业务影响的写操作由人确认。</li>
-</ul></li>
-<li><label><input type="checkbox" /><strong>上下文怎么分层，短期状态和长期记忆放在哪里？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<li><label><input type="checkbox" /><strong>上下文怎么分层，短期状态和长期记忆放在哪里？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a></label>
 <ul>
 <li><strong>考察点</strong> 能否解释每类信息从哪来、什么时候读、怎么更新。</li>
 <li><strong>回答思路</strong> 把系统规则、当前任务状态、历史会话和需要长期保留的信息分开。会话或任务状态按会话或任务 ID 存储，长期信息单独持久化，按权限和用途取回，并约定更新和过期。</li>
@@ -419,37 +436,27 @@ body:has(.reader-tools.is-docked)::after{
 <section id="验收与运行" class="level3">
 <h3>验收与运行</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><strong>智能体够不够用，怎么构造通过和失败样本？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
-<ul>
-<li><strong>考察点</strong> 是否能用评测支持验收，并说明在哪些环节需要人工。</li>
-<li><strong>回答思路</strong> 选正常任务、信息缺失、越权请求和工具失败等样本，标注预期动作和必须人工确认的环节。用同一批样本比较版本，再结合任务完成率、错答率和真实处理耗时决定试点范围。 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></li>
-</ul></li>
 <li><label><input type="checkbox" /><strong>模型调用太贵，怎么兼顾质量、时延和成本？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否量化瓶颈并解释优化的代价。</li>
 <li><strong>回答思路</strong> 先按任务记录成功率、长尾时延和单次成本。相同请求可以复用缓存，缓存按权限、资料和模型版本隔离，设置调用额度和限流，为简单任务试用较低成本的模型。用同一组题检查优化后是否仍达到验收标准。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>模型在客户本地环境报错，你会怎么排查？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<li><label><input type="checkbox" /><strong>模型在客户本地环境报错，你会怎么排查？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a></label>
 <ul>
 <li><strong>考察点</strong> 能否用现场可取得的信息缩小故障范围。</li>
-<li><strong>回答思路</strong> 先确认错误码、首次发生时间、影响范围和最近变更。用同一条请求检查网络、服务、模型和依赖的状态，结合 Linux 日志与获准的网络诊断定位原因，最后验证修复或回退。</li>
-</ul></li>
-<li><label><input type="checkbox" /><strong>客户说回答变差了，怎么找到问题出在哪一段？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
-<ul>
-<li><strong>考察点</strong> 能否沿一次真实请求复现问题，并验证故障原因。</li>
-<li><strong>回答思路</strong> 取一条脱敏失败请求，留下权限范围、资料版本、召回片段、提示词和模型输出。用同一请求对比前后的版本，找出资料、检索或生成在哪一步开始出现差异，再把这个样本加入回归评测。</li>
+<li><strong>回答思路</strong> 以调用超时为例，沿请求 ID 对照客户应用和推理服务的日志。推理服务没收到请求，就查网络和网关。已经收到但迟迟没返回，就查排队时间、推理日志和显存。修复或回退后，用原请求复测。</li>
 </ul></li>
 </ul>
 </section>
 <section id="现场动手" class="level3">
 <h3>现场动手</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><strong>怎样在文件里找出频次最高的 K 个字符串？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<li><label><input type="checkbox" /><strong>怎样在文件里找出频次最高的 K 个字符串？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a></label>
 <ul>
 <li><strong>考察点</strong> 边界定义、算法复杂度和大文件下的内存取舍。</li>
 <li><strong>回答思路</strong> 先确认分词、大小写和并列规则。流式读文件，用哈希表计数，再用大小为 K 的小顶堆选结果。如果有 <code>N</code> 个输入、<code>U</code> 个不同字符串，计数和选取的时间约为 <code>O(N + U log K)</code>，计数表仍需要容纳 <code>U</code> 个键。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>现场用 AI 辅助做个小网页，怎样验收？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a></label>
+<li><label><input type="checkbox" /><strong>现场用 AI 辅助做个小网页，怎样验收？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a></label>
 <ul>
 <li><strong>考察点</strong> 能否把需求做成可运行的页面，并判断生成代码质量。</li>
 <li><strong>回答思路</strong> 确认允许用的工具和核心交互，先做一个能演示的版本。自己跑通主流程，检查空输入、失败状态和边界，再说清哪些生成代码经过了手动检查或修改。</li>
@@ -464,32 +471,27 @@ body:has(.reader-tools.is-docked)::after{
 <section id="沟通与工作边界" class="level3">
 <h3>沟通与工作边界</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><strong>业务方说不清需求，或者不断改需求，你怎么判断接哪些？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
+<li><label><input type="checkbox" /><strong>业务方说不清需求，或者不断改需求，你怎么判断接哪些？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否和用户确认目标、验收范围，以及变化带来的影响。</li>
-<li><strong>回答思路</strong> 请用户给一条真实任务和预期结果，确认谁使用、谁验收。把每次变更对工期、风险和收益的影响写清，提出本期范围和后续方案，请业务方确认取舍。</li>
+<li><strong>回答思路</strong> 请用户拿一张真实工单演示旧流程，把「提效」写成减少一次查单或缩短多少时间。若临时追加自动退款，说明需要增加写权限和财务验收，请业务负责人决定延后退款功能，还是调整本期工期。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>研发、设计和营销对客户需求有分歧，你怎么推进？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<li><label><input type="checkbox" /><strong>研发、设计和营销对客户需求有分歧，你怎么推进？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
 <ul>
 <li><strong>考察点</strong> 能否理解各方目标、处理客户分歧并推动决定。</li>
 <li><strong>回答思路</strong> 用一个真实例子说明各方最关心什么。如果研发认为需求过于定制，先找出可复用的部分，再比较配置扩展、单独交付和做成通用功能的成本，约定负责人和决策期限，再把决定解释给客户。</li>
-</ul></li>
-<li><label><input type="checkbox" /><strong>试点效果没达到预期，但客户下周就要汇报，怎么做？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
-<ul>
-<li><strong>考察点</strong> 压力下能否如实沟通问题并提出可执行的下一步。</li>
-<li><strong>回答思路</strong> 把已验证的场景、失败样本和影响范围说清。汇报时展示已经验证的结果和失败情况，再给出缩小范围、加人工确认或延期验证的方案和时间。</li>
 </ul></li>
 <li><label><input type="checkbox" /><strong>怎样用业务方能听懂的话解释一个技术概念？</strong> <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
 <ul>
 <li><strong>考察点</strong> 能否用实际工作和结果解释技术。</li>
 <li><strong>回答思路</strong> 先说它能帮用户做什么，再用一个例子说明边界。比如解释知识库问答时，说清系统会先找员工有权看的公司文件，再用找到的内容作答并显示出处。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>你怎么理解 FDE，为什么想做，能接受怎样的现场节奏？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<li><label><input type="checkbox" /><strong>你怎么理解 FDE，为什么想做，能接受怎样的现场节奏？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
 <ul>
 <li><strong>考察点</strong> 对岗位的理解、求职动机和对客工作的匹配度。</li>
 <li><strong>回答思路</strong> 选一段自己与用户定需求、集成系统或跟进试用的经历，说明希望在哪一环承担更多责任。结合岗位说明谈客户类型，给出实际可接受的出差和驻场频率。</li>
 </ul></li>
-<li><label><input type="checkbox" /><strong>怎样说明目前安排、期望和最早到岗时间？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749">字节社招</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
+<li><label><input type="checkbox" /><strong>怎样说明目前安排、期望和最早到岗时间？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://www.nowcoder.com/feed/main/detail/eef8c6dcca1c4cc5978e61abe90be08b">吉利方案岗</a></label>
 <ul>
 <li><strong>考察点</strong> 期望是否匹配，时间承诺是否具体。</li>
 <li><strong>回答思路</strong> 社招按实际情况说明职级、绩效、薪酬期望和交接时间。校招说清毕业、课程、毕设和后续安排。给出能确认的到岗日期和需要提前核对的条件。</li>

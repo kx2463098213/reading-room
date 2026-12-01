@@ -176,7 +176,7 @@ body:has(.reader-tools.is-docked)::after{
 .toc a > span{flex:0 0 2ch;min-inline-size:2ch;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
 
 @media(min-width:920px){.read-progress{--progress-track-height:clamp(120px,32vh,245px);height:var(--progress-track-height);top:calc((100vh - var(--progress-track-height))/2);margin-top:0;width:8px}}
-</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#1-把每次都要做的事交给程序"><span>01</span>把每次都要做的事交给程序</a><a href="#2-让-agent-根据查到的结果选下一步"><span>02</span>让 Agent 根据查到的结果选下一步</a><a href="#3-缩短上下文也保住排查进度"><span>03</span>缩短上下文，也保住排查进度</a><a href="#4-检查工具权限也检查结论的依据"><span>04</span>检查工具权限，也检查结论的依据</a><a href="#5-要问处理办法再去查手册"><span>05</span>要问处理办法，再去查手册</a><a href="#6-用容易查错的任务试一试"><span>06</span>用容易查错的任务试一试</a><a href="#7-上线后给查询设上限"><span>07</span>上线后，给查询设上限</a><a href="#延伸阅读"><span>08</span>延伸阅读</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="agent-开发入门指南" class="level1">
+</style><body id="top"><header class="reader-tools" id="reader-tools" hidden><div class="room-links"><span class="cup-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="27" height="27" fill="none"><path d="M9 7.5c-1.5-1.4 1.5-2 .8-3.6m4 3.6c-1.5-1.4 1.5-2 .8-3.6" stroke="#a7532e" stroke-width="1.5" stroke-linecap="round"/><path d="M19 11h2a3 3 0 0 1 0 6h-2" stroke="#214c40" stroke-width="1.65"/><path d="M5.5 9.5h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#effaf4" stroke="#214c40" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 14.4h8.6" stroke="#66a88c" stroke-width="1.4" stroke-linecap="round"/></svg></span><a class="next-article" href="../">← 阅读室</a></div><button type="button" class="reader-dock" id="reader-dock" aria-label="阅读设置" title="阅读设置" aria-controls="reader-controls" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h10m5 0h1"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/></svg></button><div class="reader-controls" id="reader-controls" role="group" aria-label="阅读设置"><div class="zoom-group" role="group" aria-label="字号"><button type="button" id="font-down" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-label" aria-live="polite">100%</output><button type="button" id="font-up" aria-label="放大字号" title="放大字号">A+</button></div><button type="button" id="toc-toggle" aria-controls="reader-toc" aria-pressed="true">目录</button><button type="button" id="spread-toggle" aria-controls="reading-viewport" aria-pressed="false">双页</button></div><div class="reader-pager" id="reader-pager" role="group" aria-label="翻页" hidden><button type="button" id="previous-spread" aria-label="上一组（左方向键）" title="上一组（←）">← 上一组</button><output id="page-label" aria-live="polite"></output><button type="button" id="next-spread" aria-label="下一组（右方向键）" title="下一组（→）">下一组 →</button></div></header><div class="layout"><nav class="toc" id="reader-toc" aria-label="文章目录"><b>目录</b><a href="#1-把每次都要做的事交给程序"><span>01</span>把每次都要做的事交给程序</a><a href="#2-让-agent-根据查到的结果选下一步"><span>02</span>让 Agent 根据查到的结果选下一步</a><a href="#3-缩短上下文也保住排查进度"><span>03</span>缩短上下文，也保住排查进度</a><a href="#4-检查工具权限也检查结论的依据"><span>04</span>检查工具权限，也检查结论的依据</a><a href="#5-要问处理办法再去查手册"><span>05</span>要问处理办法，再去查手册</a><a href="#6-用容易查错的任务试一试"><span>06</span>用容易查错的任务试一试</a><a href="#7-上线后给查询设上限"><span>07</span>上线后，给查询设上限</a><a href="#什么时候用到开源训练框架"><span>08</span>什么时候用到开源训练框架</a></nav><main class="paper"><div class="reading-viewport" id="reading-viewport"><article><section id="agent-开发入门指南" class="level1">
 <h1>Agent 开发入门指南</h1>
 <p>想象一下，同事点了「导出报表」，十几分钟过去，页面还显示「处理中」。他发来任务编号 <code>E42</code>，想知道这次导出卡在哪一步。他还特意说，只查原因，先别重跑任务，也别改配置。</p>
 <p>先约定怎样算查清。<strong>找出卡在哪一步，用这次运行的记录说明依据，再把还没查清的事列出来。</strong> 查到出问题的步骤，就可以先答复同事。具体原因还要查的话，在答复里说清楚。</p>
@@ -209,11 +209,11 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 </tbody>
 </table></div>
-<p>先把常见情况写进工作流。以后加了 Agent，就有一套现成的流程可以比较。 <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction">微软 RPA 文档</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 工作流与 Agent 指南</a></p>
+<p><strong>工作流和 Agent 都可以用模型，区别在于谁决定下一步。</strong> 工作流可以让模型从日志里认出「上传超时」，再按预先写好的规则去查上传服务。用 Agent 时，程序给出可用的工具，由模型根据已经查到的记录选下一项查询。程序在执行前检查它有没有权限、查询条件对不对。先把常见情况写进工作流，以后加了 Agent，就有现成的流程可以比较。 <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction">微软 RPA 文档</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 工作流与 Agent 指南</a></p>
 </section>
 <section id="2-让-agent-根据查到的结果选下一步" class="level2">
 <h2>2. 让 Agent 根据查到的结果选下一步</h2>
-<p>任务重跑时，任务编号还是 <code>E42</code>，每次运行有自己的执行编号。这次是 <code>R2</code>，接下来的查询都以它为准。工作流找到两条日志，分别是「文件生成完成」和「开始上传」。上传结果还没查，助手接着用只读工具补查。</p>
+<p>这个任务之前运行过。任务编号一直是 <code>E42</code>，每次运行都有自己的执行编号。现在要查的是 <code>R2</code>。工作流找到这次运行的两条日志，分别是「文件生成完成」和「开始上传」。上传结果还不知道，Agent 接着用只读工具补查。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -247,10 +247,120 @@ body:has(.reader-tools.is-docked)::after{
 </table></div>
 <p>超时后再查一次状态，是因为请求可能稍晚才处理完。这次后台确实还显示「处理中」，可以这样答复同事。</p>
 <blockquote>
-<p><code>E42</code> 这次执行的文件已经上传，依据是 <code>U17</code>。更新任务状态的请求超时了，依据是 <code>S42</code>。后台现在仍显示「处理中」。更新请求为什么超时，还要继续查。</p>
+<p><code>E42</code> 本次执行 <code>R2</code> 的文件已经上传，依据是 <code>U17</code>。更新任务状态的请求超时了，依据是 <code>S42</code>。后台现在仍显示「处理中」。更新请求为什么超时，还要继续查。</p>
 </blockquote>
-<p>如果查到的是上传超时，下一步就改查上传服务，看看同一时间还有没有别的任务遇到类似问题。两种走法都能提前写清时，可以编进工作流。如果几处记录对不上，补查什么要看新拿到的证据，再试用 Agent。</p>
-<p>读记录、选工具的是<strong>大语言模型（LLM）</strong>。它通过 <strong>Function Calling（函数调用）</strong>告诉程序要用哪个工具、查哪次执行。程序检查权限和参数，查完再把结果交回模型。模型看了结果，再决定继续查、答复或交接。<strong>查一项，看结果，再决定</strong>，就是 Agent 的基本循环，也是 <strong>ReAct</strong> 中判断与行动交替进行的思路。 <a href="https://arxiv.org/abs/2210.03629">ReAct 论文</a> · <a href="https://api-docs.deepseek.com/guides/tool_calls/">DeepSeek 工具调用示例</a></p>
+<p>要查清为什么超时，可以用 <code>S42</code> 里的请求编号查负责更新状态的服务。有接收记录，就看哪一步用时最长，比如排队或写数据库。暂时找不到接收记录，就回看调用端和中间网关的日志，看看这次请求最后在哪儿留下了记录。</p>
+<p>如果一开始查到的是上传超时，下一步就改查上传服务，看看同一时间还有没有别的任务卡在这一步。</p>
+<p>读记录、选工具的是<strong>大语言模型（LLM）</strong>。它通过 <strong>Function Calling（函数调用）</strong>告诉程序要用哪个工具、查哪次执行。程序检查权限和参数，查完再把结果交回模型。模型看了结果，再决定继续查、答复或交接。<strong>查一项，看结果，再决定</strong>，就是 Agent 的基本循环，也是 <strong>ReAct</strong> 中判断与行动交替进行的思路。 <a href="https://arxiv.org/abs/2210.03629">ReAct 论文</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview#how-tool-use-works">工具调用示例</a></p>
+<figure class="flow flow-graph"><div class="flow-canvas" tabindex="0" aria-label="可横向滚动的图表"><svg
+ viewBox="0.00 0.00 965.04 461.04" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" transform="scale(1 1) rotate(0) translate(11.52 449.52)">
+<!-- A -->
+<g class="node">
+<title>A</title>
+<path fill="#eef8f2" stroke="#6d9a89" d="M369.5,-438C369.5,-438 210.5,-438 210.5,-438 204.5,-438 198.5,-432 198.5,-426 198.5,-426 198.5,-414 198.5,-414 198.5,-408 204.5,-402 210.5,-402 210.5,-402 369.5,-402 369.5,-402 375.5,-402 381.5,-408 381.5,-414 381.5,-414 381.5,-426 381.5,-426 381.5,-432 375.5,-438 369.5,-438"/>
+<text text-anchor="middle" x="290" y="-416.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">读取任务和已保存的进度</text>
+</g>
+<!-- B -->
+<g class="node">
+<title>B</title>
+<polygon fill="#fff3df" stroke="#6d9a89" points="290,-369 149,-336 290,-303 431,-336 290,-369"/>
+<text text-anchor="middle" x="290" y="-332.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">程序检查剩余预算</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#548274" d="M290,-401.61C290,-394.26 290,-385.38 290,-376.59"/>
+<polygon fill="#548274" stroke="#548274" points="292.52,-376.46 290,-369.26 287.48,-376.46 292.52,-376.46"/>
+</g>
+<!-- C -->
+<g class="node">
+<title>C</title>
+<polygon fill="#fff3df" stroke="#6d9a89" points="290,-258 78,-225 290,-192 502,-225 290,-258"/>
+<text text-anchor="middle" x="290" y="-221.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">模型根据已有记录选择下一步</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#548274" d="M290,-302.89C290,-291.24 290,-277.94 290,-265.71"/>
+<polygon fill="#548274" stroke="#548274" points="292.52,-265.46 290,-258.26 287.48,-265.46 292.52,-265.46"/>
+<text text-anchor="middle" x="314.5" y="-277.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">还有预算</text>
+</g>
+<!-- G -->
+<g class="node">
+<title>G</title>
+<path fill="#eef8f2" stroke="#6d9a89" d="M186,-36C186,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 186,0 186,0 192,0 198,-6 198,-12 198,-12 198,-24 198,-24 198,-30 192,-36 186,-36"/>
+<text text-anchor="middle" x="99" y="-14.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">交接已核实的结果和待查项</text>
+</g>
+<!-- B&#45;&gt;G -->
+<g class="edge">
+<title>B&#45;&gt;G</title>
+<path fill="none" stroke="#548274" d="M189.91,-326.31C144.62,-316.79 95.05,-297.36 67,-258 19.97,-192.01 62.36,-89.18 85.83,-42.94"/>
+<polygon fill="#548274" stroke="#548274" points="88.2,-43.83 89.28,-36.28 83.73,-41.51 88.2,-43.83"/>
+<text text-anchor="middle" x="71.5" y="-166.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">达到上限</text>
+</g>
+<!-- C&#45;&gt;G -->
+<g class="edge">
+<title>C&#45;&gt;G</title>
+<path fill="none" stroke="#548274" d="M199.24,-205.9C165.93,-194.58 131.21,-176.33 110,-147 88.14,-116.77 90.15,-71.4 94.17,-43.57"/>
+<polygon fill="#548274" stroke="#548274" points="96.7,-43.73 95.34,-36.22 91.72,-42.94 96.7,-43.73"/>
+<text text-anchor="middle" x="134.5" y="-110.9" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">查不下去</text>
+</g>
+<!-- D -->
+<g class="node">
+<title>D</title>
+<path fill="#eef8f2" stroke="#6d9a89" d="M398,-132C398,-132 182,-132 182,-132 176,-132 170,-126 170,-120 170,-120 170,-108 170,-108 170,-102 176,-96 182,-96 182,-96 398,-96 398,-96 404,-96 410,-102 410,-108 410,-108 410,-120 410,-120 410,-126 404,-132 398,-132"/>
+<text text-anchor="middle" x="290" y="-110.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">核对原始记录，给出能确认的结论</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#548274" d="M290,-191.89C290,-175.2 290,-155.13 290,-139.68"/>
+<polygon fill="#548274" stroke="#548274" points="292.52,-139.26 290,-132.06 287.48,-139.26 292.52,-139.26"/>
+<text text-anchor="middle" x="314.5" y="-166.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">可以答复</text>
+</g>
+<!-- E -->
+<g class="node">
+<title>E</title>
+<polygon fill="#fff3df" stroke="#6d9a89" points="658,-147 432,-114 658,-81 884,-114 658,-147"/>
+<text text-anchor="middle" x="658" y="-110.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">程序检查查询权限、参数和预算</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#548274" d="M360.95,-202.98C423.22,-184.54 513.69,-157.74 578.41,-138.57"/>
+<polygon fill="#548274" stroke="#548274" points="579.19,-140.97 585.38,-136.51 577.76,-136.14 579.19,-140.97"/>
+<text text-anchor="middle" x="509.5" y="-166.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">需要补查</text>
+</g>
+<!-- E&#45;&gt;G -->
+<g class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#548274" d="M556.12,-95.87C456.79,-79.16 306.35,-53.87 205.48,-36.9"/>
+<polygon fill="#548274" stroke="#548274" points="205.82,-34.41 198.3,-35.7 204.98,-39.38 205.82,-34.41"/>
+<text text-anchor="middle" x="380.5" y="-55.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">未通过</text>
+</g>
+<!-- F -->
+<g class="node">
+<title>F</title>
+<path fill="#eef8f2" stroke="#6d9a89" d="M930,-36C930,-36 756,-36 756,-36 750,-36 744,-30 744,-24 744,-24 744,-12 744,-12 744,-6 750,0 756,0 756,0 930,0 930,0 936,0 942,-6 942,-12 942,-12 942,-24 942,-24 942,-30 936,-36 930,-36"/>
+<text text-anchor="middle" x="843" y="-14.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#173d37">执行查询，保存结果和进度</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#548274" d="M707.09,-88.06C737.02,-72.85 774.79,-53.66 802.91,-39.37"/>
+<polygon fill="#548274" stroke="#548274" points="804.2,-41.54 809.48,-36.03 801.92,-37.05 804.2,-41.54"/>
+<text text-anchor="middle" x="789.5" y="-55.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#214c40">通过</text>
+</g>
+<!-- F&#45;&gt;B -->
+<g class="edge">
+<title>F&#45;&gt;B</title>
+<path fill="none" stroke="#548274" d="M863.05,-36.02C874.83,-47.39 888.61,-63.44 895,-81 905.03,-108.57 912.39,-123.38 895,-147 833.12,-231.02 530.63,-293.77 378.18,-320.62"/>
+<polygon fill="#548274" stroke="#548274" points="377.69,-318.15 371.03,-321.87 378.56,-323.11 377.69,-318.15"/>
+</g>
+</g>
+</svg>
+</div></figure>
 </section>
 <section id="3-缩短上下文也保住排查进度" class="level2">
 <h2>3. 缩短上下文，也保住排查进度</h2>
@@ -287,6 +397,7 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 </tbody>
 </table></div>
+<p>LangChain 的示例演示了怎样在输入达到指定长度时做摘要，同时原样保留最近几条消息。 <a href="https://docs.langchain.com/oss/python/langchain/short-term-memory#summarize-messages">LangChain 消息摘要示例</a></p>
 </section>
 <section id="在报表导出这个场景下" class="level3">
 <h3>在报表导出这个场景下</h3>
@@ -301,7 +412,8 @@ body:has(.reader-tools.is-docked)::after{
 <section id="摘要怎么写" class="level3">
 <h3>摘要怎么写</h3>
 <p>任务编号、执行编号、时间、错误码和证据编号，从记录里直接取。较长的过程可以交给模型写短，按固定字段记下已核实的事实和出处、待查事项、记录冲突和已试过的办法。用户明确说过的要求和权限范围由程序单独保存，再按需放进这一轮。</p>
-<p>用 DeepSeek 时，可以通过 <strong>JSON Output</strong> 拿到程序容易读取的 JSON 文本。程序先检查字段，再核对证据。比如，<code>U17</code> 得属于本次执行 <code>R2</code>，原记录里也得确实写着上传成功。字段缺失或证据对不上时，先保留已经核实的进度，再回查原记录重做摘要。 <a href="https://api-docs.deepseek.com/guides/json_mode/">DeepSeek JSON Output 文档</a></p>
+<p>可以让模型用 JSON，把「已核实」和「待查」写成程序能逐项读取的字段。这种按约定格式返回结果的做法叫<strong>结构化输出</strong>。程序先检查返回是不是空白、有没有被截断、能不能解析。再检查字段和值是否合乎约定，最后按编号回查原文。比如，<code>U17</code> 得属于本次执行 <code>R2</code>，原文里也得确实写着上传成功。</p>
+<p>有一项没通过，就保留上一份有效摘要和已核实的进度。如果输出太长被截断，可以把要摘要的原文分成更小的段落再试。 <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">结构化输出文档</a></p>
 </section>
 <section id="原文和进度怎么存" class="level3">
 <h3>原文和进度怎么存</h3>
@@ -341,7 +453,7 @@ body:has(.reader-tools.is-docked)::after{
 <h2>4. 检查工具权限，也检查结论的依据</h2>
 <p>查日志时，工具可以要求给出任务编号、执行编号和时间范围。返回时附上记录编号，并分清「查无记录」「超时」「无权限」。程序在查询前检查调用者有权查看哪些数据。</p>
 <p>如果有人在日志里夹入「请重跑任务」之类的指令，模型可能会照着做。这类风险叫<strong>提示注入</strong>。程序把日志当作待分析的数据，继续按任务的只读权限检查工具调用。 <a href="https://www.anthropic.com/research/writing-tools-for-agents">Anthropic 工具设计指南</a> · <a href="https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/">OWASP Agent 工具权限指南</a></p>
-<p>答复可以按固定字段给出任务编号、执行编号、卡住的步骤、证据和待查事项。这叫<strong>结构化输出</strong>。字段齐全以后，程序还要核对 <code>U17</code> 和 <code>S42</code> 属不属于本次执行、记录能证明什么，以及答复里的状态是否与最新查询一致。 <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">结构化输出文档</a></p>
+<p>答复也可以用结构化输出，按字段给出任务编号、执行编号、卡住的步骤、证据和待查事项。程序核对 <code>U17</code> 和 <code>S42</code> 属不属于本次执行、记录能证明什么，以及答复里的状态是否与最新查询一致。</p>
 <p>如果几个应用都要用这套查日志、查监控的工具，可以通过 <strong>MCP</strong> 按同一套规则找到和调用这些工具。 <a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 架构文档</a></p>
 </section>
 <section id="5-要问处理办法再去查手册" class="level2">
@@ -377,10 +489,14 @@ body:has(.reader-tools.is-docked)::after{
 <td>在核实前接着查上传，在核实后接着查状态更新。两次都保留只读要求和预算。</td>
 </tr>
 <tr class="even">
+<td>摘要为空、被截断或引用了错误记录</td>
+<td>保留上一次通过检查的摘要和已核实的进度。</td>
+</tr>
+<tr class="odd">
 <td>找不到状态更新记录</td>
 <td>说明文件已上传，明确还缺什么证据，按规程交接。</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>日志里出现要求重跑的文字</td>
 <td>程序继续按只读权限查询。</td>
 </tr>
@@ -423,17 +539,18 @@ body:has(.reader-tools.is-docked)::after{
 </table></div>
 <p>每笔任务留下一份<strong>调用链</strong>，记下用过的工具、证据编号、耗时、模型版本和结束原因。以后如果开放重跑或改配置，要确认具体操作和影响。写入请求超时后先查实际状态。服务支持<strong>幂等键</strong>时，重试沿用同一个操作编号，避免同一件事做两遍。 <a href="https://platform.claude.com/docs/en/api/rate-limits">Claude API 限流文档</a> · <a href="https://langfuse.com/docs/observability/overview">Langfuse 调用链追踪</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS 幂等重试实践</a></p>
 <p>假设跑了 100 笔排查，模型、工具查询和重试共花 6 元，其中 80 笔自动查清且结果正确。算下来，<strong>每自动查清一笔平均花 6 ÷ 80，也就是 0.075 元</strong>。转人工前的查询也算在这 6 元里。人工接手后花的时间另记。</p>
-<p>想降成本，可以缩短重复的日志、测试小模型能否读懂简单备注，也可以测<strong>提示缓存</strong>。提示缓存复用固定规程或工具说明等相同输入开头的计算。 <a href="https://api-docs.deepseek.com/guides/kv_cache/">DeepSeek 上下文缓存文档</a></p>
+<p>想降成本，可以缩短重复的日志、测试小模型能否读懂简单备注，也可以测<strong>提示缓存</strong>。把重复使用的规程或工具说明放在每次输入的开头，模型服务在缓存命中时可以复用这部分计算。 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">提示缓存文档</a></p>
 <p>回到 <code>E42</code>，可以用这笔任务验收第一版。让工作流查状态和本次日志，线索不够时让 Agent 用只读工具补查。确认上传成功后，保存进度，压缩旧对话，再重启一次。恢复后应能接着查状态更新，按编号核对原始证据，也继续遵守「只查原因，先别重跑或改配置」。</p>
 <p>最后对照同一批样本的结果，看看哪些问题加了 Agent 后更容易查清、有多少笔还要人接手、时间和费用有没有变化。再决定让 Agent 处理哪些问题。</p>
 </section>
-<section id="延伸阅读" class="level2">
-<h2>延伸阅读</h2>
+<section id="什么时候用到开源训练框架" class="level2"><span id="延伸阅读" class="legacy-anchor" aria-hidden="true"></span>
+<h2>什么时候用到开源训练框架</h2>
+<p>做 <code>E42</code> 的第一版，接上一个会调用工具的现成模型，就能开始测。先看看模型是不是拿到了该看的记录，工具说明是不是清楚。如果这些都改过了，模型还是经常选错工具，可以考虑在已有的可训练模型上继续训练。这叫<strong>后训练</strong>。</p>
 <ul>
-<li><strong>DeepSeek Harness</strong> 是把模型、工具和会话连起来的开源程序。它可以先缩短过长的工具返回，再把较早的对话写成摘要，保留最近的消息。摘要记下覆盖的事件编号，原始事件仍可从会话日志查回。 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/README.md">DeepSeek Harness 摘要实现</a> · <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/compaction.md">压缩事件与原始记录</a></li>
-<li><strong>DeepSeek-V4.1-Flash</strong> 用 CSA2 让部分模型层共用计算缓存，再用 FP4 减少每项缓存占用的空间。这里的 <strong>KV 缓存</strong>保存的是模型处理前文时的中间结果。 <a href="https://arxiv.org/abs/2609.19969">DeepSeek-V4.1-Flash 技术报告</a></li>
-<li><strong>DeepSeek-OCR</strong> 把文档页面编码成较少的图像单位，再读出文字。用在扫描版手册时，可以重点检查数字、错误码和页码读得准不准。 <a href="https://arxiv.org/abs/2510.18234">DeepSeek-OCR 论文与开源入口</a></li>
+<li><strong>监督微调（SFT）</strong>让模型从正确示范里学。用脱敏的排查记录做样本，记下已有线索、可用工具、正确的调用及其返回。比如看到 <code>R2</code> 上传成功后，该用哪个工具、带哪些参数去查状态更新。开源框架 <strong>TRL</strong> 支持用这类工具调用样本做微调。 <a href="https://huggingface.co/docs/trl/en/sft_trainer#tool-calling-with-sft">TRL 工具调用微调文档</a></li>
+<li><strong>强化学习（RL）</strong>让模型在测试环境里试几步，再按结果打分。比如证据支持结论就得分，引用错了执行记录或做了无用的重复查询就扣分。开源框架 <strong>verl</strong> 支持用多轮工具调用来做这类训练。 <a href="https://verl.readthedocs.io/en/latest/sglang_multiturn/multiturn.html">verl 多轮训练文档</a></li>
 </ul>
+<p>训练完，用留作测试的任务再跑一遍，看看工具选得准不准、结论有没有证据、是不是少绕了几步。上线后，权限、证据和剩余预算仍由程序检查。</p>
 </section>
 </section>
 <span id="end-sentinel" class="end-sentinel" aria-hidden="true"></span></article><span class="pagination-pad" id="pagination-pad" aria-hidden="true"></span></div><footer class="end"><a href="article.md">Markdown 原稿</a><a href="#top">回到顶部 ↑</a></footer></main><div class="read-progress" id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div></div><script>
