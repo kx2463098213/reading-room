@@ -183,11 +183,14 @@ body:has(.reader-tools.is-docked)::after{
 <p><a href="#1-功能实现">功能实现</a> · <a href="#2-系统架构">系统架构</a> · <a href="#3-管理后台">管理后台</a> · <a href="#4-qa-新增入口与分支差异">QA 分支差异</a> · <a href="#5-模型与第三方-api-计费">模型与第三方 API 计费</a></p>
 <section id="1-功能实现" class="level2">
 <h2>1. 功能实现</h2>
+<p>一条 40 秒的样片在第 12–20 秒演示商品操作。</p>
 <ul>
-<li><a href="#112-脚本拆解">脚本拆解</a>把样片整理成带时间码的分镜脚本。<a href="#111-ai-创作">AI 创作</a>把自主提供或自动写好的提示词与参考素材交给视频模型。</li>
-<li><a href="#113-长片复刻">长片复刻</a>局部换段，<a href="#114-爆款复刻">爆款复刻</a>逐镜重拍，<a href="#115-爆款复刻-20">爆款复刻 2.0</a>按构图或动作重做整段。三种方式的素材和合成差异见<a href="#1157-长片复刻爆款复刻与-20-对照">复刻功能对照</a>。</li>
-<li><a href="#123-ai-剪辑">AI 剪辑</a>从已有素材选镜，由模型编排，再按源时间码裁切和渲染。</li>
+<li><strong>只换第 12–20 秒</strong>，用<a href="#113-长片复刻">长片复刻</a>。选中这一段生成新画面，前后继续用原片。</li>
+<li><strong>整条逐镜重拍</strong>，用<a href="#114-爆款复刻">爆款复刻（1.0）</a>。先拆出全片分镜，每镜可以单独重做、选版本，最后按顺序拼接。</li>
+<li><strong>照着第 12–20 秒的动作重做一段</strong>，用<a href="#115-爆款复刻-20">爆款复刻 2.0</a>。把选区处理成动作参考视频，视频模型参考姿态和运镜，一次生成整个选区。还要参考构图时，可以同时启用镜头编辑。</li>
 </ul>
+<p><strong>生成时长</strong>是这一次交给模型的目标秒数。<strong>拼接时长</strong>取决于实际放进时间线的各段有多长。以长片复刻为例，原来的 8 秒换成实测 9 秒的画面，40 秒样片拼完约 41 秒。<strong>口型同步</strong>看的是开口和停顿能否对上录音。画面和音轨即使同为 9 秒，也可能在台词开始前就张嘴。需要按已有录音生成口型时，可用 QA 的<a href="#42-数字人口播">数字人口播</a>。</p>
+<p>第一次读，可以顺着看<a href="#1157-长片复刻爆款复刻与-20-对照">三种复刻的对照表</a>、<a href="#111-ai-创作">AI 创作开头的流程图</a>、<a href="#1114-模型声音参考音频与原声回填">声音选项</a>和<a href="#12-视频剪辑">两种剪辑方式</a>。查模型和费率时，再看对应的折叠说明或<a href="#5-模型与第三方-api-计费">计费章节</a>。</p>
 <details>
 <summary>
 完整功能目录
@@ -534,7 +537,7 @@ Seedance 请求字段和素材角色
 </section>
 <section id="112-脚本拆解" class="level4"><span id="二脚本拆解从样片反推用新素材换写" class="legacy-anchor" aria-hidden="true"></span><span id="模型和模板配置" class="legacy-anchor" aria-hidden="true"></span><span id="脚本拆解" class="legacy-anchor" aria-hidden="true"></span>
 <h4>1.1.2 脚本拆解</h4>
-<p>样片里的拍法可以先整理成一份可编辑的脚本。「提示词反推」从视频提取带时间码的镜头、动作和声音。「提示词换写」拿这份记录或已有脚本，按新商品图改写涉及商品的动作和对白，同时保留原有镜头安排。两步都交付文字，定稿之后可以拿去生成视频。</p>
+<p>想先拿到可编辑的分镜和台词，可以用脚本拆解。「提示词反推」从视频提取带时间码的镜头、动作和声音。「提示词换写」拿这份记录或已有脚本，按新商品图改写涉及商品的动作和对白，同时保留原有镜头安排。两步都交付文字，定稿后可交给<a href="#111-ai-创作">AI 创作</a>出片。</p>
 <figure class="flow flow-graph"><div class="flow-canvas" tabindex="0" aria-label="可横向滚动的图表"><svg
  viewBox="0.00 0.00 454.54 327.04" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g class="graph" transform="scale(1 1) rotate(0) translate(11.52 315.52)">
@@ -942,14 +945,14 @@ Seedance 请求字段和素材角色
 <li><strong>「使用生成片段自带声音」</strong>是默认选项。视频模型按换写后的台词、说话人和起止时间随画面生成声音。录音用于分析，实际提交给视频模型的素材是参考图。</li>
 <li><strong>「保留原视频同区间声音」</strong>在接入支持音频开关时关闭模型配音。合成时由 AI MediaKit 从原区间起点裁取原音轨，再把音轨合进新画面。 <a href="https://docs.volcengine.com/docs/intelligent-processing/mux-audio-video?lang=zh">AI MediaKit 音视频合成 API</a></li>
 </ul>
-<p>取音从原选区起点开始，按新画面的实测时长往后取。例如选中原片第 12–20 秒，新画面长 7 秒，就取原音轨第 12–19 秒，舍弃原区间最后一秒。新画面比选区长时，只要原片还有音轨，就会继续取选区之后的声音。这样通常可以保留原声的播放速度。</p>
+<p>取音从原选区起点开始，按新画面的实测时长往后取。例如选中原片第 12–20 秒，新画面长 7 秒，就取原音轨第 12–19 秒，舍弃原区间最后一秒。新画面比选区长时，如果选区之后还有可用的原声，就继续往后取。这样通常可以保留原声的播放速度。</p>
 <p>取音最多到可用原声的实际结尾。如果取到的音频短于新画面，项目请求 AI MediaKit 以视频为基准对音频做变速对齐，参数为 <code>sync_mode=video</code> 和 <code>sync_method=speed</code>。 <a href="https://docs.volcengine.com/docs/intelligent-processing/mux-audio-video-guide?lang=zh">AI MediaKit 音视频合成指南</a></p>
 <p>原轨也会带回旧商品名、价格或操作说明。成片需要说新文案时，可选择生成声音。</p>
 </section>
 <section id="1134-时间线回填与合成" class="level5">
 <h5>1.1.3.4 时间线回填与合成</h5>
 <p>每个区间有自己的脚本和生成版本。单段需要重做时，其他已确认的片段可以继续使用。</p>
-<p>按原时间线回填时，系统分别记录源区间和成片落点。替换段用新画面的实际长度，接下来的保留段从原选区终点裁取音画。假设只把原片第 12–20 秒换成 9 秒画面，选择「保留原视频同区间声音」，且原片画面和音轨都至少有 22 秒。按源码推演，成片会这样接。</p>
+<p>按原时间线回填时，系统分别记录源区间和成片落点。替换段用新画面的实际长度，接下来的保留段从原选区终点裁取音画。沿用开头的 40 秒样片，假设只把第 12–20 秒换成实测 9 秒的画面，并保留原声。原片音轨完整时，按源码推演，成片会这样接。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <thead>
 <tr class="header">
@@ -976,9 +979,17 @@ Seedance 请求字段和素材角色
 </tr>
 </tbody>
 </table></div>
-<p>拼接按顺序接入准备好的各段音画。因此原轨第 20–21 秒可能在成片第 20–21 秒和第 21–22 秒各播一次。接缝是否听得出重复，取决于那一秒里实际有什么声音。</p>
+<p>按表里的两个来源区间，原轨第 20–21 秒被前后各取一次，对应成片的第 20–21 秒和第 21–22 秒。如果原片在那一秒刚好说了个「好」，成片接缝前后就可能各听到一次。</p>
 <p>按原时间线回填时，保留段和新片段统一转码后再拼接。符合后台条件的任务也可直接顺序拼接选中的生成片段，使用这些片段的已有音画。 <a href="https://docs.volcengine.com/docs/intelligent-processing/transcode-video?lang=zh">AI MediaKit 转码 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/concat-video?lang=zh">AI MediaKit 视频拼接 API</a></p>
 <p>启用整片画质增强时，拼接完成后再调用 AI MediaKit，按整片设置的目标分辨率处理。 <a href="https://docs.volcengine.com/docs/intelligent-processing/enhance-video?lang=zh">AI MediaKit 画质增强 API</a></p>
+<details>
+<summary>
+原声接缝的复测方案与备选处理
+</summary>
+<p>用一条画面显示秒码、音轨逐秒报时的样片，把「二十」完整录在原片第 20–21 秒内。在可控制替换输入的合成测试中，用实测 9 秒的视频替换第 12–20 秒，选择「保留原视频同区间声音」，再听成片第 20–22 秒的「二十」出现几次。</p>
+<p>走常规生成入口时，圈选 12–20 秒会请求 8 秒。选择支持 9 秒的模型时，可改圈 11.4–20.0 秒，把 8.6 秒四舍五入成 9 秒提交。先核对生成结果的实测时长。实测为 9 秒时，借用的原声是第 20.0–20.4 秒。把短提示音放在这个范围内，再听它是否在成片第 20.4 秒的接缝前后各出现一次。</p>
+<p>若复测确认重复，可把替换段的取音终点限制在原选区内，再在音轨尾部补足静音。以第 12–20 秒换入 9 秒画面为例，替换段用原选区的 8 秒录音，再补 1 秒静音。后段从原片第 20 秒接入，保留开头的声音。代价是接缝前有一秒静音。这是待验证的处理方案。</p>
+</details>
 </section>
 </section>
 <section id="114-爆款复刻" class="level4"><span id="五短片逐镜复刻每个镜头独立换写和生成" class="legacy-anchor" aria-hidden="true"></span><span id="分镜换写和生成" class="legacy-anchor" aria-hidden="true"></span><span id="爆款复刻" class="legacy-anchor" aria-hidden="true"></span>
@@ -2067,6 +2078,7 @@ Seedance 请求字段和素材角色
 </section>
 <section id="12-视频剪辑" class="level3"><span id="视频剪辑" class="legacy-anchor" aria-hidden="true"></span>
 <h3>1.2 视频剪辑</h3>
+<p>同一批实拍素材，想让模型按卖点、口播和画面选段并排序，可以用<a href="#123-ai-剪辑">AI 剪辑</a>。如果开场、商品演示和收尾的顺序已经定好，只想给每组换不同素材批量出片，用<a href="#124-快速剪辑">快速剪辑</a>。</p>
 <section id="121-商品素材" class="level4"><span id="商品素材" class="legacy-anchor" aria-hidden="true"></span>
 <h4>1.2.1 商品素材</h4>
 <p>商品下归集原片和已拆好的分镜。原片可送去拆分，已有分镜可直接编排。分镜带着源视频引用和起止时间，因此同一素材可以用于预览、导出和不同剪辑方案。</p>
@@ -2364,7 +2376,7 @@ Seedance 请求字段和素材角色
 <section id="1234-渲染字幕与音轨" class="level5">
 <h5>1.2.3.4 渲染、字幕与音轨</h5>
 <p>渲染清单（Render Manifest）记录素材、源区间、成片落点，以及字幕、转场和输出规格。</p>
-<p>字幕时间随片段一起换算。例如取原片第 12–16 秒，放到成片第 5 秒，原片第 13–14 秒的字幕就在成片第 6–7 秒出现。固定片头也要计进偏移，否则字幕会提前出现。</p>
+<p>字幕时间随片段一起换算。例如取原片第 12–16 秒，放到正文第 5 秒，原片第 13–14 秒的字幕就在正文第 6–7 秒出现。再加 2 秒固定片头，成片上的落点是第 8–9 秒。用这一个片段就能核对渲染清单里的时间和成片字幕出现的位置。</p>
 <p>渲染按同一源区间裁画面和音轨。编排方案可为各段设置原声音量，默认 1 倍。选入 AI 分镜时，则采用该片段生成时自带的音轨。</p>
 <p>本地渲染用 FFmpeg。云端由 AI MediaKit 裁剪、转码和拼接，淡化转场会改为直接切换，虚化填边会改用居中裁切。有特效或需精确对齐的文字框时，可以先在云端剪出底片，再回到本地完成。 <a href="https://ffmpeg.org/ffmpeg.html">FFmpeg 文档</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/trim-video?lang=zh">AI MediaKit 视频裁剪 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/transcode-video?lang=zh">转码 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/concat-video?lang=zh">视频拼接 API</a></p>
 </section>
@@ -2414,10 +2426,10 @@ Seedance 请求字段和素材角色
 </tbody>
 </table></div>
 <p>程序可以从组合编号反推出各组的下标，按需创建渲染单元。随机抽中的编号随任务保存，重试可以复用同一批组合。</p>
-<p>默认随剪好的片段保留它们各自的声音。选了「替换音轨」时，应用在拼好画面后使用这条文件作为成片音轨，再按选中的时间基准对齐。</p>
+<p>默认保留各片段的声音。选了「替换音轨」后，同一条 16 秒画面配上 12 秒录音，结果取决于以哪条轨道的时长为准。</p>
 <ul>
-<li><strong>「按视频时长」</strong>保留每条成片的完整画面，音轨较长则截断，较短则循环。</li>
-<li><strong>「按音轨时长」</strong>要求画面足够长，预检先排除太短的组合，再从画面开头截到音轨结束。例如 12 秒音轨配 16 秒画面时只取开头 12 秒。</li>
+<li><strong>「按视频时长」</strong>保留 16 秒画面，录音播完后从头再播 4 秒。音轨比画面长时截掉多出来的部分。</li>
+<li><strong>「按音轨时长」</strong>保留这段录音，并把画面截为开头的 12 秒。预检会先排除画面比音轨短的组合。</li>
 </ul>
 <p>不同组合裁完后可能取到同样的片段序列，程序按实际取用的区间去重。</p>
 </section>

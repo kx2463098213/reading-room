@@ -209,11 +209,12 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 </tbody>
 </table></div>
-<p><strong>工作流和 Agent 都可以用模型，区别在于谁决定下一步。</strong> 工作流可以让模型从日志里认出「上传超时」，再按预先写好的规则去查上传服务。用 Agent 时，程序给出可用的工具，由模型根据已经查到的记录选下一项查询。程序在执行前检查它有没有权限、查询条件对不对。先把常见情况写进工作流，以后加了 Agent，就有现成的流程可以比较。 <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction">微软 RPA 文档</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 工作流与 Agent 指南</a></p>
+<p><strong>工作流和 Agent 都可以用模型，区别在于谁决定下一步。</strong> 工作流可以让模型从日志里认出「上传超时」，再按预先写好的规则去查上传服务。用 Agent 时，程序给出可用的工具，由模型根据已经查到的记录选下一项查询。程序在执行前检查它有没有权限、查询条件对不对。 <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction">微软 RPA 文档</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 工作流与 Agent 指南</a></p>
+<p><strong>下一步能提前定下来，就交给工作流。</strong> 拿 <code>E42</code> 来说，如果「文件已上传，页面还在处理中」时总要查本次的状态更新记录，程序就按这条规则直接查，省掉让模型选工具这一步。遇到记录缺失或对不上，现有规则又给不出下一步时，再让 Agent 根据手头的线索选工具。</p>
 </section>
 <section id="2-让-agent-根据查到的结果选下一步" class="level2">
 <h2>2. 让 Agent 根据查到的结果选下一步</h2>
-<p>这个任务之前运行过。任务编号一直是 <code>E42</code>，每次运行都有自己的执行编号。现在要查的是 <code>R2</code>。工作流找到这次运行的两条日志，分别是「文件生成完成」和「开始上传」。上传结果还不知道，Agent 接着用只读工具补查。</p>
+<p>这个任务之前运行过。任务编号一直是 <code>E42</code>，每次运行都有自己的执行编号。现在要查的是 <code>R2</code>。工作流找到这次运行的两条日志，分别是「文件生成完成」和「开始上传」。常规日志里缺了上传结果，工作流也没写这种情况该怎么查。Agent 就沿着「开始上传」这条线索，用只读工具补查。</p>
 <div class="table-scroll" tabindex="0" aria-label="可横向滚动的表格"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -235,7 +236,7 @@ body:has(.reader-tools.is-docked)::after{
 </tr>
 <tr class="even">
 <td>文件传好了，任务页还显示「处理中」</td>
-<td>查这次执行的状态更新记录</td>
+<td>工作流按规则查这次执行的状态更新记录</td>
 <td><code>S42</code> 显示更新请求超时</td>
 </tr>
 <tr class="odd">
@@ -540,7 +541,7 @@ body:has(.reader-tools.is-docked)::after{
 <p>每笔任务留下一份<strong>调用链</strong>，记下用过的工具、证据编号、耗时、模型版本和结束原因。以后如果开放重跑或改配置，要确认具体操作和影响。写入请求超时后先查实际状态。服务支持<strong>幂等键</strong>时，重试沿用同一个操作编号，避免同一件事做两遍。 <a href="https://platform.claude.com/docs/en/api/rate-limits">Claude API 限流文档</a> · <a href="https://langfuse.com/docs/observability/overview">Langfuse 调用链追踪</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS 幂等重试实践</a></p>
 <p>假设跑了 100 笔排查，模型、工具查询和重试共花 6 元，其中 80 笔自动查清且结果正确。算下来，<strong>每自动查清一笔平均花 6 ÷ 80，也就是 0.075 元</strong>。转人工前的查询也算在这 6 元里。人工接手后花的时间另记。</p>
 <p>想降成本，可以缩短重复的日志、测试小模型能否读懂简单备注，也可以测<strong>提示缓存</strong>。把重复使用的规程或工具说明放在每次输入的开头，模型服务在缓存命中时可以复用这部分计算。 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">提示缓存文档</a></p>
-<p>回到 <code>E42</code>，可以用这笔任务验收第一版。让工作流查状态和本次日志，线索不够时让 Agent 用只读工具补查。确认上传成功后，保存进度，压缩旧对话，再重启一次。恢复后应能接着查状态更新，按编号核对原始证据，也继续遵守「只查原因，先别重跑或改配置」。</p>
+<p>回到 <code>E42</code>，可以用这笔任务验收第一版。让工作流查状态和本次日志，现有规则给不出下一步时，让 Agent 用只读工具补查。确认上传成功后，保存进度，压缩旧对话，再重启一次。恢复后应能接着查状态更新，按编号核对原始证据，也继续遵守「只查原因，先别重跑或改配置」。</p>
 <p>最后对照同一批样本的结果，看看哪些问题加了 Agent 后更容易查清、有多少笔还要人接手、时间和费用有没有变化。再决定让 Agent 处理哪些问题。</p>
 </section>
 <section id="什么时候用到开源训练框架" class="level2"><span id="延伸阅读" class="legacy-anchor" aria-hidden="true"></span>

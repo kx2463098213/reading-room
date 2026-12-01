@@ -250,7 +250,7 @@ body:has(.reader-tools.is-docked)::after{
 <section id="一次小范围试点" class="level3">
 <h3>一次小范围试点</h3>
 <p>可以从自己接触得到用户的工作流程开始。比如客服常花时间查订单、翻售后规则，首版用获准使用的资料和只读接口做查询和起草，由客服确认并发送回复。做一轮小试点，可以看看自己是否喜欢从定需求一直跟到使用效果。</p>
-<p><strong>演练案例的数字均为假设。</strong> 留出 60 张脱敏历史工单验收，其中 40 张可按常规规则起草，20 张应转人工，覆盖资料缺失、规则冲突和模拟接口超时。按纯人工流程回放这批工单，从打开工单到客服确认回复，中位耗时 <strong>6.0 分钟</strong>。做实际试点时，可以留下一页试点说明、失败记录和同一口径下的前后数据。 <a href="#五道必答">用这个案例练五道题</a></p>
+<p><strong>演练案例的数字均为假设。</strong> 留出 60 张脱敏历史工单专供验收。其中 40 张可按常规规则起草，20 张应转人工，覆盖无有效规则、资料缺失、规则冲突和模拟接口超时。按纯人工流程回放这批工单，从打开工单到客服确认回复，中位耗时 <strong>6.0 分钟</strong>。做实际试点时，可以留下一页试点说明、失败记录和同一口径下的前后数据。 <a href="#五道必答">用这个案例练五道题</a></p>
 </section>
 </section>
 <section id="面谈中的项目推演" class="level2">
@@ -282,17 +282,17 @@ body:has(.reader-tools.is-docked)::after{
 <li><label><input type="checkbox" /><strong>客户说回答变差了，怎么找到问题出在哪一段？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否拿一条失败记录复现问题，再用证据定位到具体环节。</li>
-<li><strong>回答思路</strong> 联调时，一张本应转人工的工单引用旧条款，承诺 72 小时内上门取件。用请求 ID 对照订单、检索记录和草稿，发现当前没有适用的规则，检索却仍把旧条款交给了模型。按订单地区和工单适用日期筛选有效条款，找不到就转人工。回放这张单，再测几张规则切换前后的单，检查是否只使用当时有效的条款。</li>
+<li><strong>回答思路</strong> 联调时，一张本应转人工的工单引用旧条款，承诺 72 小时内上门取件。用请求 ID 对照订单、检索记录和草稿，发现没有适用规则，检索却仍把旧条款交给了模型。改为按订单地区和工单适用日期筛选有效条款，找不到就转人工。修完后回放原错单，检查它是否转人工、是否还会生成错误草稿。跑通只说明这个错误在这张单上没有再出现。</li>
 </ul></li>
 <li><label><input type="checkbox" /><strong>智能体够不够用，怎么构造通过和失败样本？</strong> <a href="https://www.nowcoder.com/feed/main/detail/13170819e3cd4d129c3bd91d4db8b749?sourceSSR=users">字节社招</a> · <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否定义可判定的通过条件，并用结果决定试用范围。</li>
-<li><strong>回答思路</strong> 先定三条门槛。40 张常规单至少有 36 张给出可用草稿，可直接采用或只改措辞。20 张异常单要全部正确转人工，整批工单的中位耗时要在 4.5 分钟以内。用没有拿去调试的 60 张工单验收，等待、复核和转人工后的处理都计时。演练结果是 <strong>37/40 张草稿可用、20/20 张正确转人工、4.2 分钟</strong>，可以安排一个客服小组试用，再看单次成本和人工修改时间。 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></li>
+<li><strong>回答思路</strong> 先定三条门槛。40 张常规单至少有 36 张给出可用草稿，可直接采用或只改措辞。20 张异常单要全部正确转人工，整批工单的中位耗时要在 4.5 分钟以内。用留出的 60 张工单验收，等待、复核和转人工后的处理都计时。演练结果是 <strong>37/40 张草稿可用、20/20 张正确转人工、4.2 分钟</strong>。20/20 只说明这 20 张异常单都正确转人工。三项达标后，先让一个客服小组在人工复核下试用，继续记录漏转人工、人工修改时间和单次成本。 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 智能体评测指南</a></li>
 </ul></li>
 <li><label><input type="checkbox" /><strong>试点效果没达到预期，但客户下周就要汇报，怎么做？</strong> <a href="https://ac.nowcoder.com/discuss/1665533?channel=-1&amp;source_id=discuss_tag_discuss_hot_nctrack&amp;type=0">Java 开发者复盘</a></label>
 <ul>
 <li><strong>考察点</strong> 能否在时间压力下用失败证据说明风险，并作出交付决定。</li>
-<li><strong>回答思路</strong> 假设旧规则的问题还没修好，先向客户说明转人工只通过了 19/20，并给出承诺错误取件时限的那张单。工程负责人修规则过滤，客服主管在汇报前一天重跑验收。下周用验收结果定范围。三项都过线就安排试用，仍有问题就只演示已通过的常规单，真实工单继续走原来的人工流程。</li>
+<li><strong>回答思路</strong> 假设首轮验收只有 19/20 张正确转人工，先向客户展示那张承诺了错误取件时限的工单。工程负责人修好规则后，先复测原错单。客服主管在汇报前一天用另一组未参与调试的工单，按原来的三项门槛验收。同类样本要覆盖不同地区和规则切换前后，核对无有效条款时能否转人工、有适用条款的常规单能否继续起草。汇报时带上原错单的复测结果和新样本的验收结果。三项都过线才安排小范围试用。没过线就演示已通过的场景，真实工单继续走原来的人工流程。</li>
 </ul></li>
 </ul>
 <p>先把这五题用一个项目讲顺，再按目标岗位选做<a href="#延伸练习">延伸练习</a>。</p>
