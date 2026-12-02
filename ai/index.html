@@ -2443,6 +2443,16 @@ Seedance 请求字段和素材角色
 <p>字幕时间随片段一起换算。例如取原片第 12–16 秒，放到正文第 5 秒，原片第 13–14 秒的字幕就在正文第 6–7 秒出现。再加 2 秒固定片头，成片上的落点是第 8–9 秒。用这一个片段就能核对渲染清单里的时间和成片字幕出现的位置。</p>
 <p>渲染按同一源区间裁画面和音轨。编排方案可为各段设置原声音量，默认 1 倍。选入 AI 分镜时，则采用该片段生成时自带的音轨。</p>
 <p>本地渲染用 FFmpeg。云端由 AI MediaKit 裁剪、转码和拼接，淡化转场会改为直接切换，虚化填边会改用居中裁切。有特效或需精确对齐的文字框时，可以先在云端剪出底片，再回到本地完成。 <a href="https://ffmpeg.org/ffmpeg.html">FFmpeg 文档</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/trim-video?lang=zh">AI MediaKit 视频裁剪 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/transcode-video?lang=zh">转码 API</a> · <a href="https://docs.volcengine.com/docs/intelligent-processing/concat-video?lang=zh">视频拼接 API</a></p>
+<details>
+<summary>
+延伸阅读 · 火山引擎 Vibe Editing（外部方案）
+</summary>
+<p>Vibe Editing 接收素材和自然语言要求，云端会分析内容、选段和编排轨道。例如，可以要求从几条原片里挑出商品操作镜头，再配上指定音乐。本项目的模型选片和编排都在自己的剪辑流程里完成，交给 AI MediaKit 的是按渲染清单拆出的裁剪、转码和拼接任务。 <a href="https://docs.volcengine.com/docs/intelligent-processing/vibe-editing-guide?lang=zh">火山引擎 Vibe Editing 指南</a></p>
+<ul>
+<li><strong>直接生成</strong>通过 Agent 智能剪辑 API 提交素材地址和剪辑指令，接口先返回任务 ID。调用方可轮询或接收回调，也可以在提交时约定结果包含成片地址、时长等字段。 <a href="https://docs.volcengine.com/docs/intelligent-processing/submit-agent-smart-editing-task-api?lang=zh">Agent 智能剪辑任务 API</a></li>
+<li><strong>预览剪辑</strong>先在控制台或接入 Web SDK 的编辑器里生成可编辑的时间线草稿。可以继续对话改方案，也能在时间线上手动调整视频、音频和字幕，确认后再渲染导出。 <a href="https://docs.volcengine.com/docs/video-on-demand/integrate-ai-mediakit-video-edit-web-sdk?lang=zh">Web 智能剪辑 SDK</a></li>
+</ul>
+</details>
 </section>
 </section>
 <section id="124-快速剪辑" class="level4"><span id="八批量剪辑按分组和组合规则出片" class="legacy-anchor" aria-hidden="true"></span><span id="快速剪辑" class="legacy-anchor" aria-hidden="true"></span>

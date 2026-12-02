@@ -736,6 +736,17 @@ flowchart TD
 
 本地渲染用 FFmpeg。云端由 AI MediaKit 裁剪、转码和拼接，淡化转场会改为直接切换，虚化填边会改用居中裁切。有特效或需精确对齐的文字框时，可以先在云端剪出底片，再回到本地完成。 [FFmpeg 文档][ffmpeg] · [AI MediaKit 视频裁剪 API][mediakit-trim] · [转码 API][mediakit-transcode] · [视频拼接 API][mediakit-concat]
 
+<details>
+
+<summary>延伸阅读 · 火山引擎 Vibe Editing（外部方案）</summary>
+
+Vibe Editing 接收素材和自然语言要求，云端会分析内容、选段和编排轨道。例如，可以要求从几条原片里挑出商品操作镜头，再配上指定音乐。本项目的模型选片和编排都在自己的剪辑流程里完成，交给 AI MediaKit 的是按渲染清单拆出的裁剪、转码和拼接任务。 [火山引擎 Vibe Editing 指南][mediakit-vibe-guide]
+
+- **直接生成**通过 Agent 智能剪辑 API 提交素材地址和剪辑指令，接口先返回任务 ID。调用方可轮询或接收回调，也可以在提交时约定结果包含成片地址、时长等字段。 [Agent 智能剪辑任务 API][mediakit-agent-edit]
+- **预览剪辑**先在控制台或接入 Web SDK 的编辑器里生成可编辑的时间线草稿。可以继续对话改方案，也能在时间线上手动调整视频、音频和字幕，确认后再渲染导出。 [Web 智能剪辑 SDK][mediakit-edit-sdk]
+
+</details>
+
 #### 1.2.4 快速剪辑
 
 快速剪辑适合已经知道成片结构、想批量组合素材的任务。比如先分好开场和商品演示两组，每条成片按组顺序各取一段，取哪段、能出几条由组合规则决定。完整素材和现有分镜可以直接分组，也可先用 AI 分镜分析切原片。
@@ -1365,6 +1376,9 @@ Depth Anything V2 Small 和 FFmpeg 在本机执行浮雕、虚焦、宫格拼接
 [mediakit-erase-pro]: https://docs.volcengine.com/docs/intelligent-processing/erase-video-subtitle-pro?lang=zh
 [mediakit-subtitles]: https://docs.volcengine.com/docs/intelligent-processing/add-subtitle-to-video?lang=zh
 [mediakit-query]: https://docs.volcengine.com/docs/intelligent-processing/query-task?lang=zh
+[mediakit-vibe-guide]: https://docs.volcengine.com/docs/intelligent-processing/vibe-editing-guide?lang=zh
+[mediakit-agent-edit]: https://docs.volcengine.com/docs/intelligent-processing/submit-agent-smart-editing-task-api?lang=zh
+[mediakit-edit-sdk]: https://docs.volcengine.com/docs/video-on-demand/integrate-ai-mediakit-video-edit-web-sdk?lang=zh
 [tencent-asr]: https://cloud.tencent.com/document/product/1093/37823
 [vidu-tts]: https://platform.vidu.cn/docs/api-reference/audio-generation/text-to-speech
 [vidu-avatar]: https://platform.vidu.cn/vidu-stream/doc/s2-avatar/async/parameters
